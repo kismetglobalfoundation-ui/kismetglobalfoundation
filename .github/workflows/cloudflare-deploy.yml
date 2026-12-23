@@ -42,6 +42,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '340e47220869acfdb40db6b4b9918049' }}
           RESEND_FROM_EMAIL: ${{ vars.RESEND_FROM_EMAIL || 'Kismet Global Foundation <hello@kismetglobalfoundation.org>' }}
           CONTACT_TO_EMAIL: ${{ vars.CONTACT_TO_EMAIL || 'hello@kismetglobalfoundation.org' }}
+          RESEND_SEGMENT_ID: ${{ vars.RESEND_SEGMENT_ID || 'c71b0959-555d-409e-a6c1-5a75fdeba511' }}
           CLOUDFLARE_CUSTOM_DOMAINS: ${{ vars.CLOUDFLARE_CUSTOM_DOMAINS || 'kismetglobalfoundation.org,www.kismetglobalfoundation.org' }}
         run: npm run cf:build
 

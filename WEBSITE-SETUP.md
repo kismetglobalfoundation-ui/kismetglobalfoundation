@@ -16,7 +16,7 @@ This guide documents the live infrastructure and day-to-day publishing workflow 
 | **Version Control & CI** | **GitHub** (`kismetglobalfoundation-ui/kismetglobalfoundation`) | Source of truth on branch `main`; includes `.github/workflows/cloudflare-deploy.yml` for automatic Cloudflare Workers deploys on push |
 | **Primary Hosting & Edge API** | **Cloudflare Workers** (`kismet-global-foundation`) | Serves all 34 pre-rendered routes via **Workers Static Assets** with **no "Powered by" badge**, mirrors all 7 canonical 301 redirects & security headers, runs `/api/contact` (Resend) & `/media/*` (R2 `kgf`), and enables Workers Logs + Traces |
 | **Media & Object Storage** | **Cloudflare R2** (Bucket: `kgf`, Western Europe `WEUR`) | Bound natively to the Worker as `env.KGF_MEDIA` (served at `/media/<key>`) and ready for custom domain `media.kismetglobalfoundation.org` once DNS activates; Basin Catalog (Apache Iceberg) enabled |
-| **Email Delivery** | **Resend** | Powers direct form submission delivery via `/api/contact` using encrypted Worker secret `RESEND_API_KEY`; gracefully falls back to Email/WhatsApp/Copy when offline |
+| **Email Delivery** | **Resend** | Verified domain `kismetglobalfoundation.org` (`Ireland / eu-west-1`, Resend Forge ready). Powers direct form delivery via `/api/contact` (`RESEND_API_KEY`), welcome emails, and automatic subscriber syncing to the **`Kismet Plain-English Updates`** Audience Segment (`RESEND_SEGMENT_ID=c71b0959-555d-409e-a6c1-5a75fdeba511`, requires a **Full access** Resend API key) |
 | **Domain Registrar** | **Namecheap** (`kismetglobalfoundation.org`) | Domain registrar pointing nameservers to Cloudflare DNS (`adi.ns.cloudflare.com`, `peter.ns.cloudflare.com`) for free automatic HTTPS SSL, zero-badge hosting, R2 custom domain, and Resend DNS verification |
 | **Secondary Host (Optional)** | **Netlify** (`netlify.toml`) | Continues to build cleanly via `npm run build` (`@netlify/plugin-nextjs`) whenever you want a secondary mirror |
 | **Payments** | **Flutterwave** (Inline Checkout) + Institutional Pledge | Configured via `NEXT_PUBLIC_FLUTTERWAVE_PUBLIC_KEY` (activate permanent institutional settlement post-CAC & bank KYC) |
@@ -68,10 +68,12 @@ The `pub-fdd1955fef434a18ba033d992868f9fa.r2.dev` development URL is rate-limite
    - Add **Repository Secrets**:
      - `CLOUDFLARE_API_TOKEN` — your scoped Cloudflare API token
      - `CLOUDFLARE_ACCOUNT_ID` — `340e47220869acfdb40db6b4b9918049`
+     - `RESEND_API_KEY` — Resend API key (**Full access** permission required so `/api/contact` can both send emails and add newsletter subscribers to the Resend Audience Segment)
      - `NEXT_PUBLIC_FLUTTERWAVE_PUBLIC_KEY` — your public Flutterwave key (if using online checkout)
-   - *(Optional)* Add **Repository Variables** once DNS + Resend domain are verified:
+   - *(Optional)* Add **Repository Variables** to override defaults:
      - `RESEND_FROM_EMAIL` = `Kismet Global Foundation <hello@kismetglobalfoundation.org>`
      - `CONTACT_TO_EMAIL` = `hello@kismetglobalfoundation.org`
+     - `RESEND_SEGMENT_ID` = `c71b0959-555d-409e-a6c1-5a75fdeba511` (`Kismet Plain-English Updates`)
      - `CLOUDFLARE_CUSTOM_DOMAINS` = `kismetglobalfoundation.org,www.kismetglobalfoundation.org`
 2. Whenever you commit and `git push origin main`, `.github/workflows/cloudflare-deploy.yml` automatically typechecks, builds `.cloudflare/output/v0/`, and deploys to Cloudflare Workers via `cf deploy --prebuilt`.
 

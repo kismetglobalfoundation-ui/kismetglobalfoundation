@@ -52,6 +52,264 @@ function sanitizeHeaderText(text, maxLen = 140) {
     .slice(0, maxLen);
 }
 
+function splitFullName(fullName) {
+  const cleaned = sanitizeHeaderText(fullName, 120).replace(/\s+/g, ' ');
+  if (!cleaned) return { firstName: '', lastName: '' };
+  const parts = cleaned.split(' ');
+  return {
+    firstName: parts[0].slice(0, 80),
+    lastName: parts.slice(1).join(' ').slice(0, 80),
+  };
+}
+
+async function fetchResendWithRetry(url, init) {
+  const firstRes = await fetch(url, init);
+  if (firstRes.status !== 429) {
+    return firstRes;
+  }
+
+  const retryAfterHeader = Number(firstRes.headers.get('retry-after') || '0');
+  const delayMs =
+    Number.isFinite(retryAfterHeader) && retryAfterHeader > 0
+      ? Math.min(Math.round(retryAfterHeader * 1000), 1500)
+      : 1050;
+  try {
+    await firstRes.body?.cancel();
+  } catch {
+    // Ignore stream cancellation errors before retry
+  }
+  await new Promise((resolve) => setTimeout(resolve, delayMs));
+  return fetch(url, init);
+}
+
+async function syncContactToResendSegment(env, { email, fullName }) {
+  if (!isValidEmail(email)) {
+    return { synced: false, reason: 'invalid_email' };
+  }
+
+  const normalizedEmail = email.trim().toLowerCase();
+  const { firstName, lastName } = splitFullName(fullName);
+  const segmentId =
+    typeof env.RESEND_SEGMENT_ID === 'string' ? env.RESEND_SEGMENT_ID.trim() : '';
+
+  const payload = {
+    email: normalizedEmail,
+    ...(firstName ? { first_name: firstName } : {}),
+    ...(lastName ? { last_name: lastName } : {}),
+    unsubscribed: false,
+    ...(segmentId ? { segments: [{ id: segmentId }] } : {}),
+  };
+
+  try {
+    const createRes = await fetchResendWithRetry('https://api.resend.com/contacts', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (createRes.ok) {
+      const data = await createRes.json().catch(() => ({}));
+      console.log(
+        JSON.stringify({
+          event: 'resend_contact_synced',
+          contactId: data?.id || null,
+          segmentConfigured: Boolean(segmentId),
+        })
+      );
+      return { synced: true, id: data?.id || null };
+    }
+
+    const errText = await createRes.text().catch(() => '');
+
+    if (createRes.status === 401 || createRes.status === 403) {
+      console.warn(
+        JSON.stringify({
+          event: 'resend_contact_requires_full_access_key',
+          status: createRes.status,
+          detail: errText.slice(0, 240),
+        })
+      );
+      return { synced: false, reason: 'restricted_api_key' };
+    }
+
+    // Contact may already exist -> update opt-in & attach to the newsletter segment
+    if (createRes.status === 409 || createRes.status === 422) {
+      const encodedEmail = encodeURIComponent(normalizedEmail);
+      const patchRes = await fetchResendWithRetry(
+        `https://api.resend.com/contacts/${encodedEmail}`,
+        {
+          method: 'PATCH',
+          headers: {
+            Authorization: `Bearer ${env.RESEND_API_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            ...(firstName ? { first_name: firstName } : {}),
+            ...(lastName ? { last_name: lastName } : {}),
+            unsubscribed: false,
+          }),
+        }
+      );
+      await patchRes.text().catch(() => '');
+
+      let segmentOk = false;
+      if (segmentId) {
+        const segRes = await fetchResendWithRetry(
+          `https://api.resend.com/contacts/${encodedEmail}/segments/${encodeURIComponent(segmentId)}`,
+          {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${env.RESEND_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+          }
+        );
+        segmentOk = segRes.ok;
+        await segRes.text().catch(() => '');
+      }
+
+      console.log(
+        JSON.stringify({
+          event: 'resend_contact_updated_existing',
+          patchOk: patchRes.ok,
+          segmentOk,
+          segmentConfigured: Boolean(segmentId),
+        })
+      );
+      return { synced: patchRes.ok || segmentOk, reason: 'updated_existing' };
+    }
+
+    console.error(
+      JSON.stringify({
+        event: 'resend_contact_sync_failed',
+        status: createRes.status,
+        detail: errText.slice(0, 300),
+      })
+    );
+    return { synced: false, reason: 'api_error' };
+  } catch (err) {
+    console.error(
+      JSON.stringify({
+        event: 'resend_contact_network_error',
+        error: err instanceof Error ? err.message : String(err),
+      })
+    );
+    return { synced: false, reason: 'network_error' };
+  }
+}
+
+async function sendSubscriberWelcomeEmail(
+  env,
+  { email, fullName, interest, fromEmail, toEmail, siteUrl }
+) {
+  if (!isValidEmail(email)) {
+    return { sent: false };
+  }
+
+  const normalizedEmail = email.trim();
+  const { firstName } = splitFullName(fullName);
+  const greeting = firstName ? `Hi ${firstName},` : 'Hello,';
+  const focusLine = interest
+    ? `You let us know you're especially interested in: ${interest}.`
+    : 'You are now on our list for short, plain-English foundation updates.';
+
+  const textBody = [
+    greeting,
+    '',
+    'Thank you for joining Kismet Global Foundation Updates.',
+    '',
+    focusLine,
+    '',
+    'We only write when something practical goes live — scholarships, small-business backing, training cohorts, and free open playbooks built in Lagos and beyond.',
+    '',
+    `Explore our programs: ${siteUrl}/programs`,
+    `Read our story & governance: ${siteUrl}/about`,
+    '',
+    'If you have a question or want to collaborate, simply reply directly to this email and our team will read it.',
+    '',
+    'Warmly,',
+    'Kismet Global Foundation',
+    'Fortune, made fair.',
+    siteUrl,
+  ].join('\n');
+
+  const htmlBody = `<!doctype html>
+<html lang="en">
+  <body style="margin:0;padding:24px;background:#F6F2EA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#18244B;">
+    <div style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #DDD6C7;border-radius:16px;overflow:hidden;">
+      <div style="background:#18244B;padding:24px 28px;border-bottom:4px solid #D8A63B;">
+        <p style="margin:0;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#D8A63B;font-weight:700;">Kismet Global Foundation</p>
+        <h1 style="margin:8px 0 0;font-size:22px;color:#F6F2EA;font-weight:700;line-height:1.3;">You're on the list.</h1>
+      </div>
+      <div style="padding:26px 28px;font-size:15px;line-height:1.65;color:#333E5B;">
+        <p style="margin:0 0 14px;color:#18244B;font-weight:600;">${escapeHtml(greeting)}</p>
+        <p style="margin:0 0 14px;">Thank you for joining <strong>Kismet Plain-English Updates</strong>.</p>
+        <p style="margin:0 0 14px;">${escapeHtml(focusLine)}</p>
+        <p style="margin:0 0 20px;">We respect your inbox. We only write when something practical opens — scholarships, small-business backing, training cohorts, and free public playbooks.</p>
+        <div style="margin:22px 0;">
+          <a href="${escapeHtml(siteUrl)}/programs" style="display:inline-block;background:#18244B;color:#F6F2EA;text-decoration:none;font-weight:700;font-size:14px;padding:12px 22px;border-radius:999px;">Explore Our Programs</a>
+          <a href="${escapeHtml(siteUrl)}/about" style="display:inline-block;margin-left:10px;color:#1F6E66;text-decoration:underline;font-weight:600;font-size:14px;padding:10px 6px;">Our Story &amp; Governance</a>
+        </div>
+        <p style="margin:20px 0 0;font-size:13px;color:#46516F;">Have a question or an idea? Simply reply to this email — it comes straight to our team.</p>
+      </div>
+      <div style="padding:16px 28px;background:#FAF7F1;border-top:1px solid #E8E1D3;font-size:12px;color:#626C86;">
+        Kismet Global Foundation · Fortune, made fair. · <a href="${escapeHtml(siteUrl)}" style="color:#1F6E66;text-decoration:none;">kismetglobalfoundation.org</a>
+      </div>
+    </div>
+  </body>
+</html>`;
+
+  try {
+    const welcomeRes = await fetchResendWithRetry('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [normalizedEmail],
+        reply_to: toEmail,
+        subject: 'Welcome to Kismet Global Foundation Updates',
+        text: textBody,
+        html: htmlBody,
+      }),
+    });
+
+    if (!welcomeRes.ok) {
+      const errText = await welcomeRes.text().catch(() => '');
+      console.warn(
+        JSON.stringify({
+          event: 'resend_welcome_failed',
+          status: welcomeRes.status,
+          detail: errText.slice(0, 240),
+        })
+      );
+      return { sent: false };
+    }
+
+    const data = await welcomeRes.json().catch(() => ({}));
+    console.log(
+      JSON.stringify({
+        event: 'resend_welcome_sent',
+        id: data?.id || null,
+      })
+    );
+    return { sent: true, id: data?.id || null };
+  } catch (err) {
+    console.warn(
+      JSON.stringify({
+        event: 'resend_welcome_network_error',
+        error: err instanceof Error ? err.message : String(err),
+      })
+    );
+    return { sent: false };
+  }
+}
+
 async function handleContactPost(request, env) {
   const contentLength = Number(request.headers.get('content-length') || '0');
   if (contentLength > MAX_BODY_BYTES) {
@@ -172,7 +430,7 @@ async function handleContactPost(request, env) {
   };
 
   try {
-    const resendRes = await fetch('https://api.resend.com/emails', {
+    const resendRes = await fetchResendWithRetry('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${env.RESEND_API_KEY}`,
@@ -210,6 +468,42 @@ async function handleContactPost(request, env) {
         pagePath,
       })
     );
+
+    const wantsNewsletter = data.subscribeNewsletter === true;
+    const subscriberEmail =
+      data.subscriber && isValidEmail(data.subscriber.email)
+        ? data.subscriber.email.trim()
+        : replyTo;
+
+    if (wantsNewsletter && subscriberEmail) {
+      const subscriberName = sanitizeHeaderText(data.subscriber?.fullName || '', 120);
+      const subscriberInterest = sanitizeHeaderText(data.subscriber?.interest || '', 160);
+
+      const syncResult = await syncContactToResendSegment(env, {
+        email: subscriberEmail,
+        fullName: subscriberName,
+      });
+
+      const welcomeResult = await sendSubscriberWelcomeEmail(env, {
+        email: subscriberEmail,
+        fullName: subscriberName,
+        interest: subscriberInterest,
+        fromEmail,
+        toEmail,
+        siteUrl,
+      });
+
+      return jsonResponse(
+        {
+          ok: true,
+          id: result?.id || null,
+          subscribedToAudience: syncResult.synced,
+          welcomeSent: welcomeResult.sent,
+        },
+        200
+      );
+    }
+
     return jsonResponse({ ok: true, id: result?.id || null }, 200);
   } catch (err) {
     console.error(
@@ -278,6 +572,9 @@ export default {
         runtime: 'cloudflare-workers',
         r2Bound: Boolean(env.KGF_MEDIA),
         resendConfigured: Boolean(env.RESEND_API_KEY),
+        newsletterSegmentConfigured: Boolean(
+          env.RESEND_SEGMENT_ID && String(env.RESEND_SEGMENT_ID).trim().length > 0
+        ),
       });
     }
 

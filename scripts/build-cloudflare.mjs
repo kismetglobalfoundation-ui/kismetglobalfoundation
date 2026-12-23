@@ -32,6 +32,8 @@ const RESEND_FROM_EMAIL =
   process.env.RESEND_FROM_EMAIL || 'Kismet Global Foundation <hello@kismetglobalfoundation.org>';
 const CONTACT_TO_EMAIL =
   process.env.CONTACT_TO_EMAIL || 'hello@kismetglobalfoundation.org';
+const RESEND_SEGMENT_ID =
+  process.env.RESEND_SEGMENT_ID || 'c71b0959-555d-409e-a6c1-5a75fdeba511';
 const CUSTOM_DOMAINS = (
   process.env.CLOUDFLARE_CUSTOM_DOMAINS ?? 'kismetglobalfoundation.org,www.kismetglobalfoundation.org'
 )
@@ -136,6 +138,7 @@ async function main() {
       RESEND_API_KEY: { type: 'secret' },
       RESEND_FROM_EMAIL: { type: 'text', value: RESEND_FROM_EMAIL },
       CONTACT_TO_EMAIL: { type: 'text', value: CONTACT_TO_EMAIL },
+      RESEND_SEGMENT_ID: { type: 'text', value: RESEND_SEGMENT_ID },
       SITE_URL: { type: 'text', value: SITE_URL },
     },
     manifest: {

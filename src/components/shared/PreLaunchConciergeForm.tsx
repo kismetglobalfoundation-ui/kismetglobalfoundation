@@ -22,6 +22,7 @@ interface PreLaunchConciergeFormProps {
   fields: ConciergeField[];
   extraSummaryLines?: string[];
   accentPrimary?: boolean;
+  subscribeNewsletter?: boolean;
 }
 
 /**
@@ -37,6 +38,7 @@ export function PreLaunchConciergeForm({
   fields,
   extraSummaryLines = [],
   accentPrimary = false,
+  subscribeNewsletter = false,
 }: PreLaunchConciergeFormProps) {
   const [values, setValues] = useState<Record<string, string>>(() => {
     const init: Record<string, string> = {};
@@ -50,6 +52,7 @@ export function PreLaunchConciergeForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
   const [sentDirectly, setSentDirectly] = useState(false);
+  const [welcomeSent, setWelcomeSent] = useState(false);
   const [readySummary, setReadySummary] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -85,6 +88,7 @@ export function PreLaunchConciergeForm({
       setErrors(nextErrors);
       setReadySummary(null);
       setSentDirectly(false);
+      setWelcomeSent(false);
       return;
     }
 
@@ -104,10 +108,11 @@ export function PreLaunchConciergeForm({
     // Attempt direct delivery via Cloudflare Worker + Resend when hosted over HTTP(S).
     // Falls back seamlessly to Email / WhatsApp / Copy when previewed locally or offline.
     let delivered = false;
+    let welcomeDelivered = false;
     if (typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
       const emailField = filledEntries.find((entry) => entry.type === 'email');
       const controller = new AbortController();
-      const timeoutId = window.setTimeout(() => controller.abort(), 6500);
+      const timeoutId = window.setTimeout(() => controller.abort(), 9000);
       setSubmitting(true);
       try {
         const res = await fetch('/api/contact', {
@@ -119,14 +124,24 @@ export function PreLaunchConciergeForm({
             pagePath: window.location.pathname,
             extraSummaryLines,
             replyTo: emailField?.value || '',
+            subscribeNewsletter,
+            subscriber: subscribeNewsletter
+              ? {
+                  email: emailField?.value || '',
+                  fullName: (values.fullName ?? '').trim(),
+                  interest: (values.interest ?? '').trim(),
+                  location: (values.location ?? '').trim(),
+                }
+              : undefined,
             _website: honeypot,
             entries: filledEntries.map(({ label, value }) => ({ label, value })),
           }),
         });
         if (res.ok) {
-          const json = (await res.json()) as { ok?: boolean };
+          const json = (await res.json()) as { ok?: boolean; welcomeSent?: boolean };
           if (json.ok) {
             delivered = true;
+            welcomeDelivered = Boolean(json.welcomeSent);
           }
         }
       } catch {
@@ -138,6 +153,7 @@ export function PreLaunchConciergeForm({
     }
 
     setSentDirectly(delivered);
+    setWelcomeSent(welcomeDelivered);
     setReadySummary(summaryText);
     setCopied(false);
   };
@@ -280,12 +296,18 @@ export function PreLaunchConciergeForm({
             <div>
               <p className="font-ui font-bold text-sm text-[#18244B]">
                 {sentDirectly
-                  ? 'Thank you—your note has been sent to our team.'
+                  ? subscribeNewsletter
+                    ? "You're on the list—thank you for joining Kismet Updates."
+                    : 'Thank you—your note has been sent to our team.'
                   : 'Thank you—your note is ready to send directly to our team.'}
               </p>
               <p className="text-xs text-[#46516F] mt-0.5">
                 {sentDirectly
-                  ? 'We read every message carefully and reply within 24 business hours. Need a faster chat? Reach us on WhatsApp below.'
+                  ? subscribeNewsletter
+                    ? welcomeSent
+                      ? "We've sent a welcome note to your inbox and will only write when scholarships, small-business backing, or open playbooks go live."
+                      : "Our team has your sign-up and will only write when scholarships, small-business backing, or open playbooks go live."
+                    : 'We read every message carefully and reply within 24 business hours. Need a faster chat? Reach us on WhatsApp below.'
                   : 'Pick Email or WhatsApp below and your details will pre-fill automatically.'}
               </p>
             </div>

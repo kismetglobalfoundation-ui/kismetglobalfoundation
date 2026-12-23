@@ -50,6 +50,7 @@ export function LaunchAndNewsletter() {
             subtitle="Hear first when scholarships, small-business backing, and open playbooks go live."
             subjectPrefix="Kismet Updates Sign-Up"
             submitLabel="Join the List"
+            subscribeNewsletter
             fields={[
               { name: 'fullName', label: 'Your Name', type: 'text', required: true, placeholder: 'Tunde Balogun' },
               { name: 'email', label: 'Email Address', type: 'email', required: true, placeholder: 'you@example.com' },
