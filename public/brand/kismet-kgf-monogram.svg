@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="title desc">
+  <title id="title">KGF — Editorial Monogram (Light, Icon B1)</title>
+  <desc id="desc">Clean three-letter editorial serif monogram KGF in deep midnight indigo where a sweeping sovereign gold rising dawn arc originates at the bottom-left serif foot of the K and arches gracefully over G and F.</desc>
+  <rect width="320" height="220" fill="#F6F2EA"/>
+
+  <!-- Custom-sculpted K vertical stem (tapered above golden curve) + lower-right diagonal leg -->
+  <g fill="#18244B">
+    <!-- Top vertical stem of K ending cleanly along the left edge of the golden arc -->
+    <path d="M40 72 H72 V75.5 C65 76, 63 79, 63 85 V106 C58 117, 54 129, 51 142 V85 C51 79, 49 76, 40 75.5 Z"/>
+    <!-- Small bottom-right anchor serif next to golden foot -->
+    <path d="M62 146 L68 156.5 H75 V160 H60 Z"/>
+    <!-- Lower-right diagonal leg of K -->
+    <path d="M74 114 L82 104 L112 150 C115.5 155, 118 156.5, 123 157 V160 H95 V157 C99.5 156.5, 100.5 154.5, 97.5 150 Z"/>
+  </g>
+
+  <!-- Sweeping sovereign gold arc originating from the bottom-left serif foot of the K and arching over G & F -->
+  <path d="M38 160 V156.5 C45 155.5, 48.5 152, 51.5 142 C63 102, 106 43, 186 41 C224 40, 254 53, 274 71 C252 57, 224 51, 187 53 C121 56, 78 106, 64 148 C62.5 153, 64.5 156, 71 156.5 V160 Z" fill="#D8A63B"/>
+
+  <!-- Editorial serif letters: GF -->
+  <text x="122" y="160" fill="#18244B" font-family="'Cormorant Garamond', 'Playfair Display', 'Times New Roman', Georgia, serif" font-size="116" font-weight="700" letter-spacing="1">GF</text>
+</svg>

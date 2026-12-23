@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kismet Global Foundation — Standalone Icon &amp; Preloader Concepts (M1–M4)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; background: #F6F2EA; color: #18244B;
+    font-family: 'Manrope', sans-serif; padding: 36px 40px 56px;
+  }
+  .top {
+    max-width: 1280px; margin: 0 auto 28px;
+    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;
+    padding-bottom: 18px; border-bottom: 1.5px solid #D8A63B;
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.18em;
+    color: #9A6C13; text-transform: uppercase; margin-bottom: 6px;
+  }
+  h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 40px; font-weight: 700; line-height: 1.05; }
+  .controls { display: flex; gap: 10px; }
+  button {
+    font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.1em;
+    padding: 9px 15px; border-radius: 8px; border: 1px solid #18244B;
+    background: #18244B; color: #F6F2EA; cursor: pointer;
+  }
+  button.alt { background: transparent; color: #18244B; }
+  .grid {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(540px, 1fr)); gap: 24px;
+  }
+  .card {
+    background: #FFFFFF; border: 1px solid #DDD6C7; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 10px 28px rgba(24, 36, 75, 0.06);
+  }
+  .stage {
+    height: 300px; background: #18244B; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    transition: background 0.35s ease;
+  }
+  body.light-stage .stage { background: #F6F2EA; border-bottom: 1px solid #E5DEC9; }
+  .stage .icon-box { width: 112px; height: 112px; }
+  .stage .icon-box svg { width: 100%; height: 100%; overflow: visible; }
+  .stage .loading-label {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.24em;
+    color: rgba(246, 242, 234, 0.65); text-transform: uppercase;
+  }
+  body.light-stage .stage .loading-label { color: rgba(24, 36, 75, 0.65); }
+  .meta { padding: 20px 24px; }
+  .meta-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .tag {
+    font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600;
+    background: #18244B; color: #D8A63B; padding: 4px 9px; border-radius: 6px;
+  }
+  .meta h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; font-weight: 700; }
+  .meta p { font-size: 14px; color: #46516F; line-height: 1.5; }
+
+  /* Switch SVG ink color cleanly when toggling dark/light preloader stage */
+  body.light-stage .stage svg path[fill="#F6F2EA"] { fill: #18244B; }
+
+  /* --- M1 PRELOADER ANIMATION: Foundation converges, then Gold Dawn Spear ignites --- */
+  .m1-p1, .m1-p2, .m1-p3, .m1-p4, .m1-p5 { transform-box: fill-box; transform-origin: center; }
+  @keyframes m1-in-ul { 0%,100% { opacity:0.25; transform:translate(-10px,-10px) scale(0.92); } 25%,78% { opacity:1; transform:translate(0,0) scale(1); } }
+  @keyframes m1-in-ll { 0%,100% { opacity:0.25; transform:translate(-10px,10px) scale(0.92); } 32%,78% { opacity:1; transform:translate(0,0) scale(1); } }
+  @keyframes m1-in-lr { 0%,100% { opacity:0.25; transform:translate(10px,10px) scale(0.92); } 38%,78% { opacity:1; transform:translate(0,0) scale(1); } }
+  @keyframes m1-gold-ray { 0%,24%,100% { opacity:0.2; transform:translate(-12px,12px) scale(0.85); } 48%,82% { opacity:1; transform:translate(0,0) scale(1.03); } 64% { transform:translate(3px,-3px) scale(1.05); } }
+  @keyframes m1-gold-dot { 0%,34%,100% { opacity:0; transform:scale(0.5); } 56%,82% { opacity:1; transform:scale(1); } }
+  .m1-p1 { animation: m1-in-ul 2.2s cubic-bezier(0.22,1,0.36,1) infinite; }
+  .m1-p2 { animation: m1-in-ll 2.2s cubic-bezier(0.22,1,0.36,1) infinite; }
+  .m1-p3 { animation: m1-in-lr 2.2s cubic-bezier(0.22,1,0.36,1) infinite; }
+  .m1-p4 { animation: m1-gold-ray 2.2s cubic-bezier(0.22,1,0.36,1) infinite; }
+  .m1-p5 { animation: m1-gold-dot 2.2s cubic-bezier(0.22,1,0.36,1) infinite; }
+
+  /* --- M2 PRELOADER ANIMATION: 6 Pillars illuminate clockwise into pooled bloom --- */
+  @keyframes m2-pulse { 0%,100% { opacity:0.22; transform:scale(0.86); } 40% { opacity:1; transform:scale(1.04); } 65% { opacity:0.95; transform:scale(1); } }
+  .m2-s1,.m2-s2,.m2-s3,.m2-s4,.m2-s5,.m2-s6 { transform-origin: 100px 100px; animation: m2-pulse 1.9s ease-in-out infinite; }
+  .m2-s1 { animation-delay: 0s; }
+  .m2-s2 { animation-delay: 0.14s; }
+  .m2-s3 { animation-delay: 0.28s; }
+  .m2-s4 { animation-delay: 0.42s; }
+  .m2-s5 { animation-delay: 0.56s; }
+  .m2-s6 { animation-delay: 0.70s; }
+
+  /* --- M3 PRELOADER ANIMATION: Recycled Capital Kinetic Orbital Lock --- */
+  @keyframes m3-spin {
+    0% { transform: rotate(0deg) scale(0.92); }
+    45% { transform: rotate(90deg) scale(1.04); }
+    55% { transform: rotate(90deg) scale(1.04); }
+    100% { transform: rotate(180deg) scale(0.92); }
+  }
+  .m3-wrap { animation: m3-spin 2.1s cubic-bezier(0.65,0,0.35,1) infinite; transform-origin: center; }
+
+  /* --- M4 PRELOADER ANIMATION: Grounded Seed -> 3 Faceted Rays Fan Upward --- */
+  .m4-seed,.m4-left,.m4-center,.m4-right { transform-origin: 100px 118px; }
+  @keyframes m4-seed-in { 0%,100% { opacity:0.35; transform:scale(0.82); } 20%,80% { opacity:1; transform:scale(1); } }
+  @keyframes m4-ray-l { 0%,18%,100% { opacity:0.2; transform:translate(10px,10px) scale(0.84); } 42%,82% { opacity:1; transform:translate(0,0) scale(1); } }
+  @keyframes m4-ray-c { 0%,26%,100% { opacity:0.2; transform:translate(0,16px) scale(0.84); } 52%,82% { opacity:1; transform:translate(0,-3px) scale(1.03); } }
+  @keyframes m4-ray-r { 0%,34%,100% { opacity:0.2; transform:translate(-10px,10px) scale(0.84); } 60%,82% { opacity:1; transform:translate(0,0) scale(1); } }
+  .m4-seed { animation: m4-seed-in 2.2s cubic-bezier(0.22,1,0.36,1) infinite; }
+  .m4-left { animation: m4-ray-l 2.2s cubic-bezier(0.22,1,0.36,1) infinite; }
+  .m4-center { animation: m4-ray-c 2.2s cubic-bezier(0.22,1,0.36,1) infinite; }
+  .m4-right { animation: m4-ray-r 2.2s cubic-bezier(0.22,1,0.36,1) infinite; }
+</style></head>
+<body>
+  <div class="top">
+    <div>
+      <div class="eyebrow">Kismet Global Foundation · Interactive Preloader Preview</div>
+      <h1>Live Preloader Motion — Standalone Icon Concepts (M1–M4)</h1>
+    </div>
+    <div class="controls">
+      <button onclick="document.body.classList.remove('light-stage')">Dark Indigo Stage (#18244B)</button>
+      <button class="alt" onclick="document.body.classList.add('light-stage')">Light Parchment Stage (#F6F2EA)</button>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="stage"><div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <path class="m1-p1" d="M 44.00 46.50 Q 44.00 42.00 48.50 42.00 L 67.50 42.00 Q 72.00 42.00 72.00 46.50 L 72.00 81.50 Q 72.00 86.00 68.09 83.77 L 47.91 72.23 Q 44.00 70.00 44.00 65.50 Z" fill="#F6F2EA"/>
+  <path class="m1-p2" d="M 44.00 90.50 Q 44.00 86.00 47.91 88.23 L 68.09 99.77 Q 72.00 102.00 72.00 106.50 L 72.00 153.50 Q 72.00 158.00 67.50 158.00 L 48.50 158.00 Q 44.00 158.00 44.00 153.50 Z" fill="#F6F2EA"/>
+  <path class="m1-p3" d="M 90.75 117.56 Q 88.00 114.00 92.50 114.00 L 109.50 114.00 Q 114.00 114.00 117.11 117.26 L 152.89 154.74 Q 156.00 158.00 151.50 158.00 L 126.50 158.00 Q 122.00 158.00 119.25 154.44 Z" fill="#F6F2EA"/>
+  <path class="m1-p4" d="M 90.40 90.94 Q 86.00 90.00 88.88 86.54 L 123.12 45.46 Q 126.00 42.00 130.50 42.00 L 155.50 42.00 Q 160.00 42.00 157.08 45.43 L 116.92 92.57 Q 114.00 96.00 109.60 95.06 Z" fill="#D8A63B"/>
+  <path class="m1-p5" d="M 130.99 102.66 Q 128.00 100.00 130.99 97.34 L 143.01 86.66 Q 146.00 84.00 148.99 86.66 L 161.01 97.34 Q 164.00 100.00 161.01 102.66 L 148.99 113.34 Q 146.00 116.00 143.01 113.34 Z" fill="#D8A63B"/>
+</svg></div><div class="loading-label">Fortune, made fair.</div></div>
+      <div class="meta"><div class="meta-head"><span class="tag">M1</span><h2>The Kismet Spark</h2></div><p>Faceted directional K-burst. Grounded pillars lock in, then the Sovereign Gold dawn spear and horizon diamond ignite forward.</p></div>
+    </div>
+    <div class="card">
+      <div class="stage"><div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <path class="m2-s1" d="M 101.79 79.20 Q 100.00 83.00 98.21 79.20 L 84.79 50.80 Q 83.00 47.00 85.18 43.41 L 97.82 22.59 Q 100.00 19.00 102.18 22.59 L 114.82 43.41 Q 117.00 47.00 115.21 50.80 Z" fill="#D8A63B"/>
+  <path class="m2-s2" d="M 118.03 91.55 Q 113.86 92.00 116.34 88.61 L 133.32 65.40 Q 135.80 62.01 140.00 62.01 L 161.62 62.00 Q 165.82 62.00 163.72 65.64 L 152.90 84.35 Q 150.80 87.99 146.63 88.44 Z" fill="#F6F2EA"/>
+  <path class="m2-s3" d="M 116.34 111.39 Q 113.86 108.00 118.03 108.45 L 146.63 111.56 Q 150.80 112.01 152.90 115.65 L 163.72 134.36 Q 165.82 138.00 161.62 138.00 L 140.00 137.99 Q 135.80 137.99 133.32 134.60 Z" fill="#F6F2EA"/>
+  <path class="m2-s4" d="M 98.30 119.84 Q 100.00 116.00 101.70 119.84 L 113.30 146.16 Q 115.00 150.00 112.90 153.64 L 102.10 172.36 Q 100.00 176.00 97.90 172.36 L 87.10 153.64 Q 85.00 150.00 86.70 146.16 Z" fill="#F6F2EA"/>
+  <path class="m2-s5" d="M 81.97 108.45 Q 86.14 108.00 83.66 111.39 L 66.68 134.60 Q 64.20 137.99 60.00 137.99 L 38.38 138.00 Q 34.18 138.00 36.28 134.36 L 47.10 115.65 Q 49.20 112.01 53.37 111.56 Z" fill="#F6F2EA"/>
+  <path class="m2-s6" d="M 83.66 88.61 Q 86.14 92.00 81.97 91.55 L 53.37 88.44 Q 49.20 87.99 47.10 84.35 L 36.28 65.64 Q 34.18 62.00 38.38 62.00 L 60.00 62.01 Q 64.20 62.01 66.68 65.40 Z" fill="#F6F2EA"/>
+</svg></div><div class="loading-label">Fortune, made fair.</div></div>
+      <div class="meta"><div class="meta-head"><span class="tag">M2</span><h2>The Pooled Commons</h2></div><p>Six converging faceted rays around a luminous center—symbolizing Kismet's 6 connected pillars pooling into one fair start.</p></div>
+    </div>
+    <div class="card">
+      <div class="stage"><div class="icon-box m3-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <path class="m3-b1" d="M 104.50 74.00 Q 100.00 74.00 97.47 70.28 L 83.53 49.72 Q 81.00 46.00 84.18 42.82 L 101.82 25.18 Q 105.00 22.00 108.18 25.18 L 123.82 40.82 Q 127.00 44.00 125.45 48.22 L 117.55 69.78 Q 116.00 74.00 111.50 74.00 Z" fill="#D8A63B"/>
+  <path class="m3-b2" d="M 126.00 104.50 Q 126.00 100.00 129.72 97.47 L 150.28 83.53 Q 154.00 81.00 157.18 84.18 L 174.82 101.82 Q 178.00 105.00 174.82 108.18 L 159.18 123.82 Q 156.00 127.00 151.78 125.45 L 130.22 117.55 Q 126.00 116.00 126.00 111.50 Z" fill="#F6F2EA"/>
+  <path class="m3-b3" d="M 95.50 126.00 Q 100.00 126.00 102.53 129.72 L 116.47 150.28 Q 119.00 154.00 115.82 157.18 L 98.18 174.82 Q 95.00 178.00 91.82 174.82 L 76.18 159.18 Q 73.00 156.00 74.55 151.78 L 82.45 130.22 Q 84.00 126.00 88.50 126.00 Z" fill="#D8A63B"/>
+  <path class="m3-b4" d="M 74.00 95.50 Q 74.00 100.00 70.28 102.53 L 49.72 116.47 Q 46.00 119.00 42.82 115.82 L 25.18 98.18 Q 22.00 95.00 25.18 91.82 L 40.82 76.18 Q 44.00 73.00 48.22 74.55 L 69.78 82.45 Q 74.00 84.00 74.00 88.50 Z" fill="#F6F2EA"/>
+</svg></div><div class="loading-label">Fortune, made fair.</div></div>
+      <div class="meta"><div class="meta-head"><span class="tag">M3</span><h2>The Fair Compass</h2></div><p>Four interlocking kinetic blades in crisp rotational symmetry—representing recycled capital working more than once.</p></div>
+    </div>
+    <div class="card">
+      <div class="stage"><div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none">
+  <path class="m4-seed" d="M 96.82 127.18 Q 100.00 124.00 103.18 127.18 L 118.82 142.82 Q 122.00 146.00 118.82 149.18 L 103.18 164.82 Q 100.00 168.00 96.82 164.82 L 81.18 149.18 Q 78.00 146.00 81.18 142.82 Z" fill="#F6F2EA"/>
+  <path class="m4-left" d="M 84.06 109.94 Q 86.00 114.00 81.94 112.05 L 40.06 91.95 Q 36.00 90.00 35.68 85.51 L 34.32 66.49 Q 34.00 62.00 38.41 62.88 L 59.59 67.12 Q 64.00 68.00 65.94 72.06 Z" fill="#F6F2EA"/>
+  <path class="m4-right" d="M 118.06 112.05 Q 114.00 114.00 115.94 109.94 L 134.06 72.06 Q 136.00 68.00 140.41 67.12 L 161.59 62.88 Q 166.00 62.00 165.68 66.49 L 164.32 85.51 Q 164.00 90.00 159.94 91.95 Z" fill="#F6F2EA"/>
+  <path class="m4-center" d="M 101.32 103.70 Q 100.00 108.00 98.68 103.70 L 82.32 50.30 Q 81.00 46.00 83.79 42.47 L 97.21 25.53 Q 100.00 22.00 102.79 25.53 L 116.21 42.47 Q 119.00 46.00 117.68 50.30 Z" fill="#D8A63B"/>
+</svg></div><div class="loading-label">Fortune, made fair.</div></div>
+      <div class="meta"><div class="meta-head"><span class="tag">M4</span><h2>The Rising Beacon</h2></div><p>Four-shard asymmetric horizon fan inspired by Netlify's sharp modular silhouette—a grounded seed launching a golden dawn shaft.</p></div>
+    </div>
+  </div>
+</body></html>

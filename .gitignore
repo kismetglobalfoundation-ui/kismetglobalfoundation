@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.npm-cache/
+
+# Next.js & Netlify build artifacts
+.next/
+out/
+html-preview/
+dist/
+.netlify/
+.vercel/
+
+# Secrets & Credentials (NEVER commit)
+.env
+.env.*
+!.env.example
+*Credentials*
+*credentials*
+*Secrets*
+*secrets*
+*.pem
+*.key
+
+# Temporary QA & shader verification outputs
+reports/
+playwright-report/
+test-results/
+
+# Local UI reference recordings (large third-party .mp4 files)
+WEB UI Inspo/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo
+next-env.d.ts

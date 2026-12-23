@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 156" role="img" aria-labelledby="title desc">
+  <title id="title">Kismet Global Foundation — Primary Wordmark (Concept 08)</title>
+  <desc id="desc">High-contrast deep midnight indigo editorial serif wordmark KISMET where the upper arm of the K is sculpted as a sweeping sovereign gold rising dawn arc, above wide-tracked GLOBAL FOUNDATION.</desc>
+
+  <!-- Custom-sculpted K (vertical serif stem + lower diagonal leg ONLY; upper arm is the sweeping gold arc) -->
+  <g fill="#18244B">
+    <!-- K vertical stem with classic editorial flared serifs -->
+    <path d="M52 38 H82 V41.5 C75 42, 73 45, 73 51 V91 C73 97, 75 100, 82 100.5 V104 H52 V100.5 C59 100, 61 97, 61 91 V51 C61 45, 59 42, 52 41.5 Z"/>
+    <!-- K lower-right diagonal leg separated cleanly from the sweeping gold arc -->
+    <path d="M84 68 L91 60.5 L117 95 C120.5 99.5, 123 100.5, 128 100.8 V104 H102 V100.8 C106 100.5, 107.5 99, 105 95.5 Z"/>
+  </g>
+
+  <!-- Sweeping sovereign gold rising dawn arc replacing the upper arm of the K -->
+  <path d="M72.5 85 C73 61, 104 20, 174 17 C201 16, 224 23, 238 33 C221 26, 200 23, 174 25 C121 29, 86 64, 72.5 89 Z" fill="#D8A63B"/>
+
+  <!-- Remaining high-contrast editorial serif letters: ISMET -->
+  <text x="132" y="104" fill="#18244B" font-family="'Cormorant Garamond', 'Playfair Display', 'Times New Roman', Georgia, serif" font-size="94" font-weight="700" letter-spacing="4.5">ISMET</text>
+
+  <!-- Tracked sans-serif subtitle -->
+  <text x="278" y="138" fill="#18244B" font-family="'Manrope', 'Plus Jakarta Sans', 'Avenir Next', 'Segoe UI', sans-serif" font-size="18.5" font-weight="600" letter-spacing="6.8" text-anchor="middle">GLOBAL FOUNDATION</text>
+</svg>

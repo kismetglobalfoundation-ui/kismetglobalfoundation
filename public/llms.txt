@@ -1,0 +1,41 @@
+# Kismet Global Foundation (KGF)
+> Fortune, made fair.
+> Vision: A world in which where you were born no longer decides what you can become.
+> Mission: Pool the world's generosity to give every person a fair start in life: skills, capital, health, and energy.
+
+## Identity & Location
+- Official Name: Kismet Global Foundation (KGF)
+- Headquarters: Lagos, Nigeria (Pan-African & Global South Mandate)
+- Website: https://kismetglobalfoundation.org
+- Pre-Launch Status: Founding & Incorporation Stage (Nigeria CAC Incorporated Trustees filing in progress; audited live disbursements are $0 pre-launch baseline, strictly separated from Year 1 Pilot Targets of $5M-$25M commitments and 133,000+ combined reach).
+
+## Program Architecture (6 Core Pillars + 2 Cross-Cutting Arms <= 15% Cap)
+- 01 Skills to Work (/programs/skills-to-work): Practical technical, digital, and vocational training paired with employer apprenticeships.
+- 02 Capital Access (/programs/capital-access): First-loss credit guarantees and fair-term working capital for small business owners and women-led enterprises.
+- 03 Healthy Communities (/programs/healthy-communities): Community primary clinics, maternal health, clean water access, and sanitation resilience.
+- 04 Clean Energy & Resilience (/programs/clean-energy-resilience): Decentralized solar mini-grids, productive-use clean power, and climate adaptation.
+- 05 Food & Nutrition (/programs/food-nutrition): School feeding, maternal nutrition, and local smallholder food-system resilience.
+- 06 Charity Giveaways & Partnerships (/programs/charity-giveaways): Direct dignity-first seasonal relief and partner-led community distribution.
+- Cross-Cutting Arm — Kismet Lab (/programs/kismet-lab): Open research, pilot evaluation, and public learning tools.
+- Cross-Cutting Arm — Open Window (/programs/open-window): Rapid flexible funding for community-led ideas (Kismet Lab + Open Window capped at <= 15% combined annual program spend).
+
+## Capital Model (The Kismet Capital Stack)
+1. Core Endowment (~25% target): Long-term stability covering institutional operations so donor program gifts work harder.
+2. Opportunity Fund (5-15 year horizon): Patient, multi-year grants backing local delivery partners.
+3. Partnership Programs: Co-funded institutional, corporate, and diaspora coalitions.
+4. Kismet Capital: Recoverable grants, credit guarantees, and outcome-linked capital recycling back into communities.
+
+## Canonical Routes
+- / : Homepage Flagship
+- /about : Founding Story, Values, Majority Global South Governance (>= 60%), Compliance & Audit Vault, Confidential Oversight Policy
+- /programs : All 6 Core Pillars + 2 Cross-Cutting Arms
+- /donate : Multi-Currency Giving (NGN, USD, GBP, EUR), Impact Calculator & Founding Pledge Concierge
+- /partner : Institutional Sponsor, Local Partner, In-Kind & Volunteer Pathways
+- /apply : Eligibility-First Application Portals
+- /knowledge : Newsroom, Field Reports & Community Updates
+- /ebooks : Open-Access & Founding Edition Ebook Library
+- /seminars : Public Seminars & Learning Sessions
+- /faq : Plain-English Help Centre
+- /legal/ndpa-privacy : NDPA 2023 Privacy & Cookie Controls
+- /legal/terms : Terms of Use
+- /governance/donor-acceptance-policy : Donor Acceptance & Ethical Funding Policy (20% Single-Donor Cap)

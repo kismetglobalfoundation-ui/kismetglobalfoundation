@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kismet Global Foundation — Brand Identity Book (v2.0)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --indigo: #18244B;
+      --indigo-deep: #111A38;
+      --gold: #D8A63B;
+      --ochre: #9A6C13;
+      --parchment: #F6F2EA;
+      --white: #FFFFFF;
+      --slate: #46516F;
+      --cta: #C85A17;
+      --teal: #1F6E66;
+      --rule: #DDD6C7;
+      --rule-dark: rgba(246, 242, 234, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #0F1528;
+      color: var(--indigo);
+      font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    /* Floating Presentation Bar (hidden in print/PDF) */
+    .deck-bar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 14px 8px 18px;
+      border-radius: 999px;
+      background: rgba(17, 26, 56, 0.92);
+      border: 1px solid rgba(216, 166, 59, 0.35);
+      backdrop-filter: blur(12px);
+      color: var(--parchment);
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    .deck-brand {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 11px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .deck-counter {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      color: rgba(246, 242, 234, 0.78);
+      min-width: 52px;
+      text-align: center;
+    }
+    .deck-btn {
+      appearance: none;
+      border: 1px solid rgba(246, 242, 234, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--parchment);
+      font-family: "Manrope", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .deck-btn:hover { background: rgba(216, 166, 59, 0.2); border-color: var(--gold); }
+    .deck-btn-pdf {
+      background: var(--gold);
+      color: var(--indigo);
+      border-color: var(--gold);
+      font-weight: 800;
+    }
+    .deck-btn-pdf:hover { background: #E6BC5B; border-color: #E6BC5B; }
+
+    /* Deck Stage */
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 76px 28px 64px;
+    }
+
+    .slide {
+      position: relative;
+      width: min(1360px, 100%);
+      aspect-ratio: 16 / 9;
+      background: var(--parchment);
+      color: var(--indigo);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 46px 64px 36px;
+    }
+
+    .slide.dark {
+      background: var(--indigo);
+      color: var(--parchment);
+    }
+
+    /* Slide Header & Footer */
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 24px;
+    }
+    .slide.dark .slide-top { border-bottom-color: var(--rule-dark); }
+
+    .eyebrow {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+    .slide.dark .eyebrow { color: var(--gold); }
+
+    .slide-num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--slate);
+    }
+    .slide.dark .slide-num { color: rgba(246, 242, 234, 0.58); }
+
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      margin-top: 18px;
+      border-top: 1px solid var(--rule);
+      font-family: "Manrope", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+    }
+    .slide.dark .slide-foot {
+      border-top-color: var(--rule-dark);
+      color: rgba(246, 242, 234, 0.55);
+    }
+
+    h1, h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+    }
+    h2 { font-size: clamp(28px, 3vw, 44px); margin-bottom: 10px; }
+    h3 {
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    p { font-size: 15.5px; line-height: 1.55; color: var(--slate); }
+    .slide.dark p { color: rgba(246, 242, 234, 0.82); }
+
+    /* Cover Slide */
+    .slide-cover {
+      padding: 64px 76px 48px;
+      background: radial-gradient(ellipse at 86% 18%, rgba(216, 166, 59, 0.14), transparent 46%), var(--indigo);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cover-center {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 24px;
+      max-width: 820px;
+    }
+    .cover-logo { width: min(500px, 74%); height: auto; display: block; }
+    .cover-rule { width: 72px; height: 2px; background: var(--gold); }
+    .cover-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(40px, 4.4vw, 62px);
+      font-weight: 600;
+      color: var(--parchment);
+      line-height: 1.06;
+    }
+    .cover-sub {
+      font-family: "Manrope", sans-serif;
+      font-size: 16px;
+      color: rgba(246, 242, 234, 0.78);
+      max-width: 600px;
+      line-height: 1.6;
+    }
+    .cover-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule-dark);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(246, 242, 234, 0.65);
+    }
+    .cover-meta strong { color: var(--gold); font-weight: 600; }
+
+    /* Layouts */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; min-height: 0; }
+    .grid-media-left { display: grid; grid-template-columns: 1.48fr 0.82fr; gap: 32px; align-items: center; min-height: 0; }
+    .grid-media-right { display: grid; grid-template-columns: 0.82fr 1.48fr; gap: 32px; align-items: center; min-height: 0; }
+
+    .frame-img {
+      width: 100%;
+      height: 100%;
+      max-height: 510px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+      box-shadow: 0 12px 30px rgba(24, 36, 75, 0.1);
+      display: block;
+    }
+    .slide.dark .frame-img { border-color: var(--rule-dark); }
+
+    .frame-contain {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: var(--white);
+      border-radius: 6px;
+      border: 1px solid var(--rule);
+      padding: 16px;
+      display: block;
+    }
+
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+    .slide.dark .card {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--rule-dark);
+    }
+    .card-num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ochre);
+      letter-spacing: 0.14em;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .slide.dark .card-num { color: var(--gold); }
+
+    /* Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .swatch {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .swatch-chip { height: 132px; width: 100%; }
+    .swatch-body { padding: 14px; }
+    .swatch-hex {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--indigo);
+      margin-bottom: 2px;
+    }
+    .swatch-name {
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .swatch-use { font-size: 12.5px; line-height: 1.4; color: var(--slate); }
+
+    .spec-list { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-top: 12px; }
+    .spec-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: var(--slate);
+    }
+    .spec-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .spec-list strong { color: var(--indigo); font-weight: 700; }
+    .slide.dark .spec-list li { color: rgba(246, 242, 234, 0.84); }
+    .slide.dark .spec-list strong { color: var(--parchment); }
+
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 4px;
+      background: rgba(24, 36, 75, 0.06);
+      color: var(--indigo);
+      border: 1px solid var(--rule);
+    }
+    .slide.dark .pill {
+      background: rgba(216, 166, 59, 0.12);
+      color: var(--gold);
+      border-color: rgba(216, 166, 59, 0.3);
+    }
+
+    /* Video Container */
+    .video-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--parchment);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(216, 166, 59, 0.4);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+    }
+    .video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Print / PDF Export Rules */
+    @page {
+      size: 16in 9in;
+      margin: 0;
+    }
+    @media print {
+      html, body { background: #FFFFFF; }
+      .deck-bar { display: none !important; }
+      .deck { padding: 0; gap: 0; display: block; }
+      .slide {
+        width: 16in;
+        height: 9in;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+
+    @media (max-width: 980px) {
+      .slide { aspect-ratio: auto; padding: 28px 24px; }
+      .grid-2, .grid-media-left, .grid-media-right, .swatch-grid, .pillar-grid { grid-template-columns: 1fr; }
+      .deck-bar { width: calc(100% - 24px); justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="deck-bar" aria-label="Brand Book Controls">
+    <span class="deck-brand">Kismet Global Foundation · Brand Book</span>
+    <button class="deck-btn" id="prevBtn" type="button">← Prev</button>
+    <span class="deck-counter" id="slideCounter">01 / 11</span>
+    <button class="deck-btn" id="nextBtn" type="button">Next →</button>
+    <button class="deck-btn deck-btn-pdf" id="pdfBtn" type="button">Save / Export PDF</button>
+  </nav>
+
+  <main class="deck" id="deck">
+
+    <!-- SLIDE 01: COVER -->
+    <section class="slide dark slide-cover" data-slide="1">
+      <div class="eyebrow">Official Brand Identity Guidelines · Version 2.0 · Final 2-Mark System</div>
+      <div class="cover-center">
+        <!-- Exact sculpted Concept 08 Reversed Dark Wordmark -->
+        <svg class="cover-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 156" role="img" aria-label="Kismet Global Foundation">
+          <g fill="#F6F2EA">
+            <path d="M52 38 H82 V41.5 C75 42, 73 45, 73 51 V91 C73 97, 75 100, 82 100.5 V104 H52 V100.5 C59 100, 61 97, 61 91 V51 C61 45, 59 42, 52 41.5 Z"/>
+            <path d="M84 68 L91 60.5 L117 95 C120.5 99.5, 123 100.5, 128 100.8 V104 H102 V100.8 C106 100.5, 107.5 99, 105 95.5 Z"/>
+          </g>
+          <path d="M72.5 85 C73 61, 104 20, 174 17 C201 16, 224 23, 238 33 C221 26, 200 23, 174 25 C121 29, 86 64, 72.5 89 Z" fill="#D8A63B"/>
+          <text x="132" y="104" fill="#F6F2EA" font-family="'Cormorant Garamond', Georgia, serif" font-size="94" font-weight="700" letter-spacing="4.5">ISMET</text>
+          <text x="278" y="138" fill="#F6F2EA" font-family="'Manrope', sans-serif" font-size="18.5" font-weight="600" letter-spacing="6.8" text-anchor="middle">GLOBAL FOUNDATION</text>
+        </svg>
+        <div class="cover-rule"></div>
+        <h1 class="cover-title">Fortune, made fair.</h1>
+        <p class="cover-sub">
+          Visual Identity Standards, 2-Mark Logo Architecture, Typography, Color System,
+          Real-World Brand Mockups, Documentary Photography &amp; Motion Guidelines.
+        </p>
+      </div>
+      <div class="cover-meta">
+        <span><strong>Hub:</strong> Lagos &amp; Global South</span>
+        <span><strong>Marks:</strong> Concept 08 Wordmark + Clean Icon B1 (KGF)</span>
+        <span>December 2026</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 02: STRATEGY & 4 PILLARS -->
+    <section class="slide" data-slide="2">
+      <div class="slide-top">
+        <span class="eyebrow">01 / Brand Strategy &amp; Purpose</span>
+        <span class="slide-num">02 / 11</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h2>Where you are born should not decide what you can become.</h2>
+          <p style="margin: 14px 0 18px;">
+            <strong>Kismet</strong> means fortune. Kismet Global Foundation turns fortune from an accident
+            of birth into a fair start—pooling global generosity behind locally led programs and recycling
+            capital so every dollar works more than once.
+          </p>
+          <ul class="spec-list">
+            <li><strong>Mission:</strong> Pool the world's generosity to give every person a fair start in life: skills, capital, health, and energy.</li>
+            <li><strong>Positioning:</strong> A pooled, Global South-led fund built around trust and measured in the open.</li>
+            <li><strong>Tagline:</strong> <em>Fortune, made fair.</em></li>
+            <li><strong>Core Values:</strong> Fairness · Local First · Evidence · Transparency · Stewardship · Partnership · Courage.</li>
+          </ul>
+        </div>
+        <div class="pillar-grid">
+          <div class="card">
+            <span class="card-num">01 / SDGS 4, 5, 8</span>
+            <h3>Skills to Work</h3>
+            <p>Outcome-linked training and job pathways helping youth and women move into meaningful income.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">02 / SDGS 1, 5, 8, 9</span>
+            <h3>Capital Access</h3>
+            <p>Credit guarantees and recoverable capital unlocking finance for women-led and small businesses.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">03 / SDGS 2, 3, 6</span>
+            <h3>Healthy Communities</h3>
+            <p>Community-led primary care, nutrition, clean water, and sanitation built with local health partners.</p>
+          </div>
+          <div class="card">
+            <span class="card-num">04 / SDGS 7, 13, 2</span>
+            <h3>Clean Energy &amp; Resilience</h3>
+            <p>Reliable off-grid power and climate-resilient livelihoods for households, farms, and local enterprise.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Kismet Global Foundation · Brand Strategy</span>
+        <span>Fortune, made fair.</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 03: THE 2-MARK LOGO SYSTEM -->
+    <section class="slide" data-slide="3">
+      <div class="slide-top">
+        <span class="eyebrow">02 / The Locked Two-Mark Logo System</span>
+        <span class="slide-num">03 / 11</span>
+      </div>
+      <div class="grid-2" style="align-items: start;">
+        <div class="card" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="card-num">MARK 01 · PRIMARY INSTITUTIONAL WORDMARK (CONCEPT 08)</span>
+            <img class="frame-contain" src="file:///C:/Users/USER/.gemini/antigravity/brain/1fed71fd-1acf-49f2-b29c-c72eaeec44c6/.user_uploaded/media_1797879634307_60766a94.jpg" alt="Concept 08 Primary Wordmark" />
+            <ul class="spec-list" style="margin-top: 16px;">
+              <li><strong>Exact K Signature:</strong> The sweeping Sovereign Gold arc <em>replaces</em> the upper diagonal arm of the <strong>K</strong>—never place a floating arc over a standard K.</li>
+              <li><strong>Primary Use:</strong> Website header, billboards, annual reports, letterhead, totes, field polos &amp; summit stages.</li>
+              <li><strong>Minimum Size:</strong> 160px digital / 42mm print · Clear space: 1× cap-height of K.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card" style="height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <span class="card-num">MARK 02 · COMPACT STANDALONE MONOGRAM (CLEAN ICON B1)</span>
+            <img class="frame-contain" style="background: #18244B; padding: 10px;" src="file:///C:/Users/USER/.gemini/antigravity/brain/1fed71fd-1acf-49f2-b29c-c72eaeec44c6/.user_uploaded/media_1797879643587_9d65d2ca.jpg" alt="Clean Icon B1 KGF Monogram" />
+            <ul class="spec-list" style="margin-top: 16px;">
+              <li><strong>Exact K Signature:</strong> Sweeping gold arc starts at the <em>bottom-left serif foot</em> of the <strong>K</strong> and arches across <strong>G</strong> and <strong>F</strong>. Never add "FOUNDATION" below.</li>
+              <li><strong>Primary Use:</strong> Social avatars, favicon, tees, caps, business cards, notebooks, flasks, mugs &amp; lapel pins.</li>
+              <li><strong>Minimum Size:</strong> 32px icon / 16px favicon · Zero secondary seals or competing marks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Strictly Unified 2-Mark System · No Secondary Seals</span>
+        <span>Fortune, made fair.</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 04: COLOR SYSTEM -->
+    <section class="slide" data-slide="4">
+      <div class="slide-top">
+        <span class="eyebrow">03 / Color Architecture (60 / 30 / 10 Discipline)</span>
+        <span class="slide-num">04 / 11</span>
+      </div>
+      <div>
+        <h2>Quiet endowment gravitas with unmistakable action contrast.</h2>
+        <p>60% warm parchment ground, 30% structural deep midnight indigo, and 10% sovereign gold accents plus one exclusive terracotta donation CTA hue—engineered for WCAG 2.1 AA contrast across web and print.</p>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #18244B;"></div>
+            <div class="swatch-body">
+              <div class="swatch-hex">#18244B</div>
+              <div class="swatch-name">Deep Midnight Indigo</div>
+              <div class="swatch-use">30% Structural ink, heroes, billboards, apparel &amp; notebooks.</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #D8A63B;"></div>
+            <div class="swatch-body">
+              <div class="swatch-hex">#D8A63B</div>
+              <div class="swatch-name">Sovereign Warm Gold</div>
+              <div class="swatch-use">10% Sweeping K-arc, foil stamping, embroidery &amp; rules.</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #F6F2EA; border-bottom: 1px solid #DDD6C7;"></div>
+            <div class="swatch-body">
+              <div class="swatch-hex">#F6F2EA</div>
+              <div class="swatch-name">Warm Stone Parchment</div>
+              <div class="swatch-use">60% Page canvas, print reports, letterhead &amp; canvas totes.</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #C85A17;"></div>
+            <div class="swatch-body">
+              <div class="swatch-hex">#C85A17</div>
+              <div class="swatch-name">Terracotta CTA</div>
+              <div class="swatch-use">Reserved strictly for Donate &amp; Partner With Us buttons.</div>
+            </div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #1F6E66;"></div>
+            <div class="swatch-body">
+              <div class="swatch-hex">#1F6E66</div>
+              <div class="swatch-name">Deep Savanna Teal</div>
+              <div class="swatch-use">Verified impact charts, Clean Energy &amp; Capital Recycling data.</div>
+            </div>
+          </div>
+        </div>
+        <div class="tag-row">
+          <span class="pill">Accessible Gold Ink on Light: #9A6C13 (Burnished Ochre &gt;= 4.5:1)</span>
+          <span class="pill">Secondary Body Ink: #46516F (Slate Indigo)</span>
+          <span class="pill">Hairline Border: #DDD6C7 (Warm Limestone)</span>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>WCAG 2.1 AA Verified Contrast Tokens</span>
+        <span>Fortune, made fair.</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 05: TYPOGRAPHY & PRINT STATIONERY -->
+    <section class="slide" data-slide="5">
+      <div class="slide-top">
+        <span class="eyebrow">04 / Typography, Grid &amp; Executive Stationery</span>
+        <span class="slide-num">05 / 11</span>
+      </div>
+      <div class="grid-media-left">
+        <img class="frame-img" src="file:///C:/Users/USER/.gemini/antigravity/brain/1fed71fd-1acf-49f2-b29c-c72eaeec44c6/browser_sandbox/downloads/Brand_guidelines_presentation_sp__0bc24f33.jpg" alt="Typography, Palette and Executive Stationery Board" />
+        <div>
+          <h2>Editorial warmth meets Swiss clarity.</h2>
+          <ul class="spec-list">
+            <li><strong>Display Serif:</strong> <em>Cormorant Garamond</em> (600/700) for hero statements, billboards, and report covers.</li>
+            <li><strong>UI &amp; Subheads:</strong> <em>Manrope</em> (500–800, tabular figures) for navigation, buttons, and KPIs.</li>
+            <li><strong>Long-Form Body:</strong> <em>Source Sans 3</em> (400–600, 17–19px, 65ch max measure).</li>
+            <li><strong>Data &amp; SDG Tags:</strong> <em>IBM Plex Mono</em> (500/600) for pillar indices and grant IDs.</li>
+            <li><strong>Business Cards:</strong> 400gsm matte indigo cotton front with hot gold-foil <strong>Icon B1</strong>; parchment reverse with clean contact layout.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Print Grid: 12-Column Swiss Layout · 24mm A4 Margins</span>
+        <span>Fortune, made fair.</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 06: APPAREL & FIELD TEAM -->
+    <section class="slide" data-slide="6">
+      <div class="slide-top">
+        <span class="eyebrow">05 / Apparel &amp; Field Team Collection</span>
+        <span class="slide-num">06 / 11</span>
+      </div>
+      <div class="grid-media-right">
+        <div>
+          <h2>Dignified, wearable institutional apparel.</h2>
+          <p style="margin-bottom: 12px;">Zero noisy charity clichés—tailored garments crafted to look equally natural at a Lagos community pilot and a Geneva donor summit.</p>
+          <ul class="spec-list">
+            <li><strong>Crewneck T-Shirt (#18244B):</strong> 240–260gsm combed cotton; 68mm left-chest satin embroidery of <strong>Clean Icon B1 (KGF)</strong> in ivory &amp; sovereign gold.</li>
+            <li><strong>Field / Executive Polo (#F6F2EA):</strong> Piqué cotton with 85mm left-chest fine embroidery of <strong>Concept 08 Wordmark</strong>.</li>
+            <li><strong>Structured 6-Panel Cap:</strong> Brushed indigo cotton twill with 60mm centered <strong>Clean Icon B1</strong> embroidery.</li>
+            <li><strong>Summit Lanyard &amp; Badge:</strong> 20mm woven indigo/gold ribbon + matte delegate badge with <strong>Concept 08</strong> and <em>"FORTUNE, MADE FAIR."</em></li>
+          </ul>
+        </div>
+        <img class="frame-img" src="file:///C:/Users/USER/.gemini/antigravity/brain/1fed71fd-1acf-49f2-b29c-c72eaeec44c6/browser_sandbox/downloads/Kismet_Global_Foundation_apparel__eb072fa5.jpg" alt="Apparel and Field Team Mockups" />
+      </div>
+      <div class="slide-foot">
+        <span>Merch Production: Supply Vector SVGs from public/brand/</span>
+        <span>Fortune, made fair.</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 07: EXECUTIVE SOUVENIRS & ACCESSORIES -->
+    <section class="slide" data-slide="7">
+      <div class="slide-top">
+        <span class="eyebrow">06 / Executive Souvenirs &amp; Donor Welcome Kit</span>
+        <span class="slide-num">07 / 11</span>
+      </div>
+      <div class="grid-media-left">
+        <img class="frame-img" src="file:///C:/Users/USER/.gemini/antigravity/brain/1fed71fd-1acf-49f2-b29c-c72eaeec44c6/browser_sandbox/downloads/Foundation_donor_collection_on_s__3301a9c2.jpg" alt="Executive Souvenirs and Accessories Kit" />
+        <div>
+          <h2>Tactile keepsakes built to last.</h2>
+          <ul class="spec-list">
+            <li><strong>Canvas Tote Bag (12–14oz):</strong> Unobstructed 200mm screen-print of <strong>Concept 08 Wordmark</strong> in indigo + sovereign gold K-arc.</li>
+            <li><strong>A5 Linen Journal:</strong> Deep indigo cloth hardcover with 65mm matte gold-foil stamp of <strong>Clean Icon B1 (KGF)</strong>.</li>
+            <li><strong>Insulated Flask (500ml):</strong> Matte midnight indigo stainless steel printed with 52mm ivory-and-gold <strong>Icon B1</strong>.</li>
+            <li><strong>Stoneware Mug &amp; Brass Pin:</strong> Kiln-fired indigo/gold <strong>Icon B1</strong> mug + 24×15mm brushed brass &amp; indigo enamel lapel pin beside brass pen.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Foil Standard: Matte Sovereign Gold (Pantone 872 C)</span>
+        <span>Fortune, made fair.</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 08: BILLBOARD & DOCUMENTARY REALISM -->
+    <section class="slide" data-slide="8">
+      <div class="slide-top">
+        <span class="eyebrow">07 / Out-of-Home Billboard &amp; Documentary Photography</span>
+        <span class="slide-num">08 / 11</span>
+      </div>
+      <div class="grid-media-right">
+        <div>
+          <h2>Monumental clarity. Unretouched humanity.</h2>
+          <ul class="spec-list">
+            <li><strong>65 / 35 Billboard Grid:</strong> 65% Deep Midnight Indigo editorial statement left (headline &lt;= 10 words + tagline + reversed <strong>Concept 08</strong>) paired with 35% full-bleed portrait right.</li>
+            <li><strong>Ultra-Realistic Documentary Standard:</strong> Commission local photographers with informed consent. Keep skin texture, natural pores, sunlight sheen, and candid expression 100% real and unretouched.</li>
+            <li><strong>Zero Savior Framing:</strong> Eye-level portraits showing agency, skill, and leadership—never pity close-ups or staged handovers.</li>
+          </ul>
+        </div>
+        <img class="frame-img" src="file:///C:/Users/USER/.gemini/antigravity/brain/1fed71fd-1acf-49f2-b29c-c72eaeec44c6/browser_sandbox/downloads/Woman_standing_by_solar_panels_b279e348.jpg" alt="Lagos Metropolitan Billboard Mockup" />
+      </div>
+      <div class="slide-foot">
+        <span>Caption Standard: Location · Local Partner · Context</span>
+        <span>Fortune, made fair.</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 09: DIGITAL WEB & SOCIAL SYSTEM -->
+    <section class="slide" data-slide="9">
+      <div class="slide-top">
+        <span class="eyebrow">08 / Digital Web Layout, Social Media &amp; Events</span>
+        <span class="slide-num">09 / 11</span>
+      </div>
+      <div class="grid-media-left">
+        <img class="frame-img" src="file:///C:/Users/USER/.gemini/antigravity/brain/1fed71fd-1acf-49f2-b29c-c72eaeec44c6/browser_sandbox/downloads/KISMET_GLOBAL_FOUNDATION_desk_ph__764e7d98.jpg" alt="Digital Website, Instagram Profile and Summit Invitation Mockup" />
+        <div>
+          <h2>One coherent system across every screen.</h2>
+          <ul class="spec-list">
+            <li><strong>Website Architecture:</strong> Parchment header with <strong>Concept 08</strong>, Deep Indigo hero (<em>"Fortune, made fair."</em>), exclusive Terracotta CTA (<em>Partner With Us / Donate</em>), and 4 documentary pillar cards.</li>
+            <li><strong>Social Avatar (@kismetglobalfdn):</strong> Deep Midnight Indigo square featuring <strong>Clean Icon B1 (KGF)</strong> in ivory &amp; gold with generous padding for clean square &amp; circular crops.</li>
+            <li><strong>Summit Invitations:</strong> Heavy 350gsm cotton parchment featuring <strong>Concept 08</strong> verbatim.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Copy-Ready Social Bios: See SOCIAL-MEDIA-KIT.md</span>
+        <span>Fortune, made fair.</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: MOTION IDENTITY (VEO 3.1 REVEAL) -->
+    <section class="slide dark" data-slide="10">
+      <div class="slide-top">
+        <span class="eyebrow">09 / Motion Identity · Veo 3.1 1080p Logo Reveal</span>
+        <span class="slide-num">10 / 11</span>
+      </div>
+      <div class="grid-media-left">
+        <div class="video-wrap">
+          <video controls playsinline preload="metadata" poster="file:///C:/Users/USER/.gemini/antigravity/brain/1fed71fd-1acf-49f2-b29c-c72eaeec44c6/.user_uploaded/media_1797879634307_60766a94.jpg">
+            <source src="file:///C:/Users/USER/.gemini/antigravity/brain/1fed71fd-1acf-49f2-b29c-c72eaeec44c6/browser_sandbox/downloads/Kismet_Global_Foundation_logo_re__b58458b0_1080p.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div>
+          <h2 style="color: var(--parchment);">Quiet authority in motion.</h2>
+          <p style="margin-bottom: 14px;">Rendered in <strong>Google Flow Studio (Veo 3.1 · 1080p)</strong> locked directly to Concept 08 for YouTube intros, launch announcements, and summit stage screens.</p>
+          <ul class="spec-list">
+            <li><strong>0.0–2.0s:</strong> Luminous sovereign gold dawn arc sweeps smoothly upward across warm textured parchment.</li>
+            <li><strong>2.0–5.0s:</strong> Deep indigo serif <em>KISMET</em> and tracked <em>GLOBAL FOUNDATION</em> resolve seamlessly around the golden K-arc.</li>
+            <li><strong>Sound Design:</strong> Warm cello harmonic swell resolving into calm acoustic stillness—zero flashy whooshes.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>Master File: 1080p MP4 · Press Play in Browser View</span>
+        <span>Fortune, made fair.</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: VOICE, LEXICON & SIGN-OFF -->
+    <section class="slide dark" data-slide="11">
+      <div class="slide-top">
+        <span class="eyebrow">10 / Editorial Voice &amp; Launch Sign-Off</span>
+        <span class="slide-num">11 / 11</span>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h2 style="color: var(--parchment);">Plain-spoken. Evidence-led. Zero savior language.</h2>
+          <p style="margin: 12px 0 18px;">
+            Every word we publish reinforces local agency and open accountability—clearly distinguishing
+            pilot targets from audited results and publishing what works alongside what does not.
+          </p>
+          <div class="card" style="margin-bottom: 14px;">
+            <span class="card-num">UNIVERSAL SOCIAL BIO (154 CHARS)</span>
+            <p style="color: var(--parchment); font-size: 15px;">
+              "Fortune, made fair. Pooling global generosity for locally led skills, capital, health &amp;
+              clean energy—so birthplace never decides your future. Lagos &amp; Global."
+            </p>
+          </div>
+          <div class="tag-row">
+            <span class="pill">Say: Partners &amp; Communities</span>
+            <span class="pill">Avoid: Beneficiaries / Rescue</span>
+            <span class="pill">Handle: @kismetglobalfdn</span>
+          </div>
+        </div>
+        <div class="card" style="padding: 28px;">
+          <span class="card-num">PRE-LAUNCH GOVERNANCE &amp; ASSET SIGN-OFF</span>
+          <ul class="spec-list">
+            <li><strong>Identity System:</strong> Concept 08 Primary Wordmark + Clean Icon B1 (KGF) locked across web, print, merch, and motion.</li>
+            <li><strong>Production Vector Pack:</strong> Light, dark, and favicon SVGs stored in <code style="color: var(--gold);">public/brand/</code>.</li>
+            <li><strong>Legal Clearance:</strong> Complete trademark and corporate registry clearance in Nigeria (CAC) &amp; international anchor jurisdictions before large print runs.</li>
+            <li><strong>Approval Authority:</strong> Founder &amp; Board Chair · Kismet Global Foundation.</li>
+          </ul>
+          <div style="margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--rule-dark); display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--gold);">
+            <span>KISMET GLOBAL FOUNDATION</span>
+            <span>FORTUNE, MADE FAIR.</span>
+          </div>
+        </div>
+      </div>
+      <div class="slide-foot">
+        <span>End of Brand Identity Book · Version 2.0</span>
+        <span>Press "Save / Export PDF" for 16:9 Executive PDF</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("slideCounter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const pdfBtn = document.getElementById("pdfBtn");
+    let current = 0;
+
+    function updateCounter() {
+      const idx = String(current + 1).padStart(2, "0");
+      const total = String(slides.length).padStart(2, "0");
+      counter.textContent = `${idx} / ${total}`;
+    }
+
+    function goTo(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      slides[current].scrollIntoView({ behavior: "smooth", block: "center" });
+      updateCounter();
+    }
+
+    prevBtn.addEventListener("click", () => goTo(current - 1));
+    nextBtn.addEventListener("click", () => goTo(current + 1));
+    pdfBtn.addEventListener("click", () => window.print());
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "PageDown") goTo(current + 1);
+      if (e.key === "ArrowLeft" || e.key === "PageUp") goTo(current - 1);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          current = slides.indexOf(entry.target);
+          updateCounter();
+        }
+      });
+    }, { threshold: 0.55 });
+
+    slides.forEach((s) => observer.observe(s));
+    updateCounter();
+  </script>
+</body>
+</html>

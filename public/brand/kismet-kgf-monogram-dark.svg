@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+  <title id="title">KGF — Editorial Monogram Avatar (Dark, Icon B1)</title>
+  <desc id="desc">Deep midnight indigo square social avatar featuring the parchment white editorial serif monogram KGF where the sweeping sovereign gold arc originates from the bottom-left foot of the K and arches over G and F.</desc>
+  <rect width="320" height="320" fill="#18244B"/>
+  <g transform="translate(0, 50)">
+    <g fill="#F6F2EA">
+      <path d="M40 72 H72 V75.5 C65 76, 63 79, 63 85 V106 C58 117, 54 129, 51 142 V85 C51 79, 49 76, 40 75.5 Z"/>
+      <path d="M62 146 L68 156.5 H75 V160 H60 Z"/>
+      <path d="M74 114 L82 104 L112 150 C115.5 155, 118 156.5, 123 157 V160 H95 V157 C99.5 156.5, 100.5 154.5, 97.5 150 Z"/>
+    </g>
+    <path d="M38 160 V156.5 C45 155.5, 48.5 152, 51.5 142 C63 102, 106 43, 186 41 C224 40, 254 53, 274 71 C252 57, 224 51, 187 53 C121 56, 78 106, 64 148 C62.5 153, 64.5 156, 71 156.5 V160 Z" fill="#D8A63B"/>
+    <text x="122" y="160" fill="#F6F2EA" font-family="'Cormorant Garamond', 'Playfair Display', 'Times New Roman', Georgia, serif" font-size="116" font-weight="700" letter-spacing="1">GF</text>
+  </g>
+</svg>

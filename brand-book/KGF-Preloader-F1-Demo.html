@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kismet Global Foundation — Preloader Demo (The Kismet Spark F1-C)</title>
+    <link rel="icon" type="image/svg+xml" href="../public/brand/kismet-spark-favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* =====================================================================
+         DROP-IN KGF PRELOADER STYLES (Copy straight into your index page CSS)
+         ===================================================================== */
+      :root {
+        --kgf-indigo: #18244b;
+        --kgf-parchment: #f6f2ea;
+        --kgf-gold: #d8a63b;
+        --kgf-slate: #46516f;
+        --kgf-rule: #ddd6c7;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      .kgf-preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 22px;
+        background: var(--kgf-indigo);
+        color: var(--kgf-parchment);
+        transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.65s ease;
+      }
+
+      .kgf-preloader.is-light {
+        background: var(--kgf-parchment);
+        color: var(--kgf-indigo);
+      }
+
+      .kgf-preloader.is-hidden {
+        opacity: 0;
+        transform: translateY(-10px);
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .kgf-preloader__mark {
+        width: 92px;
+        height: 92px;
+        overflow: visible;
+      }
+
+      .kgf-preloader__ink {
+        fill: var(--kgf-parchment);
+        transition: fill 0.3s ease;
+      }
+
+      .kgf-preloader.is-light .kgf-preloader__ink {
+        fill: var(--kgf-indigo);
+      }
+
+      .kgf-preloader__gold {
+        fill: var(--kgf-gold);
+      }
+
+      /* Choreographed 7-element F1-C motion:
+         1) Humanity blooms first at the core (human-y + human-head)
+         2) Grounded foundation shards lock around the person (pillar-top, pillar-bottom, leg-right)
+         3) Sovereign Gold rising dawn spear & spark diamond ignite upward-right */
+      .kgf-shard {
+        transform-box: fill-box;
+        transform-origin: center;
+        will-change: transform, opacity;
+      }
+
+      .kgf-preloader.is-animating #human-y {
+        animation: kgf-core-y 2.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .kgf-preloader.is-animating #human-head {
+        animation: kgf-core-head 2.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .kgf-preloader.is-animating #pillar-top {
+        animation: kgf-in-ul 2.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .kgf-preloader.is-animating #pillar-bottom {
+        animation: kgf-in-ll 2.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .kgf-preloader.is-animating #leg-right {
+        animation: kgf-in-lr 2.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .kgf-preloader.is-animating #dawn-spear {
+        animation: kgf-gold-spear 2.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+      .kgf-preloader.is-animating #spark-diamond {
+        animation: kgf-gold-spark 2.0s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+
+      @keyframes kgf-core-y {
+        0% { opacity: 0; transform: translateY(7px) scale(0.76); }
+        18%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+        100% { opacity: 0.4; transform: translateY(2px) scale(0.94); }
+      }
+      @keyframes kgf-core-head {
+        0%, 6% { opacity: 0; transform: translateY(6px) scale(0.5); }
+        22% { opacity: 1; transform: translateY(-1.5px) scale(1.1); }
+        32%, 82% { opacity: 1; transform: translateY(0) scale(1); }
+        100% { opacity: 0.4; transform: scale(0.85); }
+      }
+      @keyframes kgf-in-ul {
+        0%, 10% { opacity: 0; transform: translate(-12px, -10px) scale(0.9); }
+        32%, 82% { opacity: 1; transform: translate(0, 0) scale(1); }
+        100% { opacity: 0.35; transform: translate(-4px, -3px) scale(0.97); }
+      }
+      @keyframes kgf-in-ll {
+        0%, 14% { opacity: 0; transform: translate(-12px, 10px) scale(0.9); }
+        36%, 82% { opacity: 1; transform: translate(0, 0) scale(1); }
+        100% { opacity: 0.35; transform: translate(-4px, 3px) scale(0.97); }
+      }
+      @keyframes kgf-in-lr {
+        0%, 18% { opacity: 0; transform: translate(10px, 12px) scale(0.9); }
+        40%, 82% { opacity: 1; transform: translate(0, 0) scale(1); }
+        100% { opacity: 0.35; transform: translate(3px, 4px) scale(0.97); }
+      }
+      @keyframes kgf-gold-spear {
+        0%, 24% { opacity: 0; transform: translate(-14px, 14px) scale(0.82); }
+        52% { opacity: 1; transform: translate(2.5px, -2.5px) scale(1.04); }
+        66%, 84% { opacity: 1; transform: translate(0, 0) scale(1); }
+        100% { opacity: 0.4; transform: translate(-5px, 5px) scale(0.94); }
+      }
+      @keyframes kgf-gold-spark {
+        0%, 30% { opacity: 0; transform: scale(0.45) rotate(-18deg); }
+        58% { opacity: 1; transform: scale(1.08) rotate(0deg); }
+        70%, 84% { opacity: 1; transform: scale(1) rotate(0deg); }
+        100% { opacity: 0.35; transform: scale(0.84) rotate(0deg); }
+      }
+
+      .kgf-preloader__wording {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        text-align: center;
+      }
+
+      .kgf-preloader__tagline {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        opacity: 0.94;
+      }
+
+      .kgf-preloader__eyebrow {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--kgf-gold);
+      }
+
+      .kgf-preloader.is-light .kgf-preloader__eyebrow {
+        color: #9a6c13;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .kgf-preloader.is-animating .kgf-shard {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      }
+
+      /* =====================================================================
+         DEMO PAGE CANVAS (Shows smooth handoff onto your index page)
+         ===================================================================== */
+      body {
+        min-height: 100vh;
+        background: var(--kgf-parchment);
+        color: var(--kgf-indigo);
+        font-family: 'Manrope', sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 36px 24px 96px;
+      }
+
+      .demo-hero {
+        max-width: 720px;
+        text-align: center;
+      }
+
+      .demo-hero img {
+        width: min(360px, 78vw);
+        height: auto;
+        margin-bottom: 24px;
+      }
+
+      .demo-hero h1 {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: clamp(40px, 6vw, 62px);
+        font-weight: 700;
+        line-height: 1.04;
+        margin-bottom: 14px;
+      }
+
+      .demo-hero p {
+        font-size: 16px;
+        line-height: 1.65;
+        color: var(--kgf-slate);
+        margin-bottom: 26px;
+      }
+
+      .dock {
+        position: fixed;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10000;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--kgf-rule);
+        padding: 10px 14px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(24, 36, 75, 0.14);
+      }
+
+      .dock button {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: 1px solid var(--kgf-indigo);
+        background: var(--kgf-indigo);
+        color: var(--kgf-parchment);
+        cursor: pointer;
+      }
+
+      .dock button.secondary {
+        background: transparent;
+        color: var(--kgf-indigo);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== DROP-IN PRELOADER START ==================== -->
+    <div
+      id="kgf-preloader"
+      class="kgf-preloader is-animating"
+      role="status"
+      aria-live="polite"
+      aria-label="Loading Kismet Global Foundation"
+    >
+      <svg
+        class="kgf-preloader__mark"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 200 200"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          id="pillar-top"
+          class="kgf-shard kgf-preloader__ink"
+          d="M 74.10 23.80 Q 74.10 16.60 68.55 21.19 L 43.85 41.61 Q 40.00 44.80 40.00 49.80 L 40.00 90.50 Q 40.00 95.10 44.60 95.10 L 48.60 95.10 Q 53.20 95.10 56.45 91.85 L 70.56 77.74 Q 74.10 74.20 74.10 69.20 Z"
+        />
+        <path
+          id="pillar-bottom"
+          class="kgf-shard kgf-preloader__ink"
+          d="M 44.60 104.90 Q 40.00 104.90 40.00 109.50 L 40.00 150.20 Q 40.00 155.20 43.85 158.39 L 68.55 178.81 Q 74.10 183.40 74.10 176.20 L 74.10 130.80 Q 74.10 125.80 70.56 122.26 L 56.45 108.15 Q 53.20 104.90 48.60 104.90 Z"
+        />
+        <path
+          id="leg-right"
+          class="kgf-shard kgf-preloader__ink"
+          d="M 111.49 108.59 Q 108.10 105.20 104.71 108.59 L 87.44 125.86 Q 83.90 129.40 83.90 134.40 L 83.90 169.60 Q 83.90 177.60 89.56 171.94 L 128.81 132.69 Q 132.20 129.30 128.81 125.91 Z"
+        />
+        <path
+          id="dawn-spear"
+          class="kgf-shard kgf-preloader__gold"
+          d="M 152.17 27.54 Q 159.80 16.40 148.59 23.93 L 86.08 65.92 Q 82.10 68.60 85.49 71.99 L 103.61 90.11 Q 107.00 93.50 109.71 89.54 Z"
+        />
+        <path
+          id="spark-diamond"
+          class="kgf-shard kgf-preloader__gold"
+          d="M 142.25 80.95 Q 139.00 77.70 135.75 80.95 L 119.95 96.75 Q 116.70 100.00 119.95 103.25 L 135.75 119.05 Q 139.00 122.30 142.25 119.05 L 158.05 103.25 Q 161.30 100.00 158.05 96.75 Z"
+        />
+        <circle
+          id="human-head"
+          class="kgf-shard kgf-preloader__gold"
+          cx="80.45"
+          cy="88.85"
+          r="5.75"
+        />
+        <path
+          id="human-y"
+          class="kgf-shard kgf-preloader__ink"
+          d="M 81.66 99.60 Q 80.45 100.30 79.24 99.60 L 68.73 93.55 Q 67.00 92.55 65.58 93.96 L 62.51 97.00 Q 60.95 98.55 62.81 99.72 L 74.91 107.31 Q 76.10 108.05 76.10 109.45 L 76.10 115.70 Q 76.10 117.30 77.26 118.40 L 79.00 120.07 Q 80.45 121.45 81.90 120.07 L 83.64 118.40 Q 84.80 117.30 84.80 115.70 L 84.80 109.45 Q 84.80 108.05 85.99 107.31 L 98.09 99.72 Q 99.95 98.55 98.39 97.00 L 95.32 93.96 Q 93.90 92.55 92.17 93.55 Z"
+        />
+      </svg>
+      <div class="kgf-preloader__wording">
+        <span class="kgf-preloader__eyebrow">Kismet Global Foundation</span>
+        <span class="kgf-preloader__tagline">Fortune, made fair.</span>
+      </div>
+    </div>
+    <!-- ===================== DROP-IN PRELOADER END ===================== -->
+
+    <main class="demo-hero">
+      <img src="../public/brand/png/kismet-global-foundation-logo.png" alt="Kismet Global Foundation" />
+      <h1>Fortune, made fair.</h1>
+      <p>
+        The <strong>Kismet Spark (F1-C)</strong> preloader above is pure inline SVG + CSS (&lt; 4.5 KB, zero
+        external libraries) so it renders on Frame 1 before JavaScript loads—humanity blooms first at the
+        center, foundation shards lock around it, and the golden dawn ignites upward-right.
+      </p>
+    </main>
+
+    <div class="dock">
+      <button onclick="replayPreloader(false)">Replay Reveal (1.6s)</button>
+      <button class="secondary" onclick="replayPreloader(true)">Hold Loop</button>
+      <button class="secondary" onclick="toggleTheme()">Toggle Dark / Light</button>
+    </div>
+
+    <script>
+      const preloader = document.getElementById('kgf-preloader');
+      let hideTimer = null;
+
+      function replayPreloader(stayOpen) {
+        clearTimeout(hideTimer);
+        preloader.classList.remove('is-hidden', 'is-animating');
+        void preloader.offsetWidth; // restart CSS keyframes cleanly
+        preloader.classList.add('is-animating');
+        if (!stayOpen) {
+          hideTimer = setTimeout(() => {
+            preloader.classList.add('is-hidden');
+          }, 1650);
+        }
+      }
+
+      function toggleTheme() {
+        preloader.classList.toggle('is-light');
+        replayPreloader(true);
+      }
+
+      // Production handoff: keep minimum brand beat (~1.4s) after load, then fade out cleanly
+      window.addEventListener('load', () => {
+        hideTimer = setTimeout(() => {
+          preloader.classList.add('is-hidden');
+        }, 1650);
+      });
+    </script>
+  </body>
+</html>
