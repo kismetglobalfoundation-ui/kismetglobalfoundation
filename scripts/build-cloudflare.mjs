@@ -32,7 +32,9 @@ const RESEND_FROM_EMAIL =
   process.env.RESEND_FROM_EMAIL || 'Kismet Global Foundation <onboarding@resend.dev>';
 const CONTACT_TO_EMAIL =
   process.env.CONTACT_TO_EMAIL || 'kismetglobalfoundation@gmail.com';
-const CUSTOM_DOMAINS = (process.env.CLOUDFLARE_CUSTOM_DOMAINS || '')
+const CUSTOM_DOMAINS = (
+  process.env.CLOUDFLARE_CUSTOM_DOMAINS ?? 'kismetglobalfoundation.org,www.kismetglobalfoundation.org'
+)
   .split(',')
   .map((d) => d.trim())
   .filter(Boolean);

@@ -251,8 +251,8 @@ export function FullBleedHeroCarousel({
             })}
           </div>
 
-          {/* Tactile Prev/Next Buttons */}
-          <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
+          {/* Tactile Prev/Next Buttons (left-aligned on mobile to stay clear of floating bottom-right chat launchers) */}
+          <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
             <button
               type="button"
               onClick={prev}

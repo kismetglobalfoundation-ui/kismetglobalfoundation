@@ -42,7 +42,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || '340e47220869acfdb40db6b4b9918049' }}
           RESEND_FROM_EMAIL: ${{ vars.RESEND_FROM_EMAIL || 'Kismet Global Foundation <onboarding@resend.dev>' }}
           CONTACT_TO_EMAIL: ${{ vars.CONTACT_TO_EMAIL || 'kismetglobalfoundation@gmail.com' }}
-          CLOUDFLARE_CUSTOM_DOMAINS: ${{ vars.CLOUDFLARE_CUSTOM_DOMAINS || '' }}
+          CLOUDFLARE_CUSTOM_DOMAINS: ${{ vars.CLOUDFLARE_CUSTOM_DOMAINS || 'kismetglobalfoundation.org,www.kismetglobalfoundation.org' }}
         run: npm run cf:build
 
       - name: Deploy via Cloudflare CLI (cf)
