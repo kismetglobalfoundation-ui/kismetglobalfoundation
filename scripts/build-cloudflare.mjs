@@ -29,9 +29,9 @@ const CLOUDFLARE_ACCOUNT_ID =
 const WORKER_NAME = process.env.CLOUDFLARE_WORKER_NAME || 'kismet-global-foundation';
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://kismetglobalfoundation.org';
 const RESEND_FROM_EMAIL =
-  process.env.RESEND_FROM_EMAIL || 'Kismet Global Foundation <onboarding@resend.dev>';
+  process.env.RESEND_FROM_EMAIL || 'Kismet Global Foundation <hello@kismetglobalfoundation.org>';
 const CONTACT_TO_EMAIL =
-  process.env.CONTACT_TO_EMAIL || 'kismetglobalfoundation@gmail.com';
+  process.env.CONTACT_TO_EMAIL || 'hello@kismetglobalfoundation.org';
 const CUSTOM_DOMAINS = (
   process.env.CLOUDFLARE_CUSTOM_DOMAINS ?? 'kismetglobalfoundation.org,www.kismetglobalfoundation.org'
 )

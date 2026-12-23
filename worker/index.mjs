@@ -117,8 +117,8 @@ async function handleContactPost(request, env) {
   }
 
   const fromEmail =
-    env.RESEND_FROM_EMAIL || 'Kismet Global Foundation <onboarding@resend.dev>';
-  const toEmail = env.CONTACT_TO_EMAIL || 'kismetglobalfoundation@gmail.com';
+    env.RESEND_FROM_EMAIL || 'Kismet Global Foundation <hello@kismetglobalfoundation.org>';
+  const toEmail = env.CONTACT_TO_EMAIL || 'hello@kismetglobalfoundation.org';
   const siteUrl = env.SITE_URL || 'https://kismetglobalfoundation.org';
 
   const textLines = [
