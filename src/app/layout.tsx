@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cormorant_Garamond, IBM_Plex_Mono, Manrope, Source_Sans_3 } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { SITE_CONFIG } from '@/data/site-config';
 import { getOrganizationJsonLd } from '@/lib/seo';
@@ -38,33 +38,42 @@ export const metadata: Metadata = {
   },
 };
 
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['600', '700'],
-  style: ['normal', 'italic'],
+const cormorantGaramond = localFont({
+  src: [
+    { path: '../assets/fonts/cormorant-garamond-latin-normal.woff2', weight: '600 700', style: 'normal' },
+    { path: '../assets/fonts/cormorant-garamond-latin-italic.woff2', weight: '600', style: 'italic' },
+  ],
   display: 'swap',
   variable: '--font-cormorant',
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
 });
 
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
+const manrope = localFont({
+  src: '../assets/fonts/manrope-latin-variable.woff2',
+  weight: '500 800',
+  style: 'normal',
   display: 'swap',
   variable: '--font-manrope',
+  fallback: ['Avenir Next', 'Segoe UI', 'sans-serif'],
 });
 
-const sourceSans3 = Source_Sans_3({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const sourceSans3 = localFont({
+  src: '../assets/fonts/source-sans-3-latin-variable.woff2',
+  weight: '400 600',
+  style: 'normal',
   display: 'swap',
   variable: '--font-source-sans',
+  fallback: ['Segoe UI', 'Arial', 'sans-serif'],
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['500', '600'],
+const ibmPlexMono = localFont({
+  src: [
+    { path: '../assets/fonts/ibm-plex-mono-latin-500.woff2', weight: '500', style: 'normal' },
+    { path: '../assets/fonts/ibm-plex-mono-latin-600.woff2', weight: '600', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--font-ibm-mono',
+  fallback: ['Consolas', 'monospace'],
 });
 
 const FONT_CLASS_NAMES = `${cormorantGaramond.variable} ${manrope.variable} ${sourceSans3.variable} ${ibmPlexMono.variable}`;
