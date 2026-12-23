@@ -34,7 +34,9 @@ export default function DonorAcceptancePolicyPage() {
         <RoughPaperEdge position="top" tone="parchment" seed={1} />
         <RoughPaperEdge position="bottom" tone="parchment" seed={2} />
         <img
-          src="/textures/splash-brush-sweep.png"
+          src="/textures/splash-brush-sweep.webp"
+          loading="lazy"
+          decoding="async"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute -top-20 -right-24 w-[440px] sm:w-[600px] h-auto opacity-42 rotate-12"

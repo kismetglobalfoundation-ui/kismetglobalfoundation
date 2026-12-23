@@ -86,28 +86,52 @@ export function FairStartComparisonSlider() {
   const [splitPct, setSplitPct] = useState(52);
   const [dragging, setDragging] = useState(false);
   const [interacted, setInteracted] = useState(false);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const beforeClipRef = useRef<HTMLDivElement>(null);
+  const handleLineRef = useRef<HTMLDivElement>(null);
 
   const story = STORIES[activeIdx] ?? STORIES[0];
   const beforeRec = PEXELS_MANIFEST[story.beforePhotoKey];
   const afterRec = PEXELS_MANIFEST[story.afterPhotoKey];
 
-  // Subtle living breathing sweep until the visitor interacts
+  // Observe visibility so the breathing animation ONLY runs while on-screen
   useEffect(() => {
-    if (interacted) return;
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => setInView(entries.some((e) => e.isIntersecting)),
+      { rootMargin: '80px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Zero-re-render GPU breathing sweep (mutates clip-path & left via refs, only while visible)
+  useEffect(() => {
+    if (interacted || !inView) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return;
     }
     let rafId = 0;
     const start = performance.now();
     const tick = (now: number) => {
-      const t = (now - start) / 1000;
-      setSplitPct(50 + Math.sin(t * 1.15) * 16);
+      if (!document.hidden) {
+        const t = (now - start) / 1000;
+        const pct = 50 + Math.sin(t * 1.15) * 16;
+        if (beforeClipRef.current) {
+          beforeClipRef.current.style.clipPath = `inset(0 ${(100 - pct).toFixed(2)}% 0 0)`;
+        }
+        if (handleLineRef.current) {
+          handleLineRef.current.style.left = `${pct.toFixed(2)}%`;
+        }
+      }
       rafId = requestAnimationFrame(tick);
     };
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [interacted, activeIdx]);
+  }, [interacted, inView, activeIdx]);
 
   const updateFromClientX = (clientX: number) => {
     const el = stageRef.current;
@@ -119,6 +143,7 @@ export function FairStartComparisonSlider() {
 
   return (
     <section
+      ref={sectionRef}
       id="fair-start-slider"
       aria-labelledby="fair-start-slider-heading"
       className="kgf-paper-surface relative overflow-hidden py-24 sm:py-28"
@@ -197,7 +222,7 @@ export function FairStartComparisonSlider() {
               }}
               onPointerUp={() => setDragging(false)}
               onPointerCancel={() => setDragging(false)}
-              className="kgf-polaroid relative aspect-[16/10.5] w-full select-none touch-none cursor-ew-resize overflow-hidden"
+              className="kgf-polaroid relative aspect-[4/3] sm:aspect-[16/10.5] w-full select-none touch-none cursor-ew-resize overflow-hidden"
             >
               <div className="relative h-full w-full overflow-hidden rounded-[4px] bg-[#101936]">
                 {/* Right / Under Layer: AFTER (Vibrant Fair Start) */}
@@ -215,6 +240,7 @@ export function FairStartComparisonSlider() {
 
                 {/* Left / Clipped Layer: BEFORE (Muted Hurdle) */}
                 <div
+                  ref={beforeClipRef}
                   className="absolute inset-0 pointer-events-none"
                   style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
                 >
@@ -257,6 +283,7 @@ export function FairStartComparisonSlider() {
 
                 {/* Glowing Sovereign Gold Divider Line + Draggable Handle */}
                 <div
+                  ref={handleLineRef}
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-y-0 z-20 w-[3px] -translate-x-1/2 bg-[#D8A63B] shadow-[0_0_24px_rgba(216,166,59,0.85)]"
                   style={{ left: `${splitPct}%` }}

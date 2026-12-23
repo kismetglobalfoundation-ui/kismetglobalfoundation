@@ -275,7 +275,7 @@ export function GlobalHeader() {
           </nav>
 
           {/* Right Actions: Theme Switcher + Currency + Join + Donate + Reduced-Viewport-Only MENU */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
@@ -316,7 +316,7 @@ export function GlobalHeader() {
 
             <Link
               href={donateHref}
-              className="kgf-cta-primary !min-h-[44px] !px-4 sm:!px-5 !py-2 !text-[1.167rem] whitespace-nowrap"
+              className="kgf-cta-primary !min-h-[42px] sm:!min-h-[44px] !px-3.5 sm:!px-5 !py-2 !text-sm sm:!text-[1.1rem] whitespace-nowrap"
             >
               Donate
             </Link>

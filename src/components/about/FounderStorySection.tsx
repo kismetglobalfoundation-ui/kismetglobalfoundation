@@ -22,13 +22,17 @@ export function FounderStorySection() {
 
       {/* Layered Hand-Painted Brush Washes at Outer Wall Edges for Tactile Depth */}
       <img
-        src="/textures/splash-brush-sweep.png"
+        src="/textures/splash-brush-sweep.webp"
+        loading="lazy"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="pointer-events-none select-none absolute -top-20 -right-24 w-[440px] sm:w-[620px] h-auto opacity-45 rotate-12"
       />
       <img
-        src="/textures/splash-earthy-burst.png"
+        src="/textures/splash-earthy-burst.webp"
+        loading="lazy"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="pointer-events-none select-none absolute -bottom-24 -left-24 w-[420px] sm:w-[580px] h-auto opacity-40 -rotate-6"

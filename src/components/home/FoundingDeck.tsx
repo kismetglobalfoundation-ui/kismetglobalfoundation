@@ -99,7 +99,9 @@ export function FoundingDeck() {
       <RoughPaperEdge position="bottom" tone="parchment" seed={2} />
       {/* Earthy Paint Spray Corner Accents */}
       <img
-        src="/textures/splash-brush-sweep.png"
+        src="/textures/splash-brush-sweep.webp"
+        loading="lazy"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="pointer-events-none select-none absolute -top-24 -right-20 w-[440px] sm:w-[620px] h-auto opacity-55 rotate-12"

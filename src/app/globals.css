@@ -35,7 +35,7 @@
     margin: 0;
     background-color: var(--kgf-parchment);
     /* Authentic baked fibrous cold-press watercolor parchment paper (Ed Sheeran Foundation craft) */
-    background-image: url('/textures/paper-parchment.jpg');
+    background-image: url('/textures/paper-parchment.webp');
     background-repeat: repeat;
     background-size: 640px 640px;
     color: var(--kgf-indigo);
@@ -95,27 +95,39 @@
 }
 
 /* ==========================================================================
-   KISMET SPARK F1-C PRELOADER (From brand-book/KGF-Preloader-F1-Demo.html)
+   KISMET SPARK F1-C PRELOADER (Immersive First-Visit Entry + Therapeutic Interval Curtain)
    ========================================================================== */
+html.kgf-entry-pending body {
+  overflow: hidden;
+}
+
+html.kgf-entry-pending::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: radial-gradient(ellipse 84% 72% at 50% 46%, #1D2D5E 0%, #142044 50%, #0B1226 100%);
+  pointer-events: none;
+}
+
 .kgf-preloader {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  background: #18244B;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse 84% 72% at 50% 46%, #1D2D5E 0%, #142044 50%, #0B1226 100%);
   color: #F6F2EA;
   cursor: pointer;
+  overflow: hidden;
   clip-path: inset(0% 0% 0% 0%);
-  transition: clip-path 0.72s cubic-bezier(0.76, 0, 0.24, 1),
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.72s ease;
+  transition:
+    clip-path 0.96s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.96s ease;
 }
 
-.kgf-preloader.is-index-entry {
+.kgf-preloader.is-immersive-entry {
   animation: none;
 }
 
@@ -126,26 +138,52 @@
   pointer-events: none;
 }
 
+.kgf-preloader__stage {
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kgf-preloader.is-hidden .kgf-preloader__stage {
+  transform: translateY(-34px) scale(0.95);
+  opacity: 0;
+}
+
 .kgf-preloader__mark {
   width: 112px;
   height: 112px;
   overflow: visible;
 }
 
-.kgf-preloader__mark--entry {
-  animation: kgf-logo-bloom 2.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.kgf-preloader__mark--immersive {
+  width: clamp(132px, 17vw, 184px);
+  height: clamp(132px, 17vw, 184px);
+  animation: kgf-logo-bloom-immersive 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .kgf-preloader__mark--route {
   width: 96px;
   height: 96px;
-  animation: kgf-logo-bloom-fast 0.92s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: kgf-logo-bloom-fast 0.96s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes kgf-logo-bloom {
-  0%, 62% { filter: drop-shadow(0 0 0 rgba(216, 166, 59, 0)); transform: scale(1); }
-  82% { filter: drop-shadow(0 0 28px rgba(216, 166, 59, 0.85)) drop-shadow(0 0 10px rgba(246, 242, 234, 0.55)); transform: scale(1.06); }
-  100% { filter: drop-shadow(0 0 18px rgba(216, 166, 59, 0.55)); transform: scale(1.02); }
+@keyframes kgf-logo-bloom-immersive {
+  0%, 42% {
+    filter: drop-shadow(0 0 0 rgba(216, 166, 59, 0));
+    transform: scale(0.96);
+  }
+  68% {
+    filter: drop-shadow(0 0 38px rgba(216, 166, 59, 0.9)) drop-shadow(0 0 14px rgba(246, 242, 234, 0.55));
+    transform: scale(1.06);
+  }
+  85% {
+    filter: drop-shadow(0 0 26px rgba(216, 166, 59, 0.7)) drop-shadow(0 0 10px rgba(246, 242, 234, 0.35));
+    transform: scale(1.01);
+  }
+  100% {
+    filter: drop-shadow(0 0 30px rgba(216, 166, 59, 0.78));
+    transform: scale(1.03);
+  }
 }
 
 @keyframes kgf-logo-bloom-fast {
@@ -167,16 +205,16 @@
   will-change: transform, opacity, filter;
 }
 
-/* Index Entry: unhurried sequential 7-part illumination + Sovereign Gold glow */
-.kgf-preloader.is-index-entry.is-animating #human-y { animation: kgf-shard-light 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
-.kgf-preloader.is-index-entry.is-animating #human-head { animation: kgf-shard-light 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
-.kgf-preloader.is-index-entry.is-animating #pillar-top { animation: kgf-shard-light 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both; }
-.kgf-preloader.is-index-entry.is-animating #pillar-bottom { animation: kgf-shard-light 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.64s both; }
-.kgf-preloader.is-index-entry.is-animating #leg-right { animation: kgf-shard-light 2.3s cubic-bezier(0.22, 1, 0.36, 1) 0.86s both; }
-.kgf-preloader.is-index-entry.is-animating #dawn-spear { animation: kgf-shard-light-gold 2.3s cubic-bezier(0.22, 1, 0.36, 1) 1.12s both; }
-.kgf-preloader.is-index-entry.is-animating #spark-diamond { animation: kgf-shard-light-gold 2.3s cubic-bezier(0.22, 1, 0.36, 1) 1.38s both; }
+/* Immersive First-Visit Entry: unhurried sequential 7-part illumination + Sovereign Gold glow */
+.kgf-preloader.is-immersive-entry.is-animating #human-y { animation: kgf-shard-light 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both; }
+.kgf-preloader.is-immersive-entry.is-animating #human-head { animation: kgf-shard-light-gold 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+.kgf-preloader.is-immersive-entry.is-animating #pillar-top { animation: kgf-shard-light 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both; }
+.kgf-preloader.is-immersive-entry.is-animating #pillar-bottom { animation: kgf-shard-light 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.56s both; }
+.kgf-preloader.is-immersive-entry.is-animating #leg-right { animation: kgf-shard-light 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.74s both; }
+.kgf-preloader.is-immersive-entry.is-animating #dawn-spear { animation: kgf-shard-light-gold 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.94s both; }
+.kgf-preloader.is-immersive-entry.is-animating #spark-diamond { animation: kgf-shard-light-gold 2.4s cubic-bezier(0.22, 1, 0.36, 1) 1.16s both; }
 
-/* Between Selected Key Pages: Logo-only sequential lighting up one part after the other */
+/* Therapeutic Interval Route Curtain: calm logo-only sequential lighting up one part after another */
 .kgf-preloader.is-route-curtain.is-animating #pillar-top { animation: kgf-route-part 0.85s ease 0.04s both; }
 .kgf-preloader.is-route-curtain.is-animating #pillar-bottom { animation: kgf-route-part 0.85s ease 0.14s both; }
 .kgf-preloader.is-route-curtain.is-animating #human-y { animation: kgf-route-part 0.85s ease 0.24s both; }
@@ -193,7 +231,7 @@
 
 @keyframes kgf-shard-light-gold {
   0% { opacity: 0.06; transform: scale(0.75) translate(-8px, 8px); filter: brightness(0.7); }
-  40% { opacity: 1; transform: scale(1.08) translate(0, 0); filter: brightness(1.45) drop-shadow(0 0 16px rgba(216, 166, 59, 0.95)); }
+  40% { opacity: 1; transform: scale(1.08) translate(0, 0); filter: brightness(1.45) drop-shadow(0 0 18px rgba(216, 166, 59, 0.95)); }
   100% { opacity: 1; transform: scale(1) translate(0, 0); filter: brightness(1.18) drop-shadow(0 0 10px rgba(216, 166, 59, 0.65)); }
 }
 
@@ -213,26 +251,178 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
   text-align: center;
-  animation: kgf-bm-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.05s both;
 }
 
-.kgf-preloader__eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+.kgf-preloader__wording--immersive {
+  gap: clamp(0.85rem, 2vw, 1.35rem);
+}
+
+.kgf-preloader__word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.08em 0.06em;
+}
+
+.kgf-preloader__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: clamp(0.6rem, 1.5vw, 1.25rem);
+  row-gap: 0.15rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.4vw, 3.65rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #D8A63B;
+  color: #F6F2EA;
+}
+
+.kgf-preloader__title-word {
+  display: inline-block;
+  will-change: transform, opacity, letter-spacing;
+  animation:
+    kgf-immersive-word-rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) both,
+    kgf-immersive-word-breathe 2.6s ease-in-out 1.75s infinite alternate;
+}
+
+.kgf-preloader__title-word--1 { animation-delay: 0.55s, 1.75s; }
+.kgf-preloader__title-word--2 { animation-delay: 0.75s, 1.92s; }
+.kgf-preloader__title-word--3 { animation-delay: 0.95s, 2.08s; }
+
+.kgf-preloader__title-word--shimmer {
+  background: linear-gradient(
+    105deg,
+    #F6F2EA 18%,
+    #F3C969 44%,
+    #FFF8E6 52%,
+    #D8A63B 62%,
+    #F6F2EA 84%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    kgf-immersive-word-rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both,
+    kgf-gold-text-shimmer 2.4s cubic-bezier(0.4, 0, 0.2, 1) 1.15s both,
+    kgf-immersive-word-breathe 2.6s ease-in-out 1.75s infinite alternate;
+}
+
+.kgf-preloader__horizon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: clamp(180px, 30vw, 340px);
+}
+
+.kgf-preloader__horizon-line {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(216, 166, 59, 0.9), transparent);
+  transform-origin: center;
+  animation: kgf-horizon-draw 1.05s cubic-bezier(0.16, 1, 0.3, 1) 1.08s both;
+}
+
+.kgf-preloader__horizon-gem {
+  width: 9px;
+  height: 9px;
+  background: #D8A63B;
+  transform: rotate(45deg);
+  box-shadow: 0 0 16px rgba(216, 166, 59, 0.95);
+  animation: kgf-gem-spark 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 1.18s both;
 }
 
 .kgf-preloader__tagline {
+  margin: 0;
   font-family: var(--font-display);
-  font-size: 24px;
+  font-size: clamp(1.55rem, 3.1vw, 2.55rem);
   font-weight: 600;
   font-style: italic;
-  color: #F6F2EA;
+  line-height: 1.2;
+  color: rgba(246, 242, 234, 0.94);
+}
+
+.kgf-preloader__tagline--immersive {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 0.36em;
+}
+
+.kgf-preloader__tag-word {
+  display: inline-block;
+  will-change: transform, opacity;
+  animation:
+    kgf-immersive-tag-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both,
+    kgf-immersive-tag-drift 2.8s ease-in-out 2.1s infinite alternate;
+}
+
+.kgf-preloader__tag-word--1 { animation-delay: 1.26s, 2.1s; }
+.kgf-preloader__tag-word--2 { animation-delay: 1.44s, 2.25s; }
+.kgf-preloader__tag-word--3 { animation-delay: 1.62s, 2.4s; }
+
+.kgf-preloader__tag-word--gold {
+  color: #F3C969;
+  text-shadow: 0 0 26px rgba(216, 166, 59, 0.45);
+}
+
+@keyframes kgf-immersive-word-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(115%) scale(0.96);
+    letter-spacing: 0.24em;
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%) scale(1);
+    letter-spacing: 0.14em;
+    filter: blur(0px);
+  }
+}
+
+@keyframes kgf-immersive-word-breathe {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-4px); }
+}
+
+@keyframes kgf-gold-text-shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes kgf-horizon-draw {
+  0% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes kgf-gem-spark {
+  0% { opacity: 0; transform: rotate(45deg) scale(0.2); }
+  100% { opacity: 1; transform: rotate(45deg) scale(1); }
+}
+
+@keyframes kgf-immersive-tag-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(105%);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+    filter: blur(0px);
+  }
+}
+
+@keyframes kgf-immersive-tag-drift {
+  0% { transform: translateY(0px); opacity: 0.92; }
+  100% { transform: translateY(-3px); opacity: 1; }
 }
 
 /* ==========================================================================
@@ -500,6 +690,19 @@
   pointer-events: none;
 }
 
+.kgf-preloader__halo--immersive {
+  width: clamp(360px, 56vw, 640px);
+  height: clamp(360px, 56vw, 640px);
+  background: radial-gradient(circle, rgba(216, 166, 59, 0.3) 0%, rgba(31, 110, 102, 0.14) 48%, transparent 74%);
+  filter: blur(56px);
+  animation: kgf-halo-pulse 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes kgf-halo-pulse {
+  0% { opacity: 0.72; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.14); }
+}
+
 .kgf-preloader__rings {
   position: absolute;
   inset: 0;
@@ -582,7 +785,7 @@ body:not(.kgf-anna-open) [class*="ChatBar__Container"] {
   background-image:
     radial-gradient(ellipse 68% 48% at 6% 12%, rgba(216, 166, 59, 0.14) 0%, transparent 66%),
     radial-gradient(ellipse 60% 44% at 94% 88%, rgba(31, 110, 102, 0.11) 0%, transparent 64%),
-    url('/textures/paper-parchment.jpg');
+    url('/textures/paper-parchment.webp');
   background-repeat: no-repeat, no-repeat, repeat;
   background-size: 100% 100%, 100% 100%, 640px 640px;
 }
@@ -592,7 +795,7 @@ body:not(.kgf-anna-open) [class*="ChatBar__Container"] {
   background-image:
     linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(252, 249, 244, 0.45) 100%),
     radial-gradient(ellipse 64% 42% at 92% 10%, rgba(216, 166, 59, 0.1) 0%, transparent 66%),
-    url('/textures/paper-parchment.jpg');
+    url('/textures/paper-parchment.webp');
   background-repeat: no-repeat, no-repeat, repeat;
   background-size: 100% 100%, 100% 100%, 640px 640px;
 }
@@ -603,14 +806,14 @@ body:not(.kgf-anna-open) [class*="ChatBar__Container"] {
     linear-gradient(180deg, rgba(237, 230, 216, 0.56) 0%, rgba(232, 223, 206, 0.48) 100%),
     radial-gradient(ellipse 70% 50% at 8% 85%, rgba(200, 90, 23, 0.09) 0%, transparent 66%),
     radial-gradient(ellipse 60% 46% at 92% 14%, rgba(31, 110, 102, 0.09) 0%, transparent 64%),
-    url('/textures/paper-parchment.jpg');
+    url('/textures/paper-parchment.webp');
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
   background-size: 100% 100%, 100% 100%, 100% 100%, 640px 640px;
 }
 
 .kgf-paint-gold {
   background-color: #D8A63B;
-  background-image: url('/textures/paint-gold.jpg');
+  background-image: url('/textures/paint-gold.webp');
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -618,7 +821,7 @@ body:not(.kgf-anna-open) [class*="ChatBar__Container"] {
 
 .kgf-paint-teal {
   background-color: #1F6E66;
-  background-image: url('/textures/paint-teal.jpg');
+  background-image: url('/textures/paint-teal.webp');
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
@@ -626,7 +829,7 @@ body:not(.kgf-anna-open) [class*="ChatBar__Container"] {
 
 .kgf-paint-terracotta {
   background-color: #C85A17;
-  background-image: url('/textures/paint-terracotta.jpg');
+  background-image: url('/textures/paint-terracotta.webp');
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;

@@ -31,11 +31,11 @@
   --ngo-link: var(--kgf-teal);
   --ngo-border: var(--kgf-rule);
 
-  /* Typography Roles (loaded via Google Fonts stylesheet with display=swap + graceful fallbacks) */
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-ui: 'Manrope', 'Avenir Next', 'Segoe UI', sans-serif;
-  --font-body: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
-  --font-mono: 'IBM Plex Mono', Consolas, monospace;
+  /* Typography Roles (self-hosted via next/font/google with display=swap + graceful fallbacks) */
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-ui: var(--font-manrope), 'Manrope', 'Avenir Next', 'Segoe UI', sans-serif;
+  --font-body: var(--font-source-sans), 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+  --font-mono: var(--font-ibm-mono), 'IBM Plex Mono', Consolas, monospace;
 
   /* Fluid Type Scale */
   --text-hero: clamp(2.5rem, 5.2vw, 4.75rem);

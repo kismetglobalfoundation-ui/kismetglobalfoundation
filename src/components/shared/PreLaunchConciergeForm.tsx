@@ -46,11 +46,14 @@ export function PreLaunchConciergeForm({
     return init;
   });
   const [consent, setConsent] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [sentDirectly, setSentDirectly] = useState(false);
   const [readySummary, setReadySummary] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const shape: Record<string, z.ZodTypeAny> = {};
     fields.forEach((f) => {
@@ -81,19 +84,61 @@ export function PreLaunchConciergeForm({
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors);
       setReadySummary(null);
+      setSentDirectly(false);
       return;
     }
 
     setErrors({});
+    const filledEntries = fields
+      .filter((f) => (values[f.name] ?? '').trim().length > 0)
+      .map((f) => ({ label: f.label, value: values[f.name].trim(), type: f.type }));
+
     const lines = [
       `${subjectPrefix} — Kismet Global Foundation`,
       '',
       ...extraSummaryLines,
-      ...fields
-        .filter((f) => (values[f.name] ?? '').trim().length > 0)
-        .map((f) => `${f.label}: ${values[f.name].trim()}`),
+      ...filledEntries.map((entry) => `${entry.label}: ${entry.value}`),
     ];
-    setReadySummary(lines.join('\n'));
+    const summaryText = lines.join('\n');
+
+    // Attempt direct delivery via Cloudflare Worker + Resend when hosted over HTTP(S).
+    // Falls back seamlessly to Email / WhatsApp / Copy when previewed locally or offline.
+    let delivered = false;
+    if (typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
+      const emailField = filledEntries.find((entry) => entry.type === 'email');
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 6500);
+      setSubmitting(true);
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            subjectPrefix,
+            pagePath: window.location.pathname,
+            extraSummaryLines,
+            replyTo: emailField?.value || '',
+            _website: honeypot,
+            entries: filledEntries.map(({ label, value }) => ({ label, value })),
+          }),
+        });
+        if (res.ok) {
+          const json = (await res.json()) as { ok?: boolean };
+          if (json.ok) {
+            delivered = true;
+          }
+        }
+      } catch {
+        // Offline, local static preview, or endpoint unavailable -> clean fallback below
+      } finally {
+        window.clearTimeout(timeoutId);
+        setSubmitting(false);
+      }
+    }
+
+    setSentDirectly(delivered);
+    setReadySummary(summaryText);
     setCopied(false);
   };
 
@@ -123,6 +168,19 @@ export function PreLaunchConciergeForm({
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
+        {/* Subtle honeypot trap for automated spam bots (hidden from humans & screen readers) */}
+        <div aria-hidden="true" className="hidden">
+          <label htmlFor={`form-${subjectPrefix}-website`}>Website</label>
+          <input
+            id={`form-${subjectPrefix}-website`}
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
+
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {fields.map((field) => {
             const isFull = field.type === 'textarea';
@@ -204,9 +262,10 @@ export function PreLaunchConciergeForm({
 
         <button
           type="submit"
-          className={accentPrimary ? 'kgf-cta-primary w-full sm:w-auto' : 'kgf-btn-indigo w-full sm:w-auto'}
+          disabled={submitting}
+          className={`${accentPrimary ? 'kgf-cta-primary' : 'kgf-btn-indigo'} w-full sm:w-auto disabled:opacity-70`}
         >
-          {submitLabel}
+          {submitting ? 'Sending...' : submitLabel}
         </button>
       </form>
 
@@ -220,19 +279,25 @@ export function PreLaunchConciergeForm({
             <CheckCircle2 className="h-5 w-5 text-[#1F6E66] shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <p className="font-ui font-bold text-sm text-[#18244B]">
-                Thank you—your note is ready to send directly to our team.
+                {sentDirectly
+                  ? 'Thank you—your note has been sent to our team.'
+                  : 'Thank you—your note is ready to send directly to our team.'}
               </p>
               <p className="text-xs text-[#46516F] mt-0.5">
-                Pick Email or WhatsApp below and your details will pre-fill automatically.
+                {sentDirectly
+                  ? 'We read every message carefully and reply within 24 business hours. Need a faster chat? Reach us on WhatsApp below.'
+                  : 'Pick Email or WhatsApp below and your details will pre-fill automatically.'}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap gap-2.5">
-            <a href={mailtoUrl} className="kgf-btn-indigo !min-h-[44px] !text-sm">
-              <Mail className="h-4 w-4" aria-hidden="true" />
-              <span>Open in Email</span>
-            </a>
+            {!sentDirectly && (
+              <a href={mailtoUrl} className="kgf-btn-indigo !min-h-[44px] !text-sm">
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>Open in Email</span>
+              </a>
+            )}
             <a
               href={whatsappUrl}
               target="_blank"

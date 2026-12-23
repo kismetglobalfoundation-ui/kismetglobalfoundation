@@ -45,7 +45,9 @@ export default function KnowledgePage() {
         <RoughPaperEdge position="top" tone="parchment" seed={1} />
         <RoughPaperEdge position="bottom" tone="warm" seed={2} />
         <img
-          src="/textures/splash-brush-sweep.png"
+          src="/textures/splash-brush-sweep.webp"
+          loading="lazy"
+          decoding="async"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute -top-20 -right-24 w-[440px] sm:w-[620px] h-auto opacity-28 mix-blend-screen rotate-12"

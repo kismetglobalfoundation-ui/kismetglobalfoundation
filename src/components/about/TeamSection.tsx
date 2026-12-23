@@ -41,19 +41,25 @@ export function TeamSection() {
     >
       {/* Perimeter Hand-Painted Watercolor Brush Splashes (Positioned Cleanly Around Edges) */}
       <img
-        src="/textures/splash-brush-sweep.png"
+        src="/textures/splash-brush-sweep.webp"
+        loading="lazy"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="pointer-events-none select-none absolute -right-24 top-10 w-[440px] sm:w-[620px] lg:w-[760px] h-auto opacity-45 dark:opacity-22 rotate-6"
       />
       <img
-        src="/textures/splash-earthy-burst.png"
+        src="/textures/splash-earthy-burst.webp"
+        loading="lazy"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="pointer-events-none select-none absolute -left-28 bottom-24 w-[420px] sm:w-[580px] lg:w-[720px] h-auto opacity-42 dark:opacity-20 -rotate-12"
       />
       <img
-        src="/textures/splash-earthy-burst.png"
+        src="/textures/splash-earthy-burst.webp"
+        loading="lazy"
+        decoding="async"
         alt=""
         aria-hidden="true"
         className="pointer-events-none select-none absolute -right-28 -bottom-24 w-[400px] sm:w-[540px] h-auto opacity-40 dark:opacity-20 rotate-12"

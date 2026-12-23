@@ -159,9 +159,11 @@ export function OutreachGallerySection({
           <RoughPaperEdge position="top" tone="parchment" seed={1} />
           <RoughPaperEdge position="bottom" tone="parchment" seed={2} />
           <img
-            src="/textures/splash-brush-sweep.png"
+            src="/textures/splash-brush-sweep.webp"
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             className="pointer-events-none select-none absolute -top-20 -right-20 w-[440px] sm:w-[600px] h-auto opacity-45 rotate-12"
           />
         </>
@@ -337,7 +339,7 @@ export function OutreachGallerySection({
             }}
             className="relative pt-4 pb-2"
           >
-            <div className="relative mx-auto h-[460px] sm:h-[520px] w-full max-w-5xl [perspective:1400px] flex items-center justify-center overflow-visible">
+            <div className="relative mx-auto min-h-[470px] sm:min-h-[530px] w-full max-w-5xl [perspective:1400px] flex items-center justify-center overflow-visible">
               <PolaroidPaintBloom variant="burst" className="!inset-x-10 !-inset-y-6 opacity-85" />
 
               {filteredMoments.map((item, idx) => {
@@ -467,7 +469,7 @@ export function OutreachGallerySection({
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-0.5">
                 {filteredMoments.map((m, idx) => (
                   <button
                     key={m.id}
@@ -475,12 +477,16 @@ export function OutreachGallerySection({
                     aria-label={`Jump to ${m.title}`}
                     onMouseEnter={() => setCoverIdx(idx)}
                     onClick={() => setCoverIdx(idx)}
-                    className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === safeCoverIdx
-                        ? 'w-9 bg-[#18244B]'
-                        : 'w-2.5 bg-[#18244B]/25 hover:bg-[#18244B]/55'
-                    }`}
-                  />
+                    className="inline-flex min-h-[36px] items-center justify-center px-1 cursor-pointer"
+                  >
+                    <span
+                      className={`block h-2.5 rounded-full transition-all duration-300 ${
+                        idx === safeCoverIdx
+                          ? 'w-9 bg-[#18244B]'
+                          : 'w-2.5 bg-[#18244B]/25 hover:bg-[#18244B]/55'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
 

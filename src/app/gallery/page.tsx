@@ -84,13 +84,17 @@ export default function GalleryPage() {
       <section className="kgf-paint-gold relative overflow-hidden py-24 md:py-28 text-[#18244B]">
         <RoughPaperEdge position="top" tone="parchment" seed={1} />
         <img
-          src="/textures/splash-brush-sweep.png"
+          src="/textures/splash-brush-sweep.webp"
+          loading="lazy"
+          decoding="async"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute -top-20 -right-24 w-[440px] sm:w-[600px] h-auto opacity-42 rotate-12"
         />
         <img
-          src="/textures/splash-earthy-burst.png"
+          src="/textures/splash-earthy-burst.webp"
+          loading="lazy"
+          decoding="async"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute -bottom-24 -left-24 w-[400px] sm:w-[560px] h-auto opacity-38 -rotate-12"

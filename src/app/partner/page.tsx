@@ -43,13 +43,17 @@ export default function PartnerPage() {
       <section className="kgf-paint-teal relative overflow-hidden py-24 md:py-32">
         <RoughPaperEdge position="top" tone="parchment" seed={1} />
         <img
-          src="/textures/splash-brush-sweep.png"
+          src="/textures/splash-brush-sweep.webp"
+          loading="lazy"
+          decoding="async"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute -top-20 -right-24 w-[440px] sm:w-[620px] h-auto opacity-28 mix-blend-screen rotate-12"
         />
         <img
-          src="/textures/splash-earthy-burst.png"
+          src="/textures/splash-earthy-burst.webp"
+          loading="lazy"
+          decoding="async"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute -bottom-24 -left-24 w-[420px] sm:w-[580px] h-auto opacity-28 mix-blend-screen -rotate-12"

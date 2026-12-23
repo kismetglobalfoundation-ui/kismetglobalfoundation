@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Cormorant_Garamond, IBM_Plex_Mono, Manrope, Source_Sans_3 } from 'next/font/google';
 import './globals.css';
 import { SITE_CONFIG } from '@/data/site-config';
 import { getOrganizationJsonLd } from '@/lib/seo';
@@ -37,10 +38,38 @@ export const metadata: Metadata = {
   },
 };
 
-const GOOGLE_FONTS_HREF =
-  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600&display=swap';
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  style: ['normal', 'italic'],
+  display: 'swap',
+  variable: '--font-cormorant',
+});
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('kgf_theme_v1');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();`;
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-manrope',
+});
+
+const sourceSans3 = Source_Sans_3({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-source-sans',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['500', '600'],
+  display: 'swap',
+  variable: '--font-ibm-mono',
+});
+
+const FONT_CLASS_NAMES = `${cormorantGaramond.variable} ${manrope.variable} ${sourceSans3.variable} ${ibmPlexMono.variable}`;
+
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('kgf_theme_v1');if(t==='dark'){document.documentElement.classList.add('dark');document.documentElement.setAttribute('data-theme','dark');}var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm&&sessionStorage.getItem('kgf_session_entered_v2')!=='1'){document.documentElement.classList.add('kgf-entry-pending');window.setTimeout(function(){document.documentElement.classList.remove('kgf-entry-pending');},6000);}}catch(e){}})();`;
 
 export default function RootLayout({
   children,
@@ -50,12 +79,9 @@ export default function RootLayout({
   const orgJsonLd = getOrganizationJsonLd();
 
   return (
-    <html lang="en" data-fade-transition suppressHydrationWarning>
+    <html lang="en" data-fade-transition className={FONT_CLASS_NAMES} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
       </head>
       <body className="min-h-screen flex flex-col bg-[#F6F2EA] text-[#18244B] antialiased transition-colors duration-300">
         <script

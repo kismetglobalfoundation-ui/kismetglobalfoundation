@@ -296,7 +296,7 @@ export function HeroFlagship() {
                           src={record.image}
                           alt={record.alt}
                           fill
-                          priority={idx === 0}
+                          loading="lazy"
                           sizes="(max-width: 768px) 92vw, 480px"
                           className="object-cover object-center"
                           placeholder="blur"
@@ -330,7 +330,7 @@ export function HeroFlagship() {
 
               {/* Clean Hero Slider Controls */}
               <div className="relative z-40 mt-5 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
                   {HERO_SLIDES.map((s, idx) => (
                     <button
                       key={s.id}
@@ -338,12 +338,16 @@ export function HeroFlagship() {
                       onMouseEnter={() => setActive(idx)}
                       onClick={() => setActive(idx)}
                       aria-label={`Show hero photo ${idx + 1}: ${s.strip}`}
-                      className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        idx === active
-                          ? 'w-10 bg-[#18244B]'
-                          : 'w-2.5 bg-[#18244B]/25 hover:bg-[#18244B]/55'
-                      }`}
-                    />
+                      className="inline-flex min-h-[36px] items-center justify-center px-1 cursor-pointer"
+                    >
+                      <span
+                        className={`block h-2.5 rounded-full transition-all duration-300 ${
+                          idx === active
+                            ? 'w-10 bg-[#18244B]'
+                            : 'w-2.5 bg-[#18244B]/25 hover:bg-[#18244B]/55'
+                        }`}
+                      />
+                    </button>
                   ))}
                 </div>
 

@@ -197,7 +197,9 @@ export default function AboutPage() {
         <RoughPaperEdge position="top" tone="parchment" />
         <RoughPaperEdge position="bottom" tone="parchment" />
         <img
-          src="/textures/splash-brush-sweep.png"
+          src="/textures/splash-brush-sweep.webp"
+          loading="lazy"
+          decoding="async"
           alt=""
           aria-hidden="true"
           className="pointer-events-none select-none absolute -top-20 -right-24 w-[440px] sm:w-[620px] h-auto opacity-30 mix-blend-screen rotate-12"

@@ -1,112 +1,236 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+const SESSION_ENTERED_KEY = 'kgf_session_entered_v2';
+const LAST_PRELOADER_AT_KEY = 'kgf_last_preloader_at_v2';
+const PAGE_ARRIVED_AT_KEY = 'kgf_page_arrived_at_v2';
+const LAST_ROUTE_KEY = 'kgf_last_route_v2';
+
 /**
- * Normalize pathname for both Next.js routes (`/donate`) and standalone Chrome file:// previews (`.../donate.html`)
+ * Therapeutic between-page interval:
+ * Triggers the calm logo-only transition curtain when the user spends
+ * at least 7 minutes on a page (or 9 minutes since the last preloader)
+ * and then navigates to another page—never spamming consecutive clicks.
+ */
+const PAGE_DWELL_THRESHOLD_MS = 7 * 60 * 1000; // 7 minutes on a page
+const GLOBAL_INTERVAL_THRESHOLD_MS = 9 * 60 * 1000; // 9 minutes ceiling (within 7–10 min window)
+
+const IMMERSIVE_FADE_MS = 3550;
+const IMMERSIVE_DONE_MS = 4600;
+const ROUTE_FADE_MS = 960;
+const ROUTE_DONE_MS = 1580;
+
+const TITLE_WORDS = ['KISMET', 'GLOBAL', 'FOUNDATION'] as const;
+const TAGLINE_WORDS = ['Fortune,', 'made', 'fair.'] as const;
+
+/**
+ * Normalize pathname for both Next.js routes (`/about`) and standalone Chrome file:// previews (`.../about.html`)
  */
 function normalizeRoute(rawPath: string): string {
   const clean = rawPath.replace(/\.html$/i, '').replace(/\/index$/i, '/');
   if (!clean || clean === '/' || clean.endsWith('/html-preview')) return '/';
-  const match = clean.match(/\/(about|programs|impact|donate|contact)$/);
-  return match ? `/${match[1]}` : clean;
+  const previewIdx = clean.indexOf('/html-preview/');
+  if (previewIdx >= 0) {
+    return clean.slice(previewIdx + '/html-preview'.length) || '/';
+  }
+  return clean.startsWith('/') ? clean : `/${clean}`;
+}
+
+function safeGetSession(key: string): string | null {
+  try {
+    return window.sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeSetSession(key: string, value: string): void {
+  try {
+    window.sessionStorage.setItem(key, value);
+  } catch {
+    // Ignore restricted storage contexts
+  }
 }
 
 /**
- * ONLY flagship hub pages trigger the logo-only sequential transition curtain.
- * Secondary browsing routes (/news, /blog, /careers, /events, /join, /apply, /partner,
- * /faq, /ebooks, /knowledge, /seminars, /programs/*, /legal/*) reveal instantaneously.
- */
-const FLAGSHIP_ROUTE_PAGES = new Set(['/about', '/programs', '/impact', '/donate', '/contact']);
-
-/**
- * Kismet Spark F1-C Brand Preloader & Flagship Between-Page Sequential Logo Transition
+ * Kismet Spark F1-C Brand Preloader
  * ------------------------------------------------------------------------------------
- * - Separate `kind` ('entry' | 'route') and `phase` ('showing' | 'fading' | 'gone') states
- *   guarantee zero class-flip glitches when exiting.
- * - Index page (`/`): unhurried 2.5s sequential 7-shard illumination + Sovereign Gold bloom
- *   + brand title/tagline before sweeping smoothly upward into the hero.
- * - Selected flagship pages (`/about`, `/programs`, `/impact`, `/donate`, `/contact`):
- *   ONLY the Kismet Spark logo lighting up sequentially one part after the other (~0.95s)
- *   before gracefully revealing the page.
- * - All other pages: zero preloader — immediate reveal.
+ * 1. First visit in a browser session (landing on Home `/` or any page first):
+ *    - Immersive full-screen centered welcome with an enlarged Kismet Spark emblem,
+ *      choreographed kinetic wordmark ("KISMET GLOBAL FOUNDATION") and living
+ *      tagline ("Fortune, made fair."), smoothly ushering into the page after ~3.5s.
+ *    - Runs once per session; revisiting Home (`/`) later in the same session uses
+ *      the calm route-curtain behavior below.
+ * 2. Subsequent between-page transitions within the same session:
+ *    - Uses the compact sequential logo-only curtain (`is-route-curtain`).
+ *    - Fires only at therapeutic intervals—after spending 7+ minutes on a page
+ *      (or 9+ minutes since the previous preloader)—not on every page switch.
  */
 export function KismetPreloader() {
   const pathname = usePathname();
-  const prevPathRef = useRef<string | null>(null);
+  const prevRouteRef = useRef<string | null>(null);
+  const pageEnteredAtRef = useRef<number>(Date.now());
+  const lastPreloaderAtRef = useRef<number>(Date.now());
+
   const [kind, setKind] = useState<'entry' | 'route'>('entry');
   const [phase, setPhase] = useState<'showing' | 'fading' | 'gone'>('gone');
   const [animSeed, setAnimSeed] = useState(0);
 
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      setPhase('gone');
-      return;
-    }
+  const dismissSmoothly = () => {
+    setPhase((current) => (current === 'showing' ? 'fading' : current));
+  };
 
+  useIsomorphicLayoutEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const now = Date.now();
     const currentRoute = normalizeRoute(
-      typeof window !== 'undefined' && window.location.protocol === 'file:'
-        ? window.location.pathname
-        : pathname
+      window.location.protocol === 'file:' ? window.location.pathname : pathname
     );
 
-    // Initial load of the document
-    if (prevPathRef.current === null) {
-      prevPathRef.current = currentRoute;
-
-      if (currentRoute === '/') {
-        setKind('entry');
-        setPhase('showing');
-        setAnimSeed((s) => s + 1);
-        const fadeTimer = window.setTimeout(() => setPhase('fading'), 2450);
-        const doneTimer = window.setTimeout(() => setPhase('gone'), 3200);
-        return () => {
-          window.clearTimeout(fadeTimer);
-          window.clearTimeout(doneTimer);
-        };
-      }
-
-      if (FLAGSHIP_ROUTE_PAGES.has(currentRoute)) {
-        setKind('route');
-        setPhase('showing');
-        setAnimSeed((s) => s + 1);
-        const fadeTimer = window.setTimeout(() => setPhase('fading'), 920);
-        const doneTimer = window.setTimeout(() => setPhase('gone'), 1500);
-        return () => {
-          window.clearTimeout(fadeTimer);
-          window.clearTimeout(doneTimer);
-        };
-      }
-
+    if (reduced) {
+      document.documentElement.classList.remove('kgf-entry-pending');
+      safeSetSession(SESSION_ENTERED_KEY, '1');
+      safeSetSession(LAST_ROUTE_KEY, currentRoute);
+      safeSetSession(PAGE_ARRIVED_AT_KEY, String(now));
+      safeSetSession(LAST_PRELOADER_AT_KEY, String(now));
+      prevRouteRef.current = currentRoute;
       setPhase('gone');
       return;
     }
 
-    // Client-side SPA route change between pages
-    if (prevPathRef.current !== currentRoute) {
-      prevPathRef.current = currentRoute;
+    const startImmersiveEntry = () => {
+      safeSetSession(SESSION_ENTERED_KEY, '1');
+      safeSetSession(LAST_ROUTE_KEY, currentRoute);
+      const settledAt = now + IMMERSIVE_DONE_MS;
+      pageEnteredAtRef.current = settledAt;
+      lastPreloaderAtRef.current = settledAt;
+      safeSetSession(PAGE_ARRIVED_AT_KEY, String(settledAt));
+      safeSetSession(LAST_PRELOADER_AT_KEY, String(settledAt));
 
-      if (currentRoute === '/' || FLAGSHIP_ROUTE_PAGES.has(currentRoute)) {
-        setKind('route');
-        setPhase('showing');
-        setAnimSeed((s) => s + 1);
-        const fadeTimer = window.setTimeout(() => setPhase('fading'), 920);
-        const doneTimer = window.setTimeout(() => setPhase('gone'), 1500);
-        return () => {
-          window.clearTimeout(fadeTimer);
-          window.clearTimeout(doneTimer);
-        };
+      setKind('entry');
+      setPhase('showing');
+      setAnimSeed((s) => s + 1);
+      window.requestAnimationFrame(() => {
+        document.documentElement.classList.remove('kgf-entry-pending');
+      });
+
+      const fadeTimer = window.setTimeout(() => setPhase('fading'), IMMERSIVE_FADE_MS);
+      const doneTimer = window.setTimeout(() => setPhase('gone'), IMMERSIVE_DONE_MS);
+      return () => {
+        window.clearTimeout(fadeTimer);
+        window.clearTimeout(doneTimer);
+      };
+    };
+
+    const startTherapeuticRouteCurtain = () => {
+      safeSetSession(LAST_ROUTE_KEY, currentRoute);
+      const settledAt = now + ROUTE_DONE_MS;
+      pageEnteredAtRef.current = settledAt;
+      lastPreloaderAtRef.current = settledAt;
+      safeSetSession(PAGE_ARRIVED_AT_KEY, String(settledAt));
+      safeSetSession(LAST_PRELOADER_AT_KEY, String(settledAt));
+
+      setKind('route');
+      setPhase('showing');
+      setAnimSeed((s) => s + 1);
+
+      const fadeTimer = window.setTimeout(() => setPhase('fading'), ROUTE_FADE_MS);
+      const doneTimer = window.setTimeout(() => setPhase('gone'), ROUTE_DONE_MS);
+      return () => {
+        window.clearTimeout(fadeTimer);
+        window.clearTimeout(doneTimer);
+      };
+    };
+
+    // Case 1: Initial mount in this document
+    if (prevRouteRef.current === null) {
+      prevRouteRef.current = currentRoute;
+      const alreadyEntered = safeGetSession(SESSION_ENTERED_KEY) === '1';
+
+      if (!alreadyEntered) {
+        return startImmersiveEntry();
+      }
+      document.documentElement.classList.remove('kgf-entry-pending');
+
+      // Already entered earlier in this session (e.g. full-page or file:// navigation)
+      const storedPrevRoute = safeGetSession(LAST_ROUTE_KEY);
+      const storedArrivedAt = Number(safeGetSession(PAGE_ARRIVED_AT_KEY) || now);
+      const storedLastPreloader = Number(safeGetSession(LAST_PRELOADER_AT_KEY) || now);
+
+      pageEnteredAtRef.current = storedArrivedAt;
+      lastPreloaderAtRef.current = storedLastPreloader;
+
+      const navigatedAcrossPages = Boolean(storedPrevRoute && storedPrevRoute !== currentRoute);
+      const pageDwell = now - storedArrivedAt;
+      const sinceLastPreloader = now - storedLastPreloader;
+
+      if (
+        navigatedAcrossPages &&
+        (pageDwell >= PAGE_DWELL_THRESHOLD_MS || sinceLastPreloader >= GLOBAL_INTERVAL_THRESHOLD_MS)
+      ) {
+        return startTherapeuticRouteCurtain();
       }
 
+      // Update current route & arrival timestamp cleanly without showing preloader
+      safeSetSession(LAST_ROUTE_KEY, currentRoute);
+      if (navigatedAcrossPages) {
+        pageEnteredAtRef.current = now;
+        safeSetSession(PAGE_ARRIVED_AT_KEY, String(now));
+      }
+      setPhase('gone');
+      return;
+    }
+
+    // Case 2: Client-side SPA transition between pages within the same session
+    if (prevRouteRef.current !== currentRoute) {
+      prevRouteRef.current = currentRoute;
+
+      const storedArrivedAt = Number(safeGetSession(PAGE_ARRIVED_AT_KEY) || pageEnteredAtRef.current);
+      const storedLastPreloader = Number(
+        safeGetSession(LAST_PRELOADER_AT_KEY) || lastPreloaderAtRef.current
+      );
+
+      const pageDwell = now - Math.min(pageEnteredAtRef.current, storedArrivedAt);
+      const sinceLastPreloader = now - Math.min(lastPreloaderAtRef.current, storedLastPreloader);
+
+      if (
+        pageDwell >= PAGE_DWELL_THRESHOLD_MS ||
+        sinceLastPreloader >= GLOBAL_INTERVAL_THRESHOLD_MS
+      ) {
+        return startTherapeuticRouteCurtain();
+      }
+
+      // Normal fast navigation (< 7 min): stay out of the user's way & reset dwell clock for new page
+      pageEnteredAtRef.current = now;
+      safeSetSession(LAST_ROUTE_KEY, currentRoute);
+      safeSetSession(PAGE_ARRIVED_AT_KEY, String(now));
       setPhase('gone');
     }
   }, [pathname]);
 
+  // Finish fading -> gone if user dismisses early by click or Escape
+  useEffect(() => {
+    if (phase !== 'fading') return;
+    const t = window.setTimeout(() => setPhase('gone'), kind === 'entry' ? 1050 : 620);
+    return () => window.clearTimeout(t);
+  }, [phase, kind]);
+
   useEffect(() => {
     if (phase === 'showing') {
       document.body.classList.add('kgf-preloader-active');
+      const onKey = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') dismissSmoothly();
+      };
+      window.addEventListener('keydown', onKey);
+      return () => {
+        document.body.classList.remove('kgf-preloader-active');
+        window.removeEventListener('keydown', onKey);
+      };
     } else {
       document.body.classList.remove('kgf-preloader-active');
     }
@@ -122,16 +246,16 @@ export function KismetPreloader() {
       key={animSeed}
       role="status"
       aria-live="polite"
-      aria-label="Loading Kismet Global Foundation"
-      onClick={() => setPhase('gone')}
+      aria-label="Entering Kismet Global Foundation"
+      onClick={dismissSmoothly}
       className={`kgf-preloader is-animating ${
-        isRouteCurtain ? 'is-route-curtain' : 'is-index-entry'
+        isRouteCurtain ? 'is-route-curtain' : 'is-immersive-entry'
       } ${phase === 'fading' ? 'is-hidden' : ''}`}
     >
       {!isRouteCurtain && (
         <>
           <div className="kgf-preloader__grid" aria-hidden="true" />
-          <div className="kgf-preloader__halo" aria-hidden="true" />
+          <div className="kgf-preloader__halo kgf-preloader__halo--immersive" aria-hidden="true" />
           <div className="kgf-preloader__rings" aria-hidden="true">
             <span className="kgf-radar-ring kgf-radar-ring--1" />
             <span className="kgf-radar-ring kgf-radar-ring--2" />
@@ -142,13 +266,17 @@ export function KismetPreloader() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-[#1F6E66] via-[#D8A63B] to-[#C85A17]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-gradient-to-r from-[#1F6E66] via-[#D8A63B] to-[#C85A17]"
       />
 
-      <div className="relative z-10 flex flex-col items-center gap-6">
+      <div
+        className={`kgf-preloader__stage relative z-10 flex flex-col items-center justify-center text-center px-6 ${
+          isRouteCurtain ? 'gap-6' : 'gap-7 sm:gap-9 max-w-4xl mx-auto'
+        }`}
+      >
         <svg
           className={`kgf-preloader__mark ${
-            isRouteCurtain ? 'kgf-preloader__mark--route' : 'kgf-preloader__mark--entry'
+            isRouteCurtain ? 'kgf-preloader__mark--route' : 'kgf-preloader__mark--immersive'
           }`}
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 200 200"
@@ -195,9 +323,43 @@ export function KismetPreloader() {
         </svg>
 
         {!isRouteCurtain && (
-          <div className="kgf-preloader__wording">
-            <span className="kgf-preloader__eyebrow">Kismet Global Foundation</span>
-            <span className="kgf-preloader__tagline">Fortune, made fair.</span>
+          <div className="kgf-preloader__wording kgf-preloader__wording--immersive">
+            {/* Kinetic Monumental Title */}
+            <div className="kgf-preloader__title" aria-label="Kismet Global Foundation">
+              {TITLE_WORDS.map((word, idx) => (
+                <span key={word} className="kgf-preloader__word-mask">
+                  <span
+                    className={`kgf-preloader__title-word kgf-preloader__title-word--${idx + 1} ${
+                      idx === 0 ? 'kgf-preloader__title-word--shimmer' : ''
+                    }`}
+                  >
+                    {word}
+                  </span>
+                </span>
+              ))}
+            </div>
+
+            {/* Expanding Sovereign Gold Dawn Horizon Rule */}
+            <div className="kgf-preloader__horizon" aria-hidden="true">
+              <span className="kgf-preloader__horizon-line" />
+              <span className="kgf-preloader__horizon-gem" />
+              <span className="kgf-preloader__horizon-line" />
+            </div>
+
+            {/* Living Kinetic Tagline */}
+            <p className="kgf-preloader__tagline kgf-preloader__tagline--immersive">
+              {TAGLINE_WORDS.map((word, idx) => (
+                <span key={word} className="kgf-preloader__word-mask">
+                  <span
+                    className={`kgf-preloader__tag-word kgf-preloader__tag-word--${idx + 1} ${
+                      idx === 2 ? 'kgf-preloader__tag-word--gold' : ''
+                    }`}
+                  >
+                    {word}
+                  </span>
+                </span>
+              ))}
+            </p>
           </div>
         )}
       </div>

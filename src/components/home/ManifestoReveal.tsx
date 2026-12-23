@@ -51,11 +51,15 @@ export function ManifestoReveal() {
       return;
     }
 
+    let prevLitCount = -2;
     const unsub = scrolltideEngine.subscribe(() => {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
+      if (rect.bottom < -120 || rect.top > vh + 120) return;
       const progress = Math.min(1, Math.max(0, (vh * 0.78 - rect.top) / (vh * 0.52)));
       const litCount = Math.floor(progress * spans.length);
+      if (litCount === prevLitCount) return;
+      prevLitCount = litCount;
       spans.forEach((span, idx) => {
         span.style.opacity = idx <= litCount ? '1' : '0.26';
       });

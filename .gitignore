@@ -2,17 +2,21 @@
 node_modules/
 .npm-cache/
 
-# Next.js & Netlify build artifacts
+# Next.js, Cloudflare & Netlify build artifacts
 .next/
 out/
 html-preview/
 dist/
+.cloudflare/
+.wrangler/
 .netlify/
 .vercel/
 
 # Secrets & Credentials (NEVER commit)
 .env
 .env.*
+.dev.vars
+.dev.vars.*
 !.env.example
 *Credentials*
 *credentials*

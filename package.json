@@ -12,7 +12,10 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "curate:pexels": "node scripts/curate-pexels.mjs",
-    "export:html": "node scripts/export-html.mjs"
+    "export:html": "node scripts/export-html.mjs",
+    "cf:build": "node scripts/build-cloudflare.mjs",
+    "cf:dry-run": "node scripts/build-cloudflare.mjs && cf deploy --prebuilt --dry-run",
+    "cf:deploy": "node scripts/build-cloudflare.mjs && cf deploy --prebuilt"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

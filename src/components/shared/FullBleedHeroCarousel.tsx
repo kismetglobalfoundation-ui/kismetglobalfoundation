@@ -35,13 +35,34 @@ export function FullBleedHeroCarousel({
 }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [hydratedSlides, setHydratedSlides] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const count = slides.length;
   const current = slides[active] ?? slides[0];
 
-  const prev = () => setActive((i) => (i - 1 + count) % count);
-  const next = () => setActive((i) => (i + 1) % count);
+  const prev = () => {
+    setHydratedSlides(true);
+    setActive((i) => (i - 1 + count) % count);
+  };
+  const next = () => {
+    setHydratedSlides(true);
+    setActive((i) => (i + 1) % count);
+  };
+
+  // Defer mounting non-LCP carousel slides until after first paint so Slide 0 gets 100% initial bandwidth
+  useEffect(() => {
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(() => setHydratedSlides(true), { timeout: 1400 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(() => setHydratedSlides(true), 900);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (paused || count <= 1) return;
@@ -49,6 +70,7 @@ export function FullBleedHeroCarousel({
       return;
     }
     const timer = window.setInterval(() => {
+      setHydratedSlides(true);
       setActive((i) => (i + 1) % count);
     }, 6400);
     return () => window.clearInterval(timer);
@@ -84,6 +106,7 @@ export function FullBleedHeroCarousel({
           const record = PEXELS_MANIFEST[slide.photoKey];
           if (!record) return null;
           const isCurrent = idx === active;
+          if (!hydratedSlides && idx !== 0 && !isCurrent) return null;
           return (
             <div
               key={slide.id}
@@ -97,6 +120,8 @@ export function FullBleedHeroCarousel({
                 alt={record.alt}
                 fill
                 priority={idx === 0}
+                fetchPriority={idx === 0 ? 'high' : 'low'}
+                loading={idx === 0 ? 'eager' : 'lazy'}
                 sizes="100vw"
                 className={`object-cover object-center ${isCurrent ? 'kgf-ken-burns' : ''}`}
                 placeholder="blur"
@@ -116,16 +141,20 @@ export function FullBleedHeroCarousel({
         />
         {/* Real Ed Sheeran-Style Paint Spray & Dry-Brush Bleed Meshing Into Hero Photo Corners */}
         <img
-          src="/textures/splash-brush-sweep.png"
+          src="/textures/splash-brush-sweep.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -top-24 -right-24 z-20 w-[380px] sm:w-[540px] lg:w-[680px] h-auto opacity-55 mix-blend-screen rotate-12"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none select-none absolute -top-24 -right-24 z-20 w-[300px] sm:w-[540px] lg:w-[680px] h-auto opacity-55 mix-blend-screen rotate-12"
         />
         <img
-          src="/textures/splash-earthy-burst.png"
+          src="/textures/splash-earthy-burst.webp"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -bottom-24 -left-24 z-20 w-[340px] sm:w-[480px] lg:w-[600px] h-auto opacity-45 mix-blend-screen -rotate-12"
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none select-none absolute -bottom-24 -left-24 z-20 w-[280px] sm:w-[480px] lg:w-[600px] h-auto opacity-45 mix-blend-screen -rotate-12"
         />
       </div>
 
@@ -196,10 +225,16 @@ export function FullBleedHeroCarousel({
                 <button
                   key={s.id}
                   type="button"
-                  onMouseEnter={() => setActive(idx)}
-                  onClick={() => setActive(idx)}
+                  onMouseEnter={() => {
+                    setHydratedSlides(true);
+                    setActive(idx);
+                  }}
+                  onClick={() => {
+                    setHydratedSlides(true);
+                    setActive(idx);
+                  }}
                   aria-current={isCurrent ? 'true' : undefined}
-                  className={`group text-left rounded-xl px-3.5 py-2 transition-all cursor-pointer border ${
+                  className={`group min-h-[44px] text-left rounded-xl px-3.5 py-2 transition-all cursor-pointer border ${
                     isCurrent
                       ? 'bg-[#F6F2EA]/16 border-[#D8A63B] text-[#F6F2EA]'
                       : 'bg-transparent border-transparent text-[#F6F2EA]/65 hover:text-[#F6F2EA] hover:bg-[#F6F2EA]/8'

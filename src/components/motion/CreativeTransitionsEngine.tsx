@@ -50,10 +50,11 @@ export function CreativeTransitionsEngine() {
     const main = document.getElementById('main-content');
     if (!main) return;
 
-    // Gentle silky page-reveal bloom on route mount
+    // Gentle silky page-reveal bloom on route mount (rAF avoids forced synchronous reflow)
     main.classList.remove('kgf-page-enter');
-    void main.offsetWidth;
-    main.classList.add('kgf-page-enter');
+    const enterRaf = window.requestAnimationFrame(() => {
+      main.classList.add('kgf-page-enter');
+    });
 
     const injectedNodes: HTMLElement[] = [];
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
@@ -105,8 +106,9 @@ export function CreativeTransitionsEngine() {
       });
 
       // 2. Details.so Section Transition 03 — Scrubbed Pixelated Mosaic Dissolve (`data-st-03`)
-      const st03Nodes = main.querySelectorAll<HTMLElement>('[data-st-03]');
-      st03Nodes.forEach((section) => {
+      const st03Nodes = Array.from(main.querySelectorAll<HTMLElement>('[data-st-03]'));
+      // Batch geometry + computed style reads BEFORE mutating the DOM to eliminate layout thrashing
+      const st03Measurements = st03Nodes.map((section) => {
         const mode = section.dataset.stMode === 'reveal' ? 'reveal' : 'cover';
         const sibling =
           mode === 'reveal' ? section.previousElementSibling : section.nextElementSibling;
@@ -116,20 +118,57 @@ export function CreativeTransitionsEngine() {
         const fillColor = explicitColor?.trim() || resolveFillColor(sibling, isDark);
 
         const desktopCols = Number.parseInt(section.getAttribute('data-st-03') || '18', 10) || 18;
-        const mobileCols =
-          Number.parseInt(section.dataset.stMobileResolution || '10', 10) || 10;
+        const mobileCols = Math.min(
+          Number.parseInt(section.dataset.stMobileResolution || '8', 10) || 8,
+          8
+        );
         const columns = isMobile ? mobileCols : desktopCols;
         const spread = Number.parseInt(section.dataset.stSpread || '4', 10) || 4;
         const fillDuration = Number.parseFloat(section.dataset.stFillDuration || '0.03') || 0.03;
-        const layerHeight = section.dataset.stHeight || (isMobile ? '110px' : '155px');
-
+        const layerHeight = section.dataset.stHeight || (isMobile ? '100px' : '155px');
+        const parsedHeightPx = Math.max(Number.parseInt(layerHeight, 10) || (isMobile ? 100 : 155), 80);
         const computed = getComputedStyle(section);
-        if (computed.position === 'static') section.style.position = 'relative';
-        if (computed.isolation !== 'isolate') section.style.isolation = 'isolate';
+        const widthPx = Math.max(section.clientWidth || window.innerWidth, 320);
+        return {
+          section,
+          mode,
+          fillColor,
+          columns,
+          spread,
+          fillDuration,
+          layerHeight,
+          parsedHeightPx,
+          needsRelative: computed.position === 'static',
+          needsIsolation: computed.isolation !== 'isolate',
+          widthPx,
+        };
+      });
+
+      st03Measurements.forEach((m) => {
+        const {
+          section,
+          mode,
+          fillColor,
+          columns,
+          spread,
+          fillDuration,
+          layerHeight,
+          parsedHeightPx,
+          needsRelative,
+          needsIsolation,
+          widthPx,
+        } = m;
+
+        if (needsRelative) section.style.position = 'relative';
+        if (needsIsolation) section.style.isolation = 'isolate';
 
         const layer = document.createElement('div');
         layer.setAttribute('data-st-03-pixels', '');
         layer.setAttribute('aria-hidden', 'true');
+
+        const cellSize = widthPx / columns;
+        const rows = Math.max(Math.ceil(parsedHeightPx / cellSize), 2);
+
         Object.assign(layer.style, {
           position: 'absolute',
           left: '0',
@@ -140,22 +179,13 @@ export function CreativeTransitionsEngine() {
           zIndex: '22',
           pointerEvents: 'none',
           overflow: 'hidden',
-        });
-        section.append(layer);
-        injectedNodes.push(layer);
-
-        const widthPx = Math.max(layer.offsetWidth, 320);
-        const heightPx = Math.max(layer.offsetHeight, 90);
-        const cellSize = widthPx / columns;
-        const rows = Math.max(Math.ceil(heightPx / cellSize), 2);
-
-        Object.assign(layer.style, {
           display: 'grid',
           gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
           gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
         });
 
         const total = columns * rows;
+        const frag = document.createDocumentFragment();
         const cells: HTMLSpanElement[] = [];
         for (let idx = 0; idx < total; idx++) {
           const cell = document.createElement('span');
@@ -167,9 +197,12 @@ export function CreativeTransitionsEngine() {
             background: fillColor,
             backfaceVisibility: 'hidden',
           });
-          layer.append(cell);
+          frag.append(cell);
           cells.push(cell);
         }
+        layer.append(frag);
+        section.append(layer);
+        injectedNodes.push(layer);
 
         const maxDelay = Math.max(rows - 1 + spread, 1);
         const delays = cells.map((_, index) => {
@@ -186,7 +219,7 @@ export function CreativeTransitionsEngine() {
             scrollTrigger: {
               trigger: section,
               start: mode === 'reveal' ? 'top bottom' : 'bottom bottom+=12%',
-              end: () => `+=${Math.max(layer.offsetHeight * 1.65, 140)}`,
+              end: () => `+=${Math.max(parsedHeightPx * 1.65, 140)}`,
               scrub: 0.85,
               invalidateOnRefresh: true,
             },
@@ -206,6 +239,7 @@ export function CreativeTransitionsEngine() {
     const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 160);
 
     return () => {
+      window.cancelAnimationFrame(enterRaf);
       window.clearTimeout(refreshTimer);
       ctx.revert();
       injectedNodes.forEach((node) => node.remove());

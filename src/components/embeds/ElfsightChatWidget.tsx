@@ -106,7 +106,7 @@ export function ElfsightChatWidget() {
 
   return (
     <div
-      className={`kgf-floating-chat fixed bottom-5 right-5 z-[68] flex flex-col items-end gap-2.5 transition-all duration-300 ${
+      className={`kgf-floating-chat fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3.5 sm:bottom-5 sm:right-5 z-[68] flex flex-col items-end gap-2 sm:gap-2.5 transition-all duration-300 ${
         footerInView && isIdle
           ? 'opacity-0 pointer-events-none translate-y-4'
           : 'opacity-100 translate-y-0'
@@ -259,7 +259,7 @@ export function ElfsightChatWidget() {
             onClick={() => setActivePanel(activePanel === 'concierge' ? 'none' : 'concierge')}
             aria-label={activePanel === 'concierge' ? 'Close Kismet Concierge' : 'Open Kismet Concierge Channels'}
             aria-expanded={activePanel === 'concierge'}
-            className={`relative flex h-[56px] w-[56px] items-center justify-center rounded-full shadow-[0_14px_34px_-8px_rgba(24,36,75,0.5)] transition-all duration-300 cursor-pointer ${
+            className={`relative flex h-12 w-12 sm:h-[56px] sm:w-[56px] items-center justify-center rounded-full shadow-[0_14px_34px_-8px_rgba(24,36,75,0.5)] transition-all duration-300 cursor-pointer ${
               activePanel === 'concierge'
                 ? 'bg-[#101936] text-[#F6F2EA] border border-[#D8A63B]'
                 : 'bg-[#C85A17] text-[#FFFFFF] hover:scale-105 hover:bg-[#AE4C11]'
