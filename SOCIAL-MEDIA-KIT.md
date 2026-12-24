@@ -15,21 +15,21 @@ Reserve the same handle across all platforms before public launch:
 
 ## 2. Copy-Paste Bios by Platform
 
-### X (Twitter) — *154 characters (limit: 160)*
-> Fortune, made fair. Pooling global generosity for locally led skills, capital, health & clean energy—so birthplace never decides your future. Lagos & Global.
+### X (Twitter) — *156 characters (limit: 160)*
+> Empowering lives, transforming communities. Pooling generosity for locally led skills, capital, health & clean energy across Africa. Fortune, made fair.
 
-*Alternative (ultra-punchy — 126 chars):*
-> Kismet means fortune. We pool global generosity for community-led skills, capital, health & clean energy. Fortune, made fair.
+*Alternative (ultra-punchy — 139 chars):*
+> Empowering lives, transforming communities. Locally led skills, capital, health & clean energy from Lagos to the world. Fortune, made fair.
 
 ---
 
-### Instagram & Threads — *146 characters (limit: 150)*
+### Instagram & Threads — *149 characters (limit: 150)*
+> Empowering lives, transforming communities.
+> Locally led skills, capital, health & clean energy aligned with UN SDGs.
 > Fortune, made fair.
-> Pooling global generosity for locally led skills, capital, health & clean energy.
-> Global South-led · Open results
-> 👇 Explore & partner
+> 👇 Explore
 
-*Link-in-bio headline:* **Kismet Global Foundation — Fortune, made fair.**
+*Link-in-bio headline:* **Kismet Global Foundation — Empowering lives, transforming communities.**
 *Link-in-bio buttons:*
 1. Our Mission & Four Programs
 2. Partner or Fund With Us
@@ -58,13 +58,13 @@ Reserve the same handle across all platforms before public launch:
 
 ---
 
-### Facebook — *Short Intro (99 chars — limit: 101)*
-> Pooling global generosity for locally led skills, capital, health & clean energy. Fortune, made fair.
+### Facebook — *Short Intro (98 chars — limit: 101)*
+> Empowering lives, transforming communities through skills, capital, health & clean energy. Lagos.
 
 ---
 
 ### YouTube Channel Description
-> Welcome to **Kismet Global Foundation** — *Fortune, made fair.*
+> Welcome to **Kismet Global Foundation** — *Empowering lives, transforming communities.*
 >
 > Where you are born should no longer decide what you can become. Rooted in Lagos and working with local partners across Africa and the Global South, Kismet pools global generosity into four interlocking programs: Skills to Work, Capital Access, Healthy Communities, and Clean Energy & Resilience.
 >
@@ -72,13 +72,13 @@ Reserve the same handle across all platforms before public launch:
 
 ---
 
-### TikTok — *78 characters (limit: 80)*
-> Fortune, made fair. Locally led skills, capital, health & clean energy 🌍✨
+### TikTok — *79 characters (limit: 80)*
+> Empowering lives, transforming communities · Skills, capital, health & solar 🌍
 
 ---
 
 ### WhatsApp Business Profile (`+2348137538723`)
-> Kismet Global Foundation — Fortune, made fair. Pooling global generosity for locally led skills, capital, health & clean energy. Message us for partnerships, volunteering, or launch updates.
+> Kismet Global Foundation — Empowering lives, transforming communities. Locally led skills, capital, health, clean energy & relief aligned with UN SDGs. Fortune, made fair. Message us for partnerships, volunteering, or updates.
 
 ---
 
@@ -93,6 +93,6 @@ Reserve the same handle across all platforms before public launch:
 >
 > Follow along as we share our founding governance, first pilot partners, and how donors, communities, and collaborators can build this together.
 >
-> **Fortune, made fair.**
+> **Empowering lives, transforming communities.** *Fortune, made fair.*
 
-**Hashtags (pick 3–5 max):** `#KismetGlobalFoundation` `#FortuneMadeFair` `#GlobalSouthPhilanthropy` `#FairOpportunity` `#LocallyLed` `#SDGImpact`
+**Hashtags (pick 3–5 max):** `#KismetGlobalFoundation` `#EmpoweringLives` `#FortuneMadeFair` `#UNSDGs` `#LocallyLed` `#SDGImpact`

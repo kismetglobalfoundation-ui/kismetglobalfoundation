@@ -2,6 +2,8 @@ import type { SupportedCurrency } from '@/data/site-config';
 import { PROGRAMS, type ProgramItem } from '@/data/programs';
 import { BOARD_SEATS, AUDIT_VAULT_DOCUMENTS, type BoardSeat, type AuditVaultItem } from '@/data/governance';
 import { KNOWLEDGE_ARTICLES, EBOOKS, SEMINARS, type KnowledgeArticle, type EbookItem, type SeminarItem } from '@/data/knowledge';
+import { BLOG_POSTS, type BlogPost } from '@/data/blog';
+import { NEWS_ENTRIES, type NewsEntry } from '@/data/news';
 
 export type InternationalCurrency = Exclude<SupportedCurrency, 'NGN'>;
 
@@ -10,6 +12,8 @@ export interface CMSAdapter {
   getBoardSeats(): Promise<BoardSeat[]>;
   getAuditDocuments(): Promise<AuditVaultItem[]>;
   getKnowledgeArticles(): Promise<KnowledgeArticle[]>;
+  getBlogPosts(): Promise<BlogPost[]>;
+  getNewsEntries(): Promise<NewsEntry[]>;
   getEbooks(): Promise<EbookItem[]>;
   getSeminars(): Promise<SeminarItem[]>;
 }
@@ -48,6 +52,12 @@ export const staticCmsAdapter: CMSAdapter = {
   },
   async getKnowledgeArticles() {
     return KNOWLEDGE_ARTICLES;
+  },
+  async getBlogPosts() {
+    return BLOG_POSTS;
+  },
+  async getNewsEntries() {
+    return NEWS_ENTRIES;
   },
   async getEbooks() {
     return EBOOKS;

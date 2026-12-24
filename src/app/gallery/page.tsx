@@ -8,24 +8,24 @@ import { ShiningIcon } from '@/components/shared/ShiningIcon';
 import { RoughPaperEdge } from '@/components/shared/RoughPaperEdge';
 
 export const metadata = buildPageMetadata({
-  title: 'Field Gallery — Activations & Outreaches',
+  title: 'Program Focus Gallery & Community Vision',
   description:
-    'Photos and tags from Kismet Global Foundation activations and community outreaches across skills, small business, health, clean solar power, and food security.',
+    'Illustrative program focus previews across Kismet Global Foundation’s six UN SDG-aligned pillars, alongside links to our verified December 23 Lekki outreach documentation.',
   path: '/gallery',
 });
 
 const GALLERY_HERO_SLIDES: HeroCarouselSlide[] = [
   {
     id: 'gal-hero-1',
-    eyebrow: 'FIELD GALLERY',
-    headline: 'Out in the community.',
-    highlight: 'Real people, real work.',
+    eyebrow: 'PROGRAM FOCUS GALLERY',
+    headline: 'Six pillars built for',
+    highlight: 'real communities.',
     subcopy:
-      'Photos and moments from Kismet activations and local outreaches. Filter by track or tap any tag.',
+      'Browse illustrative previews across our six UN SDG-aligned pillars — or open our verified Dec 23 Lekki outreach report for real outreach photography.',
     photoKey: 'galHero1',
-    primaryCta: { label: 'Browse Moments', href: '#full-field-gallery' },
-    secondaryCta: { label: 'Join an Outreach', href: '/join' },
-    tabTitle: 'Outreaches',
+    primaryCta: { label: 'Dec 23 Verified Report', href: '/news/inaugural-charity-outreach-lekki-orphanage-dec-23' },
+    secondaryCta: { label: 'Browse Previews', href: '#full-field-gallery' },
+    tabTitle: 'Program Focus',
   },
   {
     id: 'gal-hero-2',
@@ -69,9 +69,9 @@ export default function GalleryPage() {
       <div className="relative z-[2]">
         <OutreachGallerySection
           id="full-field-gallery"
-          eyebrow="ACTIVATIONS & OUTREACHES"
-          heading="Moments from the field."
-          subcopy="Filter by track, tap any #tag, or switch between Polaroid Grid and 3D Coverflow Slider."
+          eyebrow="PROGRAM FOCUS PREVIEWS (ILLUSTRATIVE PHOTOGRAPHY)"
+          heading="Inside our six focus areas."
+          subcopy="Illustrative previews across skills, small business, clinics, clean solar power, and food security. Looking for verified event photography from our Dec 23 Lekki outreach? View our Impact Dashboard or Dec 23 News Report."
           moments={FULL_GALLERY_MOMENTS}
           mode="full"
           defaultView="grid"

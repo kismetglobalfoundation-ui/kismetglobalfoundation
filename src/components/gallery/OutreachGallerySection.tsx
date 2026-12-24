@@ -47,7 +47,7 @@ interface OutreachGallerySectionProps {
  */
 export function OutreachGallerySection({
   id = 'field-gallery',
-  eyebrow = 'FIELD GALLERY',
+  eyebrow = 'GALLERY',
   heading,
   subcopy,
   moments,

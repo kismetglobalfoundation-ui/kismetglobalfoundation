@@ -1,13 +1,17 @@
 # Kismet Global Foundation (KGF)
-> Fortune, made fair.
+> Empowering lives, transforming communities.
+> Supporting motto: Fortune, made fair.
 > Vision: A world in which where you were born no longer decides what you can become.
 > Mission: Pool the world's generosity to give every person a fair start in life: skills, capital, health, and energy.
+> Global Alignment: Aligned with the United Nations Sustainable Development Goals (SDGs) for Africa and the Global South.
 
 ## Identity & Location
 - Official Name: Kismet Global Foundation (KGF)
 - Headquarters: Lagos, Nigeria (Pan-African & Global South Mandate)
 - Website: https://kismetglobalfoundation.org
-- Pre-Launch Status: Founding & Incorporation Stage (Nigeria CAC Incorporated Trustees filing in progress; audited live disbursements are $0 pre-launch baseline, strictly separated from Year 1 Pilot Targets of $5M-$25M commitments and 133,000+ combined reach).
+- Founding & Incorporation Status: Nigeria CAC Incorporated Trustees filing in progress.
+- Verified Recorded Outreach: December 23, 2026 inaugural charity outreach led by Founder Obinna Ezeala at Sri Sathya Sai Global Council National Headquarters & Orphanage (1-3 Sathya Sai Close, Lekki Expressway, Lekki, Lagos, Nigeria) — approximately 4 bags of rice, 8 cartons of Indomie noodles, vegetable oil, and other essentials provided to orphanage staff and approximately 10 residents of the orphanage group.
+- Year-One Founding Targets (strictly separated from verified outreach): $5M–$25M founding fund target and 133,000+ combined pilot reach target.
 
 ## Program Architecture (6 Core Pillars + 2 Cross-Cutting Arms <= 15% Cap)
 - 01 Skills to Work (/programs/skills-to-work): Practical technical, digital, and vocational training paired with employer apprenticeships.
@@ -35,7 +39,9 @@
 - /knowledge : Newsroom, Field Reports & Community Updates
 - /ebooks : Open-Access & Founding Edition Ebook Library
 - /seminars : Public Seminars & Learning Sessions
-- /faq : Plain-English Help Centre
+- /faq : Help Centre & Frequently Asked Questions
+- /news : Official News & Pressroom (with dedicated /news/[slug] stories, including the Dec 23 inaugural Lekki outreach)
+- /blog : Blog & Essays (with dedicated /blog/[slug] articles)
 - /legal/ndpa-privacy : NDPA 2023 Privacy & Cookie Controls
 - /legal/terms : Terms of Use
 - /governance/donor-acceptance-policy : Donor Acceptance & Ethical Funding Policy (20% Single-Donor Cap)

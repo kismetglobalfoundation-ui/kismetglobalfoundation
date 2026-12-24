@@ -54,6 +54,9 @@ export function GlobalFooter() {
             <p className="text-[0.98rem] sm:text-base leading-relaxed text-[#F6F2EA]/86 max-w-sm">
               {SITE_CONFIG.mission}
             </p>
+            <p className="font-data text-xs uppercase tracking-[0.16em] text-[#F6F2EA]/68">
+              {SITE_CONFIG.supportingTagline}
+            </p>
             <div className="space-y-2 pt-1 text-[0.96rem] sm:text-base text-[#F6F2EA]/90">
               <p>{SITE_CONFIG.registeredAddressCopy}</p>
               <p>
@@ -97,9 +100,9 @@ export function GlobalFooter() {
             </h2>
             <ul className="space-y-3 text-[0.96rem] sm:text-base text-[#F6F2EA]/88">
               <li><Link href="/about" className="hover:text-[#D8A63B] transition-colors">About &amp; Governance</Link></li>
-              <li><Link href="/gallery" className="hover:text-[#D8A63B] transition-colors">Field Gallery</Link></li>
+              <li><Link href="/gallery" className="hover:text-[#D8A63B] transition-colors">Gallery</Link></li>
               <li><Link href="/news" className="hover:text-[#D8A63B] transition-colors">News &amp; Pressroom</Link></li>
-              <li><Link href="/blog" className="hover:text-[#D8A63B] transition-colors">Field Blog &amp; Essays</Link></li>
+              <li><Link href="/blog" className="hover:text-[#D8A63B] transition-colors">Blog &amp; Essays</Link></li>
               <li><Link href="/ebooks" className="hover:text-[#D8A63B] transition-colors">Free Playbooks</Link></li>
               <li><Link href="/events" className="hover:text-[#D8A63B] transition-colors">Events &amp; Seminars</Link></li>
               <li><Link href="/careers" className="hover:text-[#D8A63B] transition-colors">Careers &amp; Fellowships</Link></li>

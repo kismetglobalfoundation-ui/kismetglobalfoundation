@@ -30,12 +30,17 @@ reports/
 playwright-report/
 test-results/
 
-# Local UI reference recordings (large third-party .mp4 files)
+# Local UI reference recordings & raw social/event media archives (curated web assets live in src/assets/media & public/)
 WEB UI Inspo/
+social-launch-dec23/
+Charity Giveaway Orphanage Official Photos and Videos/
 
-# OS & Editor
+# OS, Office temp locks & Editor
 .DS_Store
 Thumbs.db
 *.log
 *.tsbuildinfo
 next-env.d.ts
+~$*.docx
+~$*.xlsx
+~$*.pptx

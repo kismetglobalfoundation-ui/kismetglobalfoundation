@@ -26,7 +26,7 @@ const ROUTE_FADE_MS = 960;
 const ROUTE_DONE_MS = 1580;
 
 const TITLE_WORDS = ['KISMET', 'GLOBAL', 'FOUNDATION'] as const;
-const TAGLINE_WORDS = ['Fortune,', 'made', 'fair.'] as const;
+const TAGLINE_WORDS = ['Empowering', 'lives,', 'transforming', 'communities.'] as const;
 
 /**
  * Normalize pathname for both Next.js routes (`/about`) and standalone Chrome file:// previews (`.../about.html`)
@@ -63,7 +63,7 @@ function safeSetSession(key: string, value: string): void {
  * 1. First visit in a browser session (landing on Home `/` or any page first):
  *    - Immersive full-screen centered welcome with an enlarged Kismet Spark emblem,
  *      choreographed kinetic wordmark ("KISMET GLOBAL FOUNDATION") and living
- *      tagline ("Fortune, made fair."), smoothly ushering into the page after ~3.5s.
+ *      tagline ("Empowering lives, transforming communities."), smoothly ushering into the page after ~3.5s.
  *    - Runs once per session; revisiting Home (`/`) later in the same session uses
  *      the calm route-curtain behavior below.
  * 2. Subsequent between-page transitions within the same session:
@@ -352,7 +352,7 @@ export function KismetPreloader() {
                 <span key={word} className="kgf-preloader__word-mask">
                   <span
                     className={`kgf-preloader__tag-word kgf-preloader__tag-word--${idx + 1} ${
-                      idx === 2 ? 'kgf-preloader__tag-word--gold' : ''
+                      idx === 3 ? 'kgf-preloader__tag-word--gold' : ''
                     }`}
                   >
                     {word}

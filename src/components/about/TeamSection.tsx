@@ -80,8 +80,8 @@ export function TeamSection() {
             </h2>
             <p className="text-lg sm:text-[1.2rem] text-[#46516F] leading-[1.68]">
               Kismet Global Foundation pairs grassroots Nigerian outreach experience with research,
-              corporate governance, and modern digital systems, supported on the ground by a nimble
-              Lagos support team.
+              corporate governance, and modern digital systems, supported directly in Lagos by a
+              nimble support team.
             </p>
           </div>
 
@@ -266,7 +266,7 @@ export function TeamSection() {
         <div className="kgf-paper-ivory rounded-3xl border border-[#DDD6C7] p-8 sm:p-11 space-y-8 shadow-[0_22px_54px_-30px_rgba(24,36,75,0.26)]">
           <div className="max-w-3xl pb-6 border-b border-[#DDD6C7] space-y-3">
             <p className="font-data text-xs sm:text-[13px] font-semibold uppercase tracking-[0.16em] text-[#9A6C13]">
-              ON THE GROUND IN LAGOS · SUPPORT TEAM
+              LAGOS OPERATIONS · SUPPORT TEAM
             </p>
             <h3 className="font-editorial text-3xl sm:text-[2.35rem] font-bold text-[#18244B] leading-tight">
               Backed by a dedicated small support team.

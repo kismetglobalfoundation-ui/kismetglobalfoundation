@@ -18,7 +18,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'About Kismet',
     question: 'Are your numbers already audited results or Year-One goals?',
     answer:
-      'We are completely open about where we are today: Kismet is in its founding stage completing Nigerian CAC Incorporated Trustees registration, so the figures on our site ($5M–$25M founding fund goal and 133,000+ pilot reach) are our transparent Year-One goals. Our first independently audited results will publish openly at the end of Year One.',
+      'We keep verified outreach records strictly separate from our long-term targets. Our first verified community outreach took place on December 23, 2026 at Sri Sathya Sai Global Council Orphanage in Lekki, Lagos (~4 bags of rice, ~8 cartons of Indomie noodles, vegetable oil, and essentials provided to orphanage staff and ~10 residents). Separately, as we complete Nigerian CAC Incorporated Trustees registration, our Year-One founding targets are $5M–$25M in commitments and 133,000+ combined reach, with our first full annual audit publishing openly at the end of Year One.',
   },
   {
     id: 'faq-03',

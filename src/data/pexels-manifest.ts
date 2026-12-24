@@ -327,10 +327,10 @@ export const PEXELS_MANIFEST = {
         "alt": "Hands reviewing field notes and program flowcharts during an analysis session.",
         "location": "Lagos Research Hub, Nigeria",
         "localPartner": null,
-        "context": "Open-data field research, policy design, and evidence reviews",
+        "context": "Open-data community research, policy design, and evidence reviews",
         "sourceType": "pexels_curated",
         "consentDocumented": false,
-        "caption": "Kismet Lab — Open Evidence & Honest Field Learning",
+        "caption": "Kismet Lab — Open Evidence & Honest Learning",
         "pexelsMeta": {
             "pexelsId": 9034763,
             "photographer": "RDNE Stock project",
@@ -896,7 +896,7 @@ export const PEXELS_MANIFEST = {
     image: focusReliefImg,
     ...{
         "slot": "focusRelief",
-        "alt": "Happy volunteer engages in charity work at the Lagos Food Bank Initiative.",
+        "alt": "Community volunteer preparing essential food supplies for neighborhood families.",
         "location": "Africa & Global South",
         "localPartner": null,
         "context": "Quiet, respectful neighborhood support",
@@ -1424,7 +1424,7 @@ export const PEXELS_MANIFEST = {
     image: donateHero1Img,
     ...{
         "slot": "donateHero1",
-        "alt": "Group of smiling volunteers distributing food boxes at Lagos Food Bank Initiative.",
+        "alt": "Smiling community volunteers organizing essential food boxes together.",
         "location": "Africa & Global South",
         "localPartner": null,
         "context": "Pooling generosity into a lasting fair start",
@@ -1556,7 +1556,7 @@ export const PEXELS_MANIFEST = {
     image: newsHero1Img,
     ...{
         "slot": "newsHero1",
-        "alt": "Volunteers and beneficiaries smiling at Lagos Food Bank Initiative, showcasing community support.",
+        "alt": "Community volunteers smiling together during a neighborhood support gathering.",
         "location": "Africa & Global South",
         "localPartner": null,
         "context": "Official founding milestones & press updates",
@@ -1842,19 +1842,19 @@ export const PEXELS_MANIFEST = {
     image: newsRel3Img,
     ...{
         "slot": "newsRel3",
-        "alt": "African American woman working on a laptop with boxes and flowers in a bright room.",
-        "location": "Africa & Global South",
+        "alt": "Nigerian market woman arranging fresh tomatoes and peppers at a vibrant Lagos street market.",
+        "location": "Lagos, Nigeria",
         "localPartner": null,
         "context": "Fair loans for women founders",
         "sourceType": "pexels_curated",
         "consentDocumented": false,
         "caption": "Fair loans for women founders",
         "pexelsMeta": {
-            "pexelsId": 7552726,
-            "photographer": "Hanna Pad",
-            "pexelsUrl": "https://www.pexels.com/photo/a-woman-typing-while-looking-at-boxes-7552726/",
+            "pexelsId": 23490764,
+            "photographer": "GODIVA OMORUYI",
+            "pexelsUrl": "https://www.pexels.com/photo/street-food-market-stand-with-vegetables-and-fruit-next-to-busy-street-23490764/",
             "license": "Pexels License",
-            "matchedQuery": "black businesswoman smiling workshop shop",
+            "matchedQuery": "nigerian woman market business lagos",
             "nigerianMatchVerified": true,
             "fallbackRationale": null
         }
@@ -1886,19 +1886,19 @@ export const PEXELS_MANIFEST = {
     image: blogParallaxImg,
     ...{
         "slot": "blogParallax",
-        "alt": "A software developer writing code on a laptop at a cluttered workbench with electronic tools.",
-        "location": "Africa & Global South",
+        "alt": "Vibrant daily life across a busy Lagos, Nigeria pedestrian bridge with residents in colorful Nigerian attire.",
+        "location": "Lagos, Nigeria",
         "localPartner": null,
-        "context": "Field notes & transparent reflections",
+        "context": "Community reflections & local perspectives",
         "sourceType": "pexels_curated",
         "consentDocumented": false,
-        "caption": "Field notes & transparent reflections",
+        "caption": "Community reflections & local perspectives",
         "pexelsMeta": {
-            "pexelsId": 19895773,
-            "photographer": "ThisIsEngineering",
-            "pexelsUrl": "https://www.pexels.com/photo/a-person-usnig-a-laptop-19895773/",
+            "pexelsId": 36790125,
+            "photographer": "Ademola Adeola",
+            "pexelsUrl": "https://www.pexels.com/photo/busy-pedestrian-bridge-in-lagos-nigeria-36790125/",
             "license": "Pexels License",
-            "matchedQuery": "african youth coding laptop classroom",
+            "matchedQuery": "nigeria lagos community discussion",
             "nigerianMatchVerified": true,
             "fallbackRationale": null
         }

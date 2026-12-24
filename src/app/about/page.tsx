@@ -1,4 +1,4 @@
-import { Lock, ShieldAlert, CheckCircle2, Users, ShieldCheck, Globe2, HandHeart, Sparkles } from 'lucide-react';
+import { Lock, ShieldAlert, CheckCircle2, Users, ShieldCheck, Globe2, HandHeart, Sparkles, Download } from 'lucide-react';
 import { buildPageMetadata } from '@/lib/seo';
 import { SITE_CONFIG } from '@/data/site-config';
 import { BOARD_SEATS, CORE_VALUES } from '@/data/governance';
@@ -164,13 +164,31 @@ export default function AboutPage() {
               <h2 className="font-editorial text-[clamp(2.25rem,4.7vw,3.9rem)] font-bold text-[#18244B] leading-[1.04] text-balance">
                 {SITE_CONFIG.vision}
               </h2>
+              <p className="font-editorial text-xl sm:text-2xl italic font-semibold text-[#1F6E66]">
+                {SITE_CONFIG.primaryTagline}.{' '}
+                <span className="text-[#9A6C13] not-italic font-ui text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] ml-1">
+                  {SITE_CONFIG.supportingTagline}
+                </span>
+              </p>
               <p className="text-lg sm:text-[1.22rem] text-[#46516F] leading-[1.68]">
-                {SITE_CONFIG.mission} Based in Lagos, Nigeria, we build lasting local pathways
-                instead of short-term handouts.
+                {SITE_CONFIG.mission} Based in Lagos, Nigeria, Kismet Global Foundation aligns its
+                work across Africa and the Global South with the United Nations Sustainable
+                Development Goals (SDGs), building practical local pathways so families gain steady
+                livelihoods, healthier homes, and lasting dignity.
               </p>
               <p className="text-[0.98rem] sm:text-base text-[#46516F] pt-4 border-t border-[#DDD6C7] leading-relaxed">
                 {SITE_CONFIG.cacStatusCopy}
               </p>
+              <div className="pt-2 flex flex-wrap gap-3">
+                <a
+                  href={SITE_CONFIG.organizationalProfilePdf}
+                  download
+                  className="kgf-btn-indigo !min-h-[48px]"
+                >
+                  <Download className="h-4 w-4 text-[#D8A63B]" aria-hidden="true" />
+                  <span>Download Organizational Profile (10-Page PDF)</span>
+                </a>
+              </div>
             </div>
 
             <div className="lg:col-span-6 min-w-0">

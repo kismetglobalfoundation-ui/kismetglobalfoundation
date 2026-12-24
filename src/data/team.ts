@@ -66,7 +66,7 @@ export const FOUNDER_STORY = {
     },
     {
       label: 'Operational Grounding',
-      value: 'Worked inside an impact organization to learn field delivery, structure, and what scales.',
+      value: 'Worked inside an impact organization to learn local delivery, structure, and what scales.',
     },
     {
       label: 'Analytical Discipline',
@@ -86,7 +86,7 @@ export const FOUNDER_STORY = {
       beatLabel: 'The Early Groundwork',
       title: 'Leading health and sanitation drives during NYSC',
       body:
-        'During his National Youth Service Corps (NYSC) year, that instinct turned into organized local action. Serving as President, Obinna mobilized fellow corps members and neighbors to lead practical community initiatives in public health outreach and environmental cleaning. Operating on tight local resources taught him that meaningful change starts with consistent presence on the ground, not waiting for a big title or large grant.',
+        'During his National Youth Service Corps (NYSC) year, that instinct turned into organized local action. Serving as President, Obinna mobilized fellow corps members and neighbors to lead practical community initiatives in public health outreach and environmental cleaning. Operating on tight local resources taught him that meaningful change starts with consistent local presence, not waiting for a big title or large grant.',
     },
     {
       index: '03',
@@ -206,7 +206,7 @@ export const LEADERSHIP_TEAM: LeadershipMember[] = [
 export const SUPPORT_TEAM_DESKS: SupportTeamDesk[] = [
   {
     id: 'outreach-support',
-    title: 'Community Outreach & Field Support',
+    title: 'Community Outreach & Local Support',
     location: 'Lagos Desk',
     summary:
       'Coordinates neighborhood listening visits, local partner check-ins, and grassroots outreach logistics alongside our founder.',

@@ -35,7 +35,16 @@ const KNOWN_ROUTES = new Set([
   '/contact',
   '/gallery',
   '/news',
+  '/news/inaugural-charity-outreach-lekki-orphanage-dec-23',
+  '/news/six-pillar-pan-african-fair-start-mandate',
+  '/news/twenty-percent-donor-cap-open-audit-vault',
+  '/news/capital-recycling-women-led-businesses',
   '/blog',
+  '/blog/capital-that-works-twice',
+  '/blog/majority-global-south',
+  '/blog/apprenticeships-beat-certificates',
+  '/blog/solar-kills-generator-tax',
+  '/blog/dignity-not-spectacle',
   '/careers',
   '/events',
   '/knowledge',
@@ -77,6 +86,7 @@ function rewriteHref(rawHref, prefix) {
   if (
     pathname.startsWith('/_next/') ||
     pathname.startsWith('/brand/') ||
+    pathname.startsWith('/docs/') ||
     pathname.startsWith('/illustrations/') ||
     pathname.startsWith('/textures/') ||
     pathname === '/favicon.ico' ||

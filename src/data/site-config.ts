@@ -20,11 +20,13 @@ export const SITE_CONFIG = {
   phoneHref: `tel:${(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '+2348137538723').replace(/\s+/g, '')}`,
   calcomUrl: process.env.NEXT_PUBLIC_CALCOM_URL || 'https://cal.com/kismet-global-foundation-son9of',
   r2PublicUrl: process.env.NEXT_PUBLIC_R2_PUBLIC_URL || 'https://media.kismetglobalfoundation.org',
+  organizationalProfilePdf: '/docs/Kismet-Global-Foundation-Organizational-Profile-2026.pdf',
   isLiveCheckoutEnabled: process.env.NEXT_PUBLIC_LIVE_CHECKOUT_ENABLED === 'true',
 
   vision: 'Where you were born should never decide what you can become.',
   mission: 'We give people a fair start: real skills, fair funding, good clinics, and clean power.',
-  primaryTagline: 'Fortune, made fair.',
+  primaryTagline: 'Empowering lives, transforming communities',
+  supportingTagline: 'Fortune, made fair.',
 
   headquartersLabel: 'Lagos, Nigeria',
   registeredAddressCopy: 'Lagos, Nigeria — Serving Africa & the Global South',

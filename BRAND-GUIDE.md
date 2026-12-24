@@ -11,8 +11,9 @@
 - **Origin of Name:** *Kismet* means fortune—reclaimed from an accident of birth into a fair, shared start.
 - **Vision:** A world in which where you were born no longer decides what you can become.
 - **Mission:** Pool the world's generosity to give every person a fair start in life: skills, capital, health, and energy.
-- **Primary Tagline:** **Fortune, made fair.**
-- **Secondary Taglines:** *Every chance, made real.* · *Where chance becomes opportunity.*
+- **Primary Tagline:** **Empowering lives, transforming communities**
+- **Supporting Copy / Motto:** **Fortune, made fair.** *(retained in supporting web sections, editorial captions, and social posts)*
+- **Additional Secondary Lines:** *Every chance, made real.* · *Where chance becomes opportunity.*
 - **Positioning Statement:** A pooled, Global South-led fund turning global generosity into practical, measurable opportunity—recycling capital so every dollar works more than once.
 - **Core Values:** Fairness · Local First · Evidence · Transparency · Stewardship · Partnership · Courage.
 
@@ -124,7 +125,7 @@ Strictly capped at **3 purposeful font roles**:
 - **Split Grid:** **65% Deep Midnight Indigo (`#18244B`)** editorial panel left (`Cormorant Garamond` headline `<= 10 words` + tracked `FORTUNE, MADE FAIR.` + reversed **Concept 08** bottom-left) paired with **35% full-bleed unretouched documentary portrait** right.
 
 ### Digital Web & Social Media System
-- **Website:** Warm Stone Parchment (`#F6F2EA`) header with **Concept 08 Light**, Deep Midnight Indigo (`#18244B`) hero (`"Fortune, made fair."`), exclusive **Terracotta Amber (`#C85A17`)** primary CTA, and 4 documentary program cards (`Skills to Work`, `Capital Access`, `Healthy Communities`, `Clean Energy`).
+- **Website:** Warm Stone Parchment (`#F6F2EA`) header with **Concept 08 Light**, Deep Midnight Indigo (`#18244B`) hero (`"Empowering lives, transforming communities"` with `"Fortune, made fair."` as supporting section copy), exclusive **Terracotta Amber (`#C85A17`)** primary CTA, and documentary program cards (`Skills to Work`, `Capital Access`, `Healthy Communities`, `Clean Energy`).
 - **Social Media Profile Avatar (`@kismetglobalfdn`):** **Clean Icon B1 Dark (`kismet-kgf-monogram-dark.svg`)** — crisp ivory & sovereign gold `KGF` centered with generous breathing room on Deep Midnight Indigo (`#18244B`), legible cleanly inside both square and circular platform crops.
 - **Copy-Ready Bios & Launch Post:** See [SOCIAL-MEDIA-KIT.md](SOCIAL-MEDIA-KIT.md).
 

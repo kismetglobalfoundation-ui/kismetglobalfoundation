@@ -59,16 +59,16 @@ const MEGA_MENUS: Record<string, NavMenuItem[]> = {
   ],
   foundation: [
     { label: 'About & Governance', desc: 'Founder story, team, values & Board', href: '/about', icon: ShieldCheck, tone: 'indigo' },
-    { label: 'Field Gallery', desc: 'Photos & tags from outreaches', href: '/gallery', badge: 'Photos', icon: Camera, tone: 'terracotta' },
+    { label: 'Gallery', desc: 'Photos & previews across our pillars', href: '/gallery', badge: 'Photos', icon: Camera, tone: 'terracotta' },
     { label: 'News & Pressroom', desc: 'Official news & brand logos', href: '/news', badge: 'Press', icon: Newspaper, tone: 'gold' },
-    { label: 'Field Blog & Essays', desc: 'Short, plain-English field notes', href: '/blog', icon: BookOpen, tone: 'teal' },
+    { label: 'Blog & Essays', desc: 'Stories on fair funding, leadership & dignity', href: '/blog', icon: BookOpen, tone: 'teal' },
     { label: 'Free Playbooks', desc: 'Open guides anyone can read', href: '/ebooks', icon: BookMarked, tone: 'gold' },
     { label: 'Events & Seminars', desc: 'Lagos town halls & open talks', href: '/events', icon: Calendar, tone: 'teal' },
     { label: 'Knowledge Hub', desc: 'Articles, briefs & open research', href: '/knowledge', icon: BookCopy, tone: 'indigo' },
     { label: 'Careers & Fellowships', desc: 'Help build Kismet from day one', href: '/careers', badge: 'Open', icon: UserPlus, tone: 'terracotta' },
   ],
   community: [
-    { label: 'Join Us', desc: 'Become a member or volunteer', href: '/join', badge: 'Join', icon: Users, tone: 'teal' },
+    { label: 'Join Us', desc: 'Volunteer Corps, members & giving circles', href: '/join', badge: 'Corps', icon: Users, tone: 'teal' },
     { label: 'Partner With Us', desc: 'Work side by side with our team', href: '/partner', icon: Handshake, tone: 'gold' },
     { label: 'Apply (Free)', desc: 'Simple rules—never any fee', href: '/apply', icon: FileCheck2, tone: 'indigo' },
     { label: 'Contact & Call', desc: 'WhatsApp, phone, email or call', href: '/contact', badge: 'Desk', icon: PhoneCall, tone: 'terracotta' },
@@ -91,9 +91,9 @@ const DRAWER_GROUPS = [
   {
     heading: 'GALLERY, PRESS & STORIES',
     items: [
-      { num: '06', label: 'Field Gallery', href: '/gallery', badge: 'Photos' },
+      { num: '06', label: 'Gallery', href: '/gallery', badge: 'Photos' },
       { num: '07', label: 'News & Pressroom', href: '/news' },
-      { num: '08', label: 'Field Blog & Essays', href: '/blog' },
+      { num: '08', label: 'Blog & Essays', href: '/blog' },
       { num: '09', label: 'Free Playbooks', href: '/ebooks' },
       { num: '10', label: 'Events & Seminars', href: '/events' },
     ],
@@ -384,8 +384,8 @@ export function GlobalHeader() {
             <div className="flex-1 overflow-y-auto px-6 py-6 space-y-7">
               <div className="rounded-2xl border border-[#F6F2EA]/14 bg-[#18244B] p-5 space-y-3.5">
                 <div className="flex items-center gap-2 font-data text-[11px] font-semibold uppercase tracking-wider text-[#D8A63B]">
-                  <span className="h-2 w-2 rounded-full bg-[#1F6E66]" aria-hidden="true" />
-                  <span>Fortune, Made Fair</span>
+                  <span className="h-2 w-2 rounded-full bg-[#1F6E66] shrink-0" aria-hidden="true" />
+                  <span>{SITE_CONFIG.primaryTagline}</span>
                 </div>
                 <p className="text-xs text-[#F6F2EA]/80 leading-relaxed">
                   Join our founding circle, book a partnership briefing, or explore programs built for

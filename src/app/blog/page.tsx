@@ -6,24 +6,24 @@ import { BrushWashBackdrop } from '@/components/shared/BrushWashBackdrop';
 import { RoughPaperEdge } from '@/components/shared/RoughPaperEdge';
 
 export const metadata = buildPageMetadata({
-  title: 'Field Blog & Essays',
+  title: 'Blog & Essays',
   description:
-    'Plain-English perspectives on capital recycling, Majority Global South governance, clean energy, and dignity-first philanthropy.',
+    'Perspectives on capital recycling, Majority Global South governance, youth apprenticeships, clean energy, and community dignity aligned with UN SDGs.',
   path: '/blog',
 });
 
 const BLOG_HERO_SLIDES: HeroCarouselSlide[] = [
   {
     id: 'blog-hero-1',
-    eyebrow: 'FIELD BLOG',
-    headline: 'Plain-English notes on',
-    highlight: 'fair starts.',
+    eyebrow: 'BLOG & ESSAYS',
+    headline: 'Stories & ideas for a',
+    highlight: 'fair start.',
     subcopy:
-      'Short stories from our team on fair funding, local leadership, solar power, and real dignity.',
+      'Perspectives from our team on fair funding, local leadership, youth apprenticeships, solar power, and everyday dignity.',
     photoKey: 'blogHero1',
-    primaryCta: { label: 'Read Below', href: '#blog-reader' },
-    secondaryCta: { label: 'Field Gallery', href: '/gallery' },
-    tabTitle: 'Field Notes',
+    primaryCta: { label: 'Read Essays', href: '#blog-reader' },
+    secondaryCta: { label: 'Pressroom', href: '/news' },
+    tabTitle: 'Stories',
   },
   {
     id: 'blog-hero-2',
@@ -67,14 +67,14 @@ export default function BlogPage() {
                 <em className="italic font-semibold text-[#1F6E66]">fair starts.</em>
               </h2>
               <p className="text-lg sm:text-[1.18rem] text-[#46516F] leading-[1.68]">
-                Short, plain-English essays from our team and collaborators on what works, what
-                fails, and why dignity matters most.
+                Perspectives from our Lagos team and collaborators on practical livelihoods,
+                community governance, clean energy, and why dignity matters most.
               </p>
             </div>
             <div className="lg:col-span-6 min-w-0">
               <ParallaxPhoto
                 photoKey="blogParallax"
-                caption="Field notes, transparent reflections & community research"
+                caption="Community reflections, transparent updates & local research"
                 aspect="16/10"
                 priority
               />

@@ -44,8 +44,8 @@ export const IMPACT_HIGHLIGHTS: ImpactStatBlock[] = [
   {
     id: 'reach',
     figure: '133,000+',
-    label: 'YEAR-ONE GOAL',
-    detail: 'People reached with skills, fair loans, health care, and clean solar power.',
+    label: 'YEAR-ONE REACH TARGET',
+    detail: 'Target people reached with skills, fair loans, health care, and clean solar power.',
     bgHex: '#1F6E66',
     textHex: '#F6F2EA',
     stripBg: '#18244B',
@@ -54,8 +54,8 @@ export const IMPACT_HIGHLIGHTS: ImpactStatBlock[] = [
   {
     id: 'fund',
     figure: '$5M–$25M',
-    label: 'FOUNDING FUND',
-    detail: 'Long-term grants and fair capital that comes back to help the next family.',
+    label: 'FOUNDING FUND TARGET',
+    detail: 'Target grants and fair capital pool that recycles to support the next family.',
     bgHex: '#D8A63B',
     textHex: '#18244B',
     stripBg: '#18244B',
@@ -64,7 +64,7 @@ export const IMPACT_HIGHLIGHTS: ImpactStatBlock[] = [
   {
     id: 'women',
     figure: '50%+',
-    label: 'WOMEN & GIRLS',
+    label: 'WOMEN & GIRLS COMMITMENT',
     detail: 'At least half of our training seats and business funding go to women.',
     bgHex: '#18244B',
     textHex: '#F6F2EA',
@@ -74,7 +74,7 @@ export const IMPACT_HIGHLIGHTS: ImpactStatBlock[] = [
   {
     id: 'governance',
     figure: '60%+',
-    label: 'LOCAL BOARD',
+    label: 'LOCAL BOARD CHARTER',
     detail: 'Led close to home, with a strict 20% cap on any single donor.',
     bgHex: '#EFEAE0',
     textHex: '#18244B',

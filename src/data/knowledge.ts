@@ -36,35 +36,35 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
   {
     id: 'art-01',
     category: 'Capital Model',
-    title: 'Why Capital Recycling Lets Every Gift Work Twice',
+    title: 'Why Capital Recycling Lets Every Founding Gift Work Twice',
     dateLabel: 'Founding Essay',
-    readTime: '4 min read',
+    readTime: '7 min read',
     excerpt:
-      'How pairing direct grants with fair credit guarantees and solar leases builds lasting local wealth.',
+      'Blending direct grants with fair credit guarantees helps neighborhood traders and artisans build wealth that stays in the community.',
     photoKey: 'knowledgeArt1',
-    href: '/programs/capital-access',
+    href: '/blog/capital-that-works-twice',
   },
   {
     id: 'art-02',
     category: 'Governance',
-    title: 'Why Majority Global South Leadership Changes Everything',
+    title: 'Why Majority Global South Board Leadership Changes Everything',
     dateLabel: 'Governance',
-    readTime: '3 min read',
+    readTime: '6 min read',
     excerpt:
       'Inside our founding charter—60%+ Global South Board seats, a 20% single-donor cap, and open audits.',
     photoKey: 'knowledgeArt2',
-    href: '/about#board',
+    href: '/blog/majority-global-south',
   },
   {
     id: 'art-03',
     category: 'Skills & Work',
-    title: 'From Classroom to Paid Work With Local Employers',
+    title: 'From Classroom to Paid Work: Why Apprenticeships Beat Paper Certificates',
     dateLabel: 'Program Insights',
-    readTime: '5 min read',
+    readTime: '7 min read',
     excerpt:
       'Why short, hands-on apprenticeships and starter toolkits beat classroom-only certificates every time.',
     photoKey: 'knowledgeArt3',
-    href: '/programs/skills-to-work',
+    href: '/blog/apprenticeships-beat-certificates',
   },
 ];
 
@@ -72,7 +72,7 @@ export const EBOOKS: EbookItem[] = [
   {
     id: 'ebook-01',
     title: 'The Fair Start Blueprint',
-    subtitle: 'Our Plain-English Guide to Skills, Capital, Health & Clean Energy',
+    subtitle: 'Our Practical Guide to Skills, Capital, Health & Clean Energy',
     pagesLabel: 'Free Open-Access Edition · Coming Soon',
     coverIllustration: '/illustrations/ebook-fair-start.jpg',
     summary:
@@ -136,6 +136,6 @@ export const SEMINARS: SeminarItem[] = [
       'A practical conversation for market leaders, women business owners, and community microfinance managers.',
     photoKey: 'seminarCard2',
     transcriptPreview:
-      'Every workshop includes a plain-English summary and downloadable transcript for easy low-data reading.',
+      'Every workshop includes a clear summary and downloadable transcript for easy low-data reading.',
   },
 ];

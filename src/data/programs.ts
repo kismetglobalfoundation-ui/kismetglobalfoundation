@@ -26,6 +26,7 @@ export interface ProgramItem {
   whoCanApply: string[];
   impactGoal: string;
   capitalRecyclingNote: string;
+  sdgBadges: string[];
 }
 
 export const PROGRAMS: ProgramItem[] = [
@@ -55,6 +56,7 @@ export const PROGRAMS: ProgramItem[] = [
     impactGoal: 'Part of our 133,000+ Year-One pilot reach goal, with at least half of all seats reserved for women.',
     capitalRecyclingNote:
       'Employer co-sponsorships and outcome partnerships help fund the next cohort of learners.',
+    sdgBadges: ['SDG 4: Quality Education', 'SDG 5: Gender Equality', 'SDG 8: Decent Work'],
   },
   {
     slug: 'capital-access',
@@ -82,6 +84,7 @@ export const PROGRAMS: ProgramItem[] = [
     impactGoal: 'Anchored by our $5M founding credit-guarantee pool goal, prioritizing women-led enterprises.',
     capitalRecyclingNote:
       'As entrepreneurs succeed and repay on fair terms, funds cycle continuously to support the next business.',
+    sdgBadges: ['SDG 1: No Poverty', 'SDG 5: Gender Equality', 'SDG 8: Decent Work', 'SDG 10: Reduced Inequalities'],
   },
   {
     slug: 'healthy-communities',
@@ -109,6 +112,7 @@ export const PROGRAMS: ProgramItem[] = [
     impactGoal: 'Delivering preventive maternal care, safe drinking water, and primary outreach across pilot states.',
     capitalRecyclingNote:
       'Modest, community-held maintenance reserves keep water pumps and solar clinic equipment running for years.',
+    sdgBadges: ['SDG 3: Good Health & Well-Being', 'SDG 6: Clean Water & Sanitation'],
   },
   {
     slug: 'clean-energy-resilience',
@@ -136,6 +140,7 @@ export const PROGRAMS: ProgramItem[] = [
     impactGoal: 'Powering community health centres, schools, and productive small-business clusters cleanly.',
     capitalRecyclingNote:
       'Fuel savings allow productive business hubs to repay fair leases that fund solar for the next community.',
+    sdgBadges: ['SDG 7: Affordable & Clean Energy', 'SDG 13: Climate Action'],
   },
   {
     slug: 'food-nutrition',
@@ -163,6 +168,7 @@ export const PROGRAMS: ProgramItem[] = [
     impactGoal: 'Connecting local farmers directly to school meals and zero-waste community nutrition.',
     capitalRecyclingNote:
       'Affordable cold-room storage fees stay within local cooperatives to keep cooling systems running.',
+    sdgBadges: ['SDG 2: Zero Hunger', 'SDG 12: Responsible Consumption'],
   },
   {
     slug: 'charity-giveaways',
@@ -181,15 +187,16 @@ export const PROGRAMS: ProgramItem[] = [
     howItWorks: [
       'Partner quietly with vetted neighborhood associations and local schools to reach families respectfully.',
       'Provide practical essentials—food vouchers, school kits, and household supplies—with zero photo-ops.',
-      'Share clear, plain-English summaries of costs and reach after every drive.',
+      'Share clear, open summaries of costs and reach after every drive.',
     ],
     whoCanApply: [
       'Civic sponsors, diaspora circles, and in-kind goods donors backing dignity-first family drives.',
       'Trusted local neighborhood associations able to coordinate fair distribution.',
     ],
-    impactGoal: 'Fast, respectful relief when families face sudden economic or seasonal shocks.',
+    impactGoal: 'Fast, respectful relief when families face sudden economic or seasonal shocks — inaugurated with our Dec 23, 2026 Lekki orphanage food delivery.',
     capitalRecyclingNote:
       'Direct community relief is 100% grant-funded and never carries any repayment obligation.',
+    sdgBadges: ['SDG 1: No Poverty', 'SDG 2: Zero Hunger', 'SDG 17: Partnerships for the Goals'],
   },
   {
     slug: 'kismet-lab',
@@ -207,7 +214,7 @@ export const PROGRAMS: ProgramItem[] = [
       'When organizations hide mistakes, everyone repeats them. Honest notes help every naira go further.',
     howItWorks: [
       'Set simple, honest outcome goals before any community pilot begins.',
-      'Publish open field reports and practical playbooks written in everyday English.',
+      'Publish open reports and practical playbooks anyone can read and apply.',
       'Collaborate with African universities and independent local researchers.',
     ],
     whoCanApply: [
@@ -216,6 +223,7 @@ export const PROGRAMS: ProgramItem[] = [
     impactGoal: 'Together with Open Window, kept focused at no more than 15% of annual program spending.',
     capitalRecyclingNote:
       'Open-source lessons save local organizations years of costly trial and error.',
+    sdgBadges: ['SDG 9: Innovation', 'SDG 16: Strong Institutions', 'SDG 17: Partnerships'],
   },
   {
     slug: 'open-window',
@@ -242,6 +250,7 @@ export const PROGRAMS: ProgramItem[] = [
     impactGoal: 'Paired with Kismet Lab under a strict 15% ceiling so core programs always come first.',
     capitalRecyclingNote:
       'Spots bold local ideas early and connects them to long-term partners.',
+    sdgBadges: ['SDG 9: Innovation', 'SDG 17: Partnerships for the Goals'],
   },
 ];
 

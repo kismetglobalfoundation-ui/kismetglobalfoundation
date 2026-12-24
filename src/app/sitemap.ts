@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { SITE_CONFIG } from '@/data/site-config';
 import { PROGRAMS } from '@/data/programs';
+import { BLOG_POSTS } from '@/data/blog';
+import { NEWS_ENTRIES } from '@/data/news';
 
 export const dynamic = 'force-static';
 
@@ -33,8 +35,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const programRoutes = PROGRAMS.map((p) => `/programs/${p.slug}`);
+  const blogRoutes = BLOG_POSTS.map((p) => `/blog/${p.slug}`);
+  const newsRoutes = NEWS_ENTRIES.map((n) => `/news/${n.slug}`);
 
-  return [...staticRoutes, ...programRoutes].map((route) => ({
+  return [...staticRoutes, ...programRoutes, ...blogRoutes, ...newsRoutes].map((route) => ({
     url: `${base}${route}`,
     lastModified: now,
     changeFrequency: route === '' || route === '/news' || route === '/blog' ? 'weekly' : 'monthly',

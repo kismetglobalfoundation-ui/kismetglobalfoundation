@@ -162,7 +162,7 @@ export function FullBleedHeroCarousel({
       <div className="kgf-container relative z-30 flex-1 flex items-center py-14 sm:py-20">
         <div key={current.id} className="max-w-3xl space-y-5 sm:space-y-6 kgf-slide-fade min-w-0">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-block bg-[#D8A63B] text-[#101936] px-3.5 py-1.5 font-ui text-[11px] font-extrabold uppercase tracking-[0.15em]">
+            <span className="inline-block max-w-full bg-[#D8A63B] text-[#101936] px-3.5 py-1.5 font-ui text-[11px] font-extrabold uppercase tracking-[0.15em] leading-snug">
               {current.eyebrow}
             </span>
             <span className="font-data text-xs font-semibold text-[#F6F2EA]/80 tabular-nums">

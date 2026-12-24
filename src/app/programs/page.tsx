@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Users, CheckCircle2 } from 'lucide-react';
 import { buildPageMetadata } from '@/lib/seo';
 import { CORE_PILLARS, CROSS_CUTTING_ARMS } from '@/data/programs';
+import { VOLUNTEER_CORPS_META, VOLUNTEER_CORPS_TRACKS } from '@/data/volunteer-corps';
 import { DocumentaryFrame } from '@/components/shared/DocumentaryFrame';
 import { PILLAR_ICONS } from '@/components/shared/PillarIcon';
 import {
@@ -55,7 +56,7 @@ const PROGRAMS_HERO_SLIDES: HeroCarouselSlide[] = [
     headline: 'Clean solar power and honest',
     highlight: 'open research.',
     subcopy:
-      'We share plain-English notes on what works and back good local ideas early.',
+      'We share open evidence on what works and back promising local ideas early.',
     photoKey: 'progHero3',
     primaryCta: { label: 'Kismet Lab', href: '/programs/kismet-lab' },
     secondaryCta: { label: 'Open Window', href: '/programs/open-window' },
@@ -228,12 +229,78 @@ export default function ProgramsDirectoryPage() {
         </div>
       </section>
 
-      {/* Program Activations Gallery Strip */}
+      {/* People-Powered Delivery: The Kismet Volunteer Corps Card */}
+      <section className="kgf-paper-surface relative overflow-hidden pt-20 pb-8 md:pt-24">
+        <div className="kgf-container relative z-10">
+          <div className="kgf-paper-ivory rounded-3xl border border-[#DDD6C7] p-7 sm:p-10 lg:p-12 shadow-[0_20px_50px_-28px_rgba(24,36,75,0.22)]">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <ShiningIcon icon={Users} tone="teal" size="sm" />
+                  <span className="font-data text-xs font-semibold uppercase tracking-[0.16em] text-[#1F6E66]">
+                    {VOLUNTEER_CORPS_META.eyebrow}
+                  </span>
+                </div>
+                <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-[#18244B] leading-tight">
+                  {VOLUNTEER_CORPS_META.name}
+                </h2>
+                <p className="text-base sm:text-[1.08rem] text-[#46516F] leading-relaxed">
+                  {VOLUNTEER_CORPS_META.intro}
+                </p>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {VOLUNTEER_CORPS_TRACKS.map((track) => (
+                    <span
+                      key={track.id}
+                      className="rounded-full bg-[#E5F0EE] border border-[#1F6E66]/20 px-3 py-1 font-ui text-xs font-bold text-[#1F6E66]"
+                    >
+                      {track.title}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-2xl bg-[#F6F2EA] border border-[#DDD6C7] p-6 space-y-4">
+                <ul className="space-y-3 text-sm text-[#18244B]">
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 text-[#1F6E66] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>
+                      <strong>Who it’s for:</strong> {VOLUNTEER_CORPS_META.audience}
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 text-[#1F6E66] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>
+                      <strong>Focus:</strong> {VOLUNTEER_CORPS_META.focus}
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <CheckCircle2 className="h-4 w-4 text-[#1F6E66] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>
+                      <strong>Commitment:</strong> {VOLUNTEER_CORPS_META.commitment}
+                    </span>
+                  </li>
+                </ul>
+                <div className="flex flex-wrap gap-2.5 pt-2">
+                  <Link href="/join#volunteer-corps" className="kgf-cta-primary !min-h-[44px] !text-xs">
+                    <span>{VOLUNTEER_CORPS_META.ctaLabel}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link href="/partner#volunteer" className="kgf-btn-outline !min-h-[44px] !text-xs">
+                    <span>Partner Desk</span>
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Program Focus Previews Gallery Strip */}
       <OutreachGallerySection
         id="programs-gallery"
-        eyebrow="PROGRAM ACTIVATIONS"
-        heading="See our work up close."
-        subcopy="Snapshots from training benches, local shops, solar installs, and community health drives."
+        eyebrow="PROGRAM FOCUS PREVIEWS"
+        heading="Inside our focus areas."
+        subcopy="Illustrative previews across training workshops, local shops, solar power, and community health."
         moments={PROGRAMS_GALLERY_MOMENTS}
         mode="compact"
         surface="paper"

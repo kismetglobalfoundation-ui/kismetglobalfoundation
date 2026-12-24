@@ -110,6 +110,17 @@ export default async function ProgramDetailPage({
                 {program.tagline}
               </p>
 
+              <div className="flex flex-wrap gap-2" aria-label="Aligned UN Sustainable Development Goals">
+                {program.sdgBadges.map((badge) => (
+                  <span
+                    key={badge}
+                    className="inline-flex items-center rounded-full border border-[#1F6E66]/25 bg-[#E5F0EE] px-3 py-1 font-data text-[11px] font-semibold text-[#1F6E66]"
+                  >
+                    {badge}
+                  </span>
+                ))}
+              </div>
+
               <div className="flex flex-wrap gap-3.5 pt-2">
                 <Link href="/donate" className="kgf-cta-primary !min-h-[52px]">
                   <span>Support This Program</span>
@@ -165,7 +176,7 @@ export default async function ProgramDetailPage({
         <div className="kgf-container relative z-10 space-y-12">
           <div className="max-w-3xl space-y-3">
             <p className={`font-data text-xs sm:text-[13px] font-semibold uppercase tracking-[0.18em] ${wallTheme.eyebrowClass}`}>
-              HOW THIS TRACK WORKS ON THE GROUND
+              HOW THIS TRACK WORKS IN PRACTICE
             </p>
             <h2 className={`font-editorial text-[clamp(2.2rem,4.4vw,3.45rem)] font-bold leading-[1.05] ${wallTheme.headingClass}`}>
               Built for clear delivery and lasting results.

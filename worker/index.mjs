@@ -214,7 +214,7 @@ async function sendSubscriberWelcomeEmail(
   const greeting = firstName ? `Hi ${firstName},` : 'Hello,';
   const focusLine = interest
     ? `You let us know you're especially interested in: ${interest}.`
-    : 'You are now on our list for short, plain-English foundation updates.';
+    : 'You are now on our list for clear, practical foundation updates.';
 
   const textBody = [
     greeting,
@@ -232,7 +232,7 @@ async function sendSubscriberWelcomeEmail(
     '',
     'Warmly,',
     'Kismet Global Foundation',
-    'Fortune, made fair.',
+    'Empowering lives, transforming communities. · Fortune, made fair.',
     siteUrl,
   ].join('\n');
 
@@ -246,7 +246,7 @@ async function sendSubscriberWelcomeEmail(
       </div>
       <div style="padding:26px 28px;font-size:15px;line-height:1.65;color:#333E5B;">
         <p style="margin:0 0 14px;color:#18244B;font-weight:600;">${escapeHtml(greeting)}</p>
-        <p style="margin:0 0 14px;">Thank you for joining <strong>Kismet Plain-English Updates</strong>.</p>
+        <p style="margin:0 0 14px;">Thank you for joining <strong>Kismet Global Foundation Updates</strong>.</p>
         <p style="margin:0 0 14px;">${escapeHtml(focusLine)}</p>
         <p style="margin:0 0 20px;">We respect your inbox. We only write when something practical opens — scholarships, small-business backing, training cohorts, and free public playbooks.</p>
         <div style="margin:22px 0;">
@@ -256,7 +256,7 @@ async function sendSubscriberWelcomeEmail(
         <p style="margin:20px 0 0;font-size:13px;color:#46516F;">Have a question or an idea? Simply reply to this email — it comes straight to our team.</p>
       </div>
       <div style="padding:16px 28px;background:#FAF7F1;border-top:1px solid #E8E1D3;font-size:12px;color:#626C86;">
-        Kismet Global Foundation · Fortune, made fair. · <a href="${escapeHtml(siteUrl)}" style="color:#1F6E66;text-decoration:none;">kismetglobalfoundation.org</a>
+        Kismet Global Foundation · Empowering lives, transforming communities · Fortune, made fair. · <a href="${escapeHtml(siteUrl)}" style="color:#1F6E66;text-decoration:none;">kismetglobalfoundation.org</a>
       </div>
     </div>
   </body>
@@ -414,7 +414,7 @@ async function handleContactPost(request, env) {
         </table>
       </div>
       <div style="padding:14px 26px;background:#FAF7F1;border-top:1px solid #E8E1D3;font-size:11px;color:#626C86;">
-        Dispatched via Cloudflare Workers + Resend · Fortune, made fair.
+        Dispatched via Cloudflare Workers + Resend · Empowering lives, transforming communities · Fortune, made fair.
       </div>
     </div>
   </body>

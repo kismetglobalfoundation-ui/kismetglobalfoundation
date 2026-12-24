@@ -4,6 +4,7 @@ import { buildPageMetadata } from '@/lib/seo';
 import { SITE_CONFIG } from '@/data/site-config';
 import { KNOWLEDGE_ARTICLES } from '@/data/knowledge';
 import { FullBleedHeroCarousel, type HeroCarouselSlide } from '@/components/shared/FullBleedHeroCarousel';
+import { LaunchFilmSection } from '@/components/home/LaunchFilmSection';
 import { HeroFlagship } from '@/components/home/HeroFlagship';
 import { ImpactBar } from '@/components/home/ImpactBar';
 import { ManifestoReveal } from '@/components/home/ManifestoReveal';
@@ -28,11 +29,11 @@ export const metadata = buildPageMetadata({
 const FLAGSHIP_HERO_SLIDES: HeroCarouselSlide[] = [
   {
     id: 'fair-start',
-    eyebrow: 'FORTUNE, MADE FAIR.',
+    eyebrow: 'EMPOWERING LIVES, TRANSFORMING COMMUNITIES',
     headline: 'Talent is everywhere. A fair start',
     highlight: 'should be too.',
     subcopy:
-      'We give people real skills, fair funding, good clinics, and clean power.',
+      'Fortune, made fair. We give people real skills, fair funding, good clinics, and clean power—aligned with the UN Sustainable Development Goals.',
     photoKey: 'heroPortrait',
     primaryCta: { label: 'Support a Fair Start', href: '/donate' },
     secondaryCta: { label: 'What We Do', href: '/programs' },
@@ -82,7 +83,7 @@ const HOMEPAGE_STORY_SLIDES: EditorialSlide[] = [
   ...KNOWLEDGE_ARTICLES.map((article, idx) => ({
     id: article.id,
     tag: article.category,
-    meta: `${article.readTime} · Field Essay`,
+    meta: `${article.readTime} · Essay`,
     title: article.title,
     description: article.excerpt,
     photoKey: HOME_STORY_KEYS[idx] ?? 'homeStory1',
@@ -92,14 +93,14 @@ const HOMEPAGE_STORY_SLIDES: EditorialSlide[] = [
   })),
   {
     id: 'clean-power-harvest',
-    tag: 'Solar & Harvests',
-    meta: 'Year-One Briefing · Clean Energy',
-    title: 'How Solar Cold-Chains Protect Rural Farmers’ Harvests Before Sunset',
+    tag: 'Clean Energy & Harvests',
+    meta: '6 min read · Essay',
+    title: 'Ending the Generator Tax for Neighborhood Clinics and Workshops',
     description:
-      'Pairing decentralized clean solar micro-grids with smallholder produce storage prevents up to 40% post-harvest loss and strengthens local family nutrition.',
+      'Pairing decentralized clean solar micro-grids with smallholder produce storage protects harvests from spoiling before market day and strengthens local family nutrition.',
     photoKey: 'homeStory4',
-    href: '/programs/clean-energy-resilience',
-    ctaLabel: 'Explore Clean Energy Pillar',
+    href: '/blog/solar-kills-generator-tax',
+    ctaLabel: 'Read Clean Energy Essay',
     accentHex: '#1F6E66',
   },
 ];
@@ -117,6 +118,9 @@ export default function HomePage() {
       >
         <FullBleedHeroCarousel variant="flagship" slides={FLAGSHIP_HERO_SLIDES} />
       </div>
+
+      {/* 1B. Official 30-Second Launch Film Theater Showcase */}
+      <LaunchFilmSection />
 
       {/* 2. Ed Sheeran Sketchy-Brush Warm Paper Story + Interactive Stacked Polaroid Slider */}
       <div className="relative z-[2]">
@@ -167,12 +171,12 @@ export default function HomePage() {
       {/* 10. 4-Layer Stacked Documentary Capital Stack */}
       <CapitalStackPinned />
 
-      {/* 11. Interactive 3D Coverflow Slider & Polaroid Field Gallery (Activations & Outreaches) */}
+      {/* 11. Interactive 3D Coverflow Slider & Polaroid Program Focus Previews */}
       <OutreachGallerySection
         id="home-field-gallery"
-        eyebrow="FIELD GALLERY"
-        heading="Out in the community."
-        subcopy="Slide through 3D Polaroid moments—or switch to Grid—from Kismet activations and local outreaches."
+        eyebrow="PROGRAM FOCUS GALLERY"
+        heading="Inside our six pillars."
+        subcopy="Illustrative previews across skills, fair funding, clinics, clean solar power, and food security. See our verified Dec 23 outreach photos in the Impact Dashboard and Newsroom."
         moments={HOME_GALLERY_MOMENTS}
         mode="compact"
         defaultView="slider"
@@ -181,17 +185,17 @@ export default function HomePage() {
         showViewAllCta
       />
 
-      {/* 12. Interactive Editorial Stories & Field Notes Slider */}
+      {/* 12. Interactive Editorial Stories & Perspectives Slider */}
       <div id="research">
         <EditorialSlider
-          eyebrow="Stories & Field Notes"
-          heading="Notes from the field."
+          eyebrow="Stories & Perspectives"
+          heading="Ideas that shape our work."
           slides={HOMEPAGE_STORY_SLIDES}
           surface="white"
           headerRight={
             <div className="flex flex-wrap gap-2">
               <Link href="/gallery" className="kgf-btn-outline !min-h-[44px] !text-xs">
-                <span>Field Gallery</span>
+                <span>Gallery</span>
               </Link>
               <Link href="/blog" className="kgf-btn-outline !min-h-[44px] !text-xs">
                 <span>Read Blog</span>

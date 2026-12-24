@@ -1,4 +1,6 @@
+import { Download, ArrowRight } from 'lucide-react';
 import { buildPageMetadata } from '@/lib/seo';
+import { SITE_CONFIG } from '@/data/site-config';
 import { PreLaunchConciergeForm } from '@/components/shared/PreLaunchConciergeForm';
 import { ParallaxPhoto } from '@/components/motion/GsapMotionPrimitives';
 import { BrushWashBackdrop } from '@/components/shared/BrushWashBackdrop';
@@ -27,6 +29,20 @@ export default function PartnerPage() {
                 We team up with Nigerian and African delivery organizations, institutional
                 co-funders, in-kind equipment donors, and hands-on skills mentors.
               </p>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <a
+                  href={SITE_CONFIG.organizationalProfilePdf}
+                  download
+                  className="kgf-btn-indigo !min-h-[48px]"
+                >
+                  <Download className="h-4 w-4 text-[#D8A63B]" aria-hidden="true" />
+                  <span>Download Organizational Profile (PDF)</span>
+                </a>
+                <a href="#volunteer" className="kgf-btn-outline !min-h-[48px]">
+                  <span>Join Volunteer Corps</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
             <div className="lg:col-span-6 min-w-0">
               <ParallaxPhoto
@@ -94,16 +110,27 @@ export default function PartnerPage() {
 
         <div id="volunteer">
           <PreLaunchConciergeForm
-            title="Volunteer Your Skills"
-            subtitle="Share practical know-how in tech, trades, healthcare outreach, bookkeeping, solar engineering, or community logistics."
-            subjectPrefix="Volunteer Interest"
-            submitLabel="Join Volunteer Roster"
+            title="Join the Kismet Volunteer Corps"
+            subtitle="Serve through Community Outreach Teams, Skill-Based Fellows, or Community Ambassadors—with orientation, structured cohorts, and a Certificate of Service."
+            subjectPrefix="Kismet Volunteer Corps Application"
+            submitLabel="Join the Volunteer Corps"
             fields={[
               { name: 'fullName', label: 'Your Name', type: 'text', required: true, placeholder: 'Seyi Adeyemi' },
               { name: 'email', label: 'Email Address', type: 'email', required: true, placeholder: 'you@example.com' },
               {
+                name: 'corpsTrack',
+                label: 'Preferred Volunteer Corps Track',
+                type: 'select',
+                required: true,
+                options: [
+                  'Community Outreach Team (Health drives, workshops & relief)',
+                  'Skill-Based Fellow (Tech, healthcare, finance, solar, or comms)',
+                  'Community Ambassador (City or campus representation)',
+                ],
+              },
+              {
                 name: 'skillArea',
-                label: 'Area of Expertise',
+                label: 'Primary Area of Contribution',
                 type: 'select',
                 required: true,
                 options: [
@@ -114,12 +141,12 @@ export default function PartnerPage() {
                   'Community Drives & Logistics',
                 ],
               },
-              { name: 'location', label: 'City & Availability', type: 'text', required: true, placeholder: 'Lagos (Weekends) / Remote' },
+              { name: 'location', label: 'City & Availability', type: 'text', required: true, placeholder: 'Lagos (Weekends / 4+ hrs/month) or Remote' },
               {
                 name: 'background',
                 label: 'Short Note About Your Background',
                 type: 'textarea',
-                placeholder: 'Tell us what excites you about supporting communities.',
+                placeholder: 'Tell us how you want to learn, serve, and lead with Kismet.',
               },
             ]}
           />

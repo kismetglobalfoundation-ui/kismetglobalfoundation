@@ -41,7 +41,7 @@ const OPPORTUNITIES = [
     title: 'Monitoring, Evidence & Learning Fellow',
     location: 'Lagos or Remote (Africa)',
     summary:
-      'Design lightweight, honest outcome baselines and author plain-English field briefs for Kismet Lab.',
+      'Design lightweight, honest outcome baselines and author clear community briefs for Kismet Lab.',
   },
   {
     icon: Sparkles,
@@ -70,10 +70,10 @@ const CAREERS_HERO_SLIDES: HeroCarouselSlide[] = [
   {
     id: 'car-hero-2',
     eyebrow: 'KISMET LAB',
-    headline: 'Turn real field lessons into',
+    headline: 'Turn real community lessons into',
     highlight: 'open guides.',
     subcopy:
-      'Measure what actually helps families and write plain-English notes anyone can use.',
+      'Measure what actually helps families and write clear guides anyone can use.',
     photoKey: 'careersHero2',
     primaryCta: { label: 'Kismet Lab', href: '/programs/kismet-lab' },
     secondaryCta: { label: 'Apply Below', href: '#express-interest' },
@@ -81,7 +81,7 @@ const CAREERS_HERO_SLIDES: HeroCarouselSlide[] = [
   },
   {
     id: 'car-hero-3',
-    eyebrow: 'ON THE GROUND',
+    eyebrow: 'IN THE COMMUNITY',
     headline: 'Work side by side with',
     highlight: 'local leaders.',
     subcopy:
@@ -89,7 +89,7 @@ const CAREERS_HERO_SLIDES: HeroCarouselSlide[] = [
     photoKey: 'careersHero3',
     primaryCta: { label: 'See Open Roles', href: '#express-interest' },
     secondaryCta: { label: 'Schedule a Call', href: '/contact' },
-    tabTitle: 'Field Work',
+    tabTitle: 'Community Work',
   },
 ];
 
